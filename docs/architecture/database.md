@@ -1,0 +1,42 @@
+# Modelo relacional propuesto
+
+```mermaid
+erDiagram
+    FISIOTERAPEUTA ||--o{ PACIENTE : responsable
+    FISIOTERAPEUTA ||--o{ CITA : programado
+    FISIOTERAPEUTA ||--o{ SESION : atiende
+    PACIENTE ||--o{ CITA : reserva
+    PACIENTE ||--o{ SESION : recibe
+    CITA o|--o| SESION : origina
+    SESION ||--o{ EVALUACION : contiene
+    EVALUACION ||--o{ MEDICION : agrupa
+    MOVIMIENTO ||--o{ MEDICION : clasifica
+    MEDICION ||--o{ INTENTO : conserva
+    INTENTO ||--o| VIDEO : utiliza
+    INTENTO ||--o{ INCIDENCIA : explica
+```
+
+## Diccionario inicial
+
+Tablas con id UUID como clave primaria y fecha de creación timestamptz. Los campos terminados en _id son referencias. El signo ? indica dato opcional. Presentar fechas en America/La_Paz.
+
+| Entidad | Campos principales | Restricción |
+|---|---|---|
+| fisioterapeuta | nombre, usuario, password_hash, activo | Usuario único sin distinguir mayúsculas |
+| acceso | fisioterapeuta_id, token_hash, expira, revocado | Token único, separado de la sesión asistencial |
+| paciente | codigo, nombres, apellidos, nacimiento?, documento?, telefono?, responsable_id, activo | Código único, documento normalizado único si existe |
+| cita | paciente_id, programado_id, inicio, fin, estado, motivo? | Fin posterior al inicio, verificar solapes concurrentes |
+| sesion | paciente_id, cita_id?, responsable_id, atendio_id, inicio, fin?, motivo_sustitucion?, observaciones? | Cita única si existe. Responsable histórico al abrir |
+| evaluacion | sesion_id, fecha, motivo, antecedentes?, diagnostico_profesional?, observaciones? | Requiere sesión abierta al crear |
+| movimiento | codigo, articulacion, nombre, plano | Catálogo cerrado a dos pruebas |
+| medicion | evaluacion_id, movimiento_id, lado, repeticion | Combinación única. Lado D o I, repetición positiva |
+| intento | medicion_id, numero, estado, angulo?, tiempo_ms?, modelo, algoritmo, protocolo, confirmado_por_id?, confirmado_en? | Número positivo único por medición. Un confirmado como máximo |
+| video | intento_id, clave_privada?, formato, duracion_ms, consentimiento_ref, eliminado_en? | Intento único. Anular clave al eliminar |
+| incidencia | intento_id, causa, detalle? | Permitir varias causas por intento |
+| auditoria | actor_id, accion, entidad, registro_id, fecha | Sin contenido clínico ni contraseñas |
+
+Una medición agrupa intentos de una repetición. El valor histórico se obtiene del intento confirmado. Estados previstos: pendiente, revisable, fallido, descartado y confirmado. El ángulo decimal en grados puede ser cero. Un fallo exige valor nulo y causa. Un confirmado exige valor entre 0 y 180, instante, profesional y fecha.
+
+Usar clave foránea compuesta para comprobar paciente y cita al enlazar la sesión. Crear índices para agenda por profesional e inicio, historial por paciente y fecha y unicidad parcial del intento confirmado. No borrar sesiones en cascada al inactivar pacientes. Eliminar la grabación sin borrar el registro de su eliminación.
+
+La tabla comparativa del piloto se mantiene fuera de la base hasta resolver D08. No incluir nombres ni vincular públicamente códigos con personas.

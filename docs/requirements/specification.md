@@ -1,0 +1,38 @@
+# Especificación funcional y reglas de negocio
+
+Cada historia describe una necesidad del fisioterapeuta. La última columna vincula el criterio de aceptación al [plan de pruebas](../testing/test-plan.md).
+
+| ID | Como fisioterapeuta quiero… | Criterio observable | Prueba |
+|---|---|---|---|
+| RF01 | Entrar con mi cuenta | Sesión individual revocable, acceso denegado al cerrar o desactivar | F01 |
+| RF02 | Buscar, crear y editar pacientes | Los compañeros encuentran la misma ficha. Inactivar conserva historial | F02 |
+| RF03 | Consultar la agenda y reservar | Filtrar por profesional, programar, reprogramar y cancelar sin crear una sesión | F03 |
+| RF04 | Atender con o sin cita | Identificar al profesional real y conservar al responsable habitual | F04 |
+| RF05 | Documentar la atención | Vincular evaluaciones y observaciones a una sesión abierta | I-01 |
+| RF06 | Grabar o importar una toma | Elegir movimiento y lado, revisar video y repetir si falla | F05, I-02 |
+| RF07 | Revisar la estimación | Mostrar fotograma, puntos, segmentos y grados. Permitir cambiar fotograma y confirmar | U-01 a U-03, A-01 |
+| RF08 | Recuperar el resultado | Guardar automáticamente el valor confirmado y sus datos de origen | I-01 |
+| RF09 | Comparar sesiones | Mostrar fechas, valores y variación para igual paciente, movimiento y lado | I-03, A-02 |
+| RF10 | Reintentar una toma | Registrar el motivo y conservar el intento original sin inventar una lectura | I-02 |
+| RF11 | Proteger las grabaciones | Restringir acceso y eliminar archivos al terminar la validación | F06 |
+
+## Reglas
+
+- RN01. Toda cita registra un paciente, un profesional, inicio y fin posterior. Propuesta D06: dos intervalos se cruzan si inicio A < fin B e inicio B < fin A. Se admiten turnos consecutivos. Las citas canceladas no bloquean la agenda.
+- RN02. Una cita programada puede reprogramarse, cancelarse, marcarse como inasistencia o dar lugar a una única sesión. La apertura desde cita vincula ambas en la misma transacción. Cerrar la sesión marca la atención completada. La atención directa deja cita vacía.
+- RN03. Sustituir no reasigna al paciente. Registrar quién atendió y motivo. La sesión y la cita deben pertenecer al mismo paciente. Los compañeros pueden consultar antecedentes.
+- RN04. Una evaluación admite varios movimientos y repeticiones. Una nueva toma de la misma repetición incrementa el intento. La confirmación conserva el valor calculado sin transcripción. Un fallo conserva la incidencia y el ángulo nulo.
+- RN05. Comparar solo resultados confirmados de sesiones distintas compatibles. Si hay varios, elegir explícitamente una repetición por sesión. Mostrar valor posterior menos anterior, sin interpretación clínica automática.
+- RN06. Un video requiere consentimiento documentado y supervisión. La referencia del piloto se anota antes de revelar el resultado. El procedimiento externo se describe en el plan de pruebas.
+
+## Requisitos no funcionales verificables
+
+| ID | Condición | Verificación |
+|---|---|---|
+| RNF01 | Ejecución en una PC, servicios limitados a la interfaz local | Probar arranque sin red una vez instaladas las dependencias y el modelo |
+| RNF02 | Credenciales individuales, hash Argon2id, permisos por solicitud y acceso privado a archivos | F01 y F06, probar URL directa y sesión revocada |
+| RNF03 | Integridad transaccional e historial persistente | Simular doble envío, fallo al guardar y reinicio |
+| RNF04 | Navegación por teclado, foco visible, errores textuales, estados identificables sin color | Recorrer A-01 y A-02 con teclado |
+| RNF05 | Resultados reproducibles | Registrar versión del modelo, protocolo, algoritmo y tiempo del fotograma. Repetir con datos de prueba |
+| RNF06 | Rendimiento medible en el equipo local | Registrar duración, resolución y tiempo de proceso de clips sintéticos. Fijar límites tras la prueba de viabilidad |
+| RNF07 | Recuperación ante pérdida local | Restaurar una copia de datos ficticios en una base aislada y comparar conteos y vínculos |

@@ -1,0 +1,15 @@
+# Decisiones al 12 de diciembre de 2026
+
+| ID | Estado | Decisión y motivo |
+|---|---|---|
+| D01 | Acordada | Nombre Kiretra, interfaz verde y logo sustituible. Carpeta AppKiretra. |
+| D02 | Acordada | Una PC local. React con TypeScript, Python con FastAPI, PostgreSQL y MediaPipe preentrenado. |
+| D03 | Acordada | Solo fisioterapeutas con cuentas individuales. Historial compartido para favorecer continuidad. |
+| D04 | Acordada | Se permiten sustituciones y sesiones sin cita. Conservar las identidades del responsable y de quien atendió. |
+| D05 | Acordada | Cámara local y carga de videos, con propuesta automática revisable antes de guardar. |
+| D06 | Provisional | Agenda común filtrable por profesional. Bloquear solapes del profesional y del paciente, sujeto a comprobar cómo gestiona el centro atenciones simultáneas. |
+| D07 | Provisional | Ficha general mínima hasta poder contrastarla con una ficha en blanco del centro. |
+| D08 | Provisional | Registrar el piloto en una ficha externa restringida. El investigador autorizado puede anotar la referencia sin tener cuenta clínica. Sigue abierta la decisión de integrarla. |
+| D09 | Provisional | Parámetros de captura y reglas de selección sujetos a prueba local antes de fijar el protocolo. |
+| D10 | Acordada | Versionar documentación y código en KerinJob/Kiretra. Excluir datos privados del repositorio público. |
+| D11 | Propuesta técnica | Alta inicial de cuentas mediante comando local del responsable de instalación. Evita registro público y roles adicionales. |
