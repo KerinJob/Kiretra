@@ -28,6 +28,7 @@ En escritorio usar barra lateral, encabezado con profesional activo y área de t
 | Bloque | Obligatorio | Opcional |
 |---|---|---|
 | Identificación | Código generado, nombres y apellidos, responsable | Fecha de nacimiento, documento y teléfono |
+| Ficha general | Ninguno adicional | Antecedentes relevantes compartidos, hasta 2000 caracteres |
 | Atención | Profesional real, fecha de inicio | Cita, observaciones, motivo de sustitución cuando aplique |
 | Evaluación | Motivo y fecha | Antecedentes relevantes, diagnóstico escrito por el profesional y observaciones |
 | Toma | Referencia de consentimiento, movimiento, lado, repetición e intento | Detalle de incidencia |

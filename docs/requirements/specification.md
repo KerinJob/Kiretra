@@ -25,6 +25,9 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 - RN05. Comparar solo resultados confirmados de sesiones distintas compatibles. Si hay varios, elegir explícitamente una repetición por sesión. Mostrar valor posterior menos anterior, sin interpretación clínica automática.
 - RN06. Un video requiere consentimiento documentado y supervisión. La referencia del piloto se anota antes de revelar el resultado. El procedimiento externo se describe en el plan de pruebas.
 
+- RN07. Nombres, apellidos y responsable activo son obligatorios. Documento opcional, único aun si la ficha está inactiva. Ignorar espacios, puntos, guiones y mayúsculas para comparar documentos. Advertir homónimos sin bloquear registros confirmados.
+- RN08. Rechazar nacimiento futuro según America/La_Paz, teléfono inválido y edición basada en versión obsoleta. Conservar código y ficha al cambiar el estado.
+
 ## Requisitos no funcionales verificables
 
 | ID | Condición | Verificación |

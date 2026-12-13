@@ -1,10 +1,9 @@
-# Estado al 12 de diciembre de 2026
+# Estado al 13 de diciembre de 2026
 
-**Fase 2 terminada. Próxima tarea: fase 3, pacientes compartidos (RF02 y F02).**
+**Fase 3 implementada. Siguiente incremento: fase 4, agenda y citas (RF03 y F03).**
 
-Inicio local en AppKiretra con ./Start-Kiretra.ps1 desde PowerShell 7.4 o superior. [Instalación y cuentas](../README.md) y [evidencia de F01](sprints/sprint-02.md). Alembic 0002, PostgreSQL 55432, FastAPI 8000 y React compilado. Panel con catálogo, perfil, estado y cierre. La medición angular está pendiente.
+Abrir AppKiretra con PowerShell 7.4 o superior. [Arranque y cuentas](../README.md). PostgreSQL aislado en 55432, Alembic 0004 y FastAPI en 8000. El directorio de pacientes cuenta con búsqueda, filtros, alta, ficha compartida, edición, responsable y estado reversible. [Evidencia F02](sprints/sprint-03.md).
 
-- Antes de implementar RF02 revisar la ficha provisional, D03, D04, D07 y el diccionario. Preparar migración 0003 y pruebas para responsables, homónimos, duplicados y conservación del historial. Proteger cada endpoint con require_profile y comprobar que dos fisioterapeutas activos pueden consultar la ficha.
-- Ejecutar desde la raíz ./.venv/Scripts/python -m pytest backend -q, npm.cmd --prefix frontend run build y npm.cmd --prefix frontend test. Reiniciar la API al cambiar Python.
-- El equipo del proyecto tiene una cuenta ficticia de demostración local. No se instala en otros equipos. Desactivarla antes de cualquier uso con datos reales. Usar datos sintéticos durante el desarrollo.
-- Pendientes posteriores: ficha real, solapes de agenda, módulo del piloto, logo definitivo y calibración de captura.
+- Para la agenda revisar RN01, RN02, D04 y D06. Reutilizar paciente.id y fisioterapeuta.id. Guardar por separado el responsable habitual, el profesional programado y, en fase 5, quien atiende. Prever atención sin cita y sustituciones. Confirmar la política de simultaneidad del centro.
+- Desde la raíz ejecutar ./.venv/Scripts/python -m pytest backend -q, npm.cmd --prefix frontend run build y npm.cmd --prefix frontend test. Reiniciar la API después de cambiar código Python. Las pruebas usan fichas sintéticas, consumen códigos y limpian sus datos.
+- La cuenta demo de esta PC es exclusivamente para desarrollo. Desactivarla antes de usar información real. El centro aún debe revisar la ficha provisional. Siguen pendientes agenda, evaluaciones, procesamiento angular, comparación y validación.

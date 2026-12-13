@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 3 · 2026-12-13
+
+- Directorio de pacientes con ficha general, responsable, búsqueda y filtros.
+- Migraciones 0003 y 0004, control de duplicados y versiones, inactivación reversible.
+- Pruebas de acceso compartido y recorrido F02 en Edge.
+
 ## Corrección de acceso demo · 2026-12-13
 
 - El script de copia consulta la carpeta local de Windows y LOCALAPPDATA. Si falta la credencial, indica dónde buscó. Los mensajes se guardan en UTF-8 con BOM para Windows PowerShell 5.1.

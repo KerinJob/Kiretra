@@ -2,7 +2,7 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 2 · Acceso individual y panel principal.** La interfaz permite iniciar sesión, consultar el catálogo y perfil, comprobar el estado y cerrar sesión. Esta versión es de desarrollo y todavía no admite pacientes ni mediciones.
+**Fase 3 · Pacientes compartidos.** Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. Las citas, evaluaciones y mediciones se integrarán en las siguientes fases.
 
 ## Iniciar en Windows
 

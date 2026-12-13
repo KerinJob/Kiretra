@@ -1,6 +1,6 @@
 # Plan de pruebas y piloto
 
-F01 aprobado en desarrollo el 12 de diciembre de 2026 según [el sprint 02](../sprints/sprint-02.md). Los demás casos permanecen pendientes. Para cada ejecución registrar versión, entorno, fecha, responsable codificado, resultado observado, estado, evidencia e incidencia. Usar datos sintéticos en las pruebas funcionales. Solo la comprobación técnica usa tomas consentidas del piloto.
+F01 aprobado en desarrollo el 12 de diciembre de 2026 según [el sprint 02](../sprints/sprint-02.md). F02 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 03](../sprints/sprint-03.md), con conservación de la ficha. Falta probar el historial de sesiones cuando se implemente. Los demás casos permanecen pendientes. Para cada ejecución registrar versión, entorno, fecha, responsable codificado, resultado observado, estado, evidencia e incidencia. Usar datos sintéticos en las pruebas funcionales. Solo la comprobación técnica usa tomas consentidas del piloto.
 
 | Caso | Acción | Resultado esperado |
 |---|---|---|

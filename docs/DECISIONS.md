@@ -17,3 +17,5 @@
 | D13 | Implementada | FastAPI sirve la compilación de Vite desde el mismo origen. La inferencia de prueba se ejecuta por separado. |
 | D14 | Implementada | Sesiones revocables de ocho horas. Catálogo y perfil privados, estado técnico mínimo público local. |
 | D15 | Implementada | Navegación limitada a módulos funcionales. Añadir los accesos restantes conforme se completen. |
+| D16 | Implementada | Pacientes compartidos con código permanente, control de versión e inactivación reversible. La búsqueda usa POST para mantener nombres y documentos fuera de la URL. |
+| D17 | Provisional | Antecedentes generales opcionales solo en la ficha detallada. Las observaciones y el diagnóstico de cada evaluación quedan para la fase 5. |
