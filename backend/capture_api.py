@@ -26,6 +26,7 @@ class Consent(BaseModel):
     referencia: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$")
     consentimiento: StrictBool
     supervision: StrictBool
+    modalidad: Literal["resumen", "habitual", "piloto"] = "resumen"
 
 
 @router.post("/autorizar", status_code=201)
@@ -43,8 +44,8 @@ def authorize(data: Consent, request: Request):
             raise HTTPException(409, "La sesión se cerró o cambió. Actualiza la ficha.")
         result = db.execute(text("""
             INSERT INTO autorizacion_captura
-                (evaluacion_id, acceso_id, movimiento_id, lado, referencia, version_sesion)
-            SELECT :evaluacion_id, a.id, m.id, :lado, :referencia, :version
+                (evaluacion_id, acceso_id, movimiento_id, lado, referencia, version_sesion, modalidad)
+            SELECT :evaluacion_id, a.id, m.id, :lado, :referencia, :version, :modalidad
             FROM acceso a CROSS JOIN movimiento m
             WHERE a.token_hash=:token AND NOT a.revocado AND a.expira>now() AND m.codigo=:movimiento
             RETURNING id, expira
@@ -57,7 +58,7 @@ def authorize(data: Consent, request: Request):
 def verify(uid, token):
     with engine.connect() as db:
         row = db.execute(text("""
-            SELECT m.codigo, c.lado FROM autorizacion_captura c
+            SELECT m.codigo, c.lado, c.modalidad FROM autorizacion_captura c
             JOIN movimiento m ON m.id=c.movimiento_id
             JOIN acceso a ON a.id=c.acceso_id
             JOIN fisioterapeuta f ON f.id=a.fisioterapeuta_id
@@ -76,6 +77,9 @@ async def analyze(uid: UUID, request: Request, giro: Literal["0","90","180","270
                   espejo: bool=False):
     token = digest(request.cookies[COOKIE])
     context = await run_in_threadpool(verify, uid, token)
+    # El registro manual se realiza en la ficha externa del piloto antes de cada toma analizada.
+    if context["modalidad"] == "piloto" and request.headers.get("x-referencia-anotada") != "1":
+        raise HTTPException(409, "Anota la lectura del goniómetro antes de consultar el resultado.")
     mime = request.headers.get("content-type","").split(";")[0].strip().lower()
     if mime not in ("video/mp4", "video/webm"):
         raise HTTPException(415, "Formato no admitido. Usa MP4 o WebM.")
@@ -98,7 +102,8 @@ async def analyze(uid: UUID, request: Request, giro: Literal["0","90","180","270
                 raise HTTPException(422, "Archivo vacío.")
             data.seek(0)
             task = asyncio.create_task(run_in_threadpool(
-                analyze_clip, data, mime, context["codigo"], context["lado"], int(giro), espejo, cancel))
+                analyze_clip, data, mime, context["codigo"], context["lado"], int(giro), espejo, cancel,
+                include_frames=context["modalidad"] != "resumen"))
             try:
                 while not task.done():
                     await asyncio.wait([task], timeout=0.25)

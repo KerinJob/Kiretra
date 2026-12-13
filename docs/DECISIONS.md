@@ -29,3 +29,5 @@
 | D25 | Implementada | Se separan la marca original y el reloj creciente de inferencia. El diagnóstico web solo utiliza recursos fijos verificados localmente. |
 | D26 | Implementada | La constancia de consentimiento queda en PostgreSQL. Su vigencia operativa es de 15 minutos para la misma evaluación, acceso, versión, movimiento y lado. |
 | D27 | Provisional | PyAV decodifica en memoria la toma recibida. Se limitan peso, duración, resolución y cantidad de cuadros. La conservación del material del piloto se tratará al integrar las mediciones. |
+| D28 | Implementada | La API devuelve solo los puntos del lado y movimiento elegidos por cuadro válido. Se usa el tiempo de presentación y no se interpolan lecturas. |
+| D29 | Implementada | La autorización determina la modalidad. En piloto se requiere declaración por toma de la anotación manual en la ficha externa. Las autorizaciones previas solo permiten el resumen. |

@@ -8,8 +8,8 @@ from time import monotonic
 import av
 import cv2
 
-from angles import Movement, Side
-from pose import VisionError, detector, observe
+from angles import POINTS, Movement, Side
+from pose import Observation, detector, observe
 from video_frames import orient
 
 MAX_BYTES = 40 * 1024 * 1024
@@ -38,8 +38,21 @@ def check_size(w: int, h: int):
         raise InvalidClip("Usa una resolución de hasta 1920 × 1080, horizontal o vertical.")
 
 
+def overlay_frame(sample: Observation, movement: Movement, side: Side):
+    """Devolver solo referencias 2D válidas del lado solicitado, en orden A, B, C."""
+    reading = sample.angle(movement, side)
+    coordinates = None
+    if reading.angle is not None:
+        coordinates = []
+        for joint in POINTS[movement]:
+            p = sample.points[f"{joint}_{side}"]
+            coordinates.append([p.x, p.y])
+    return {"tiempo_ms": sample.timestamp_ms, "angulo": reading.angle,
+            "puntos": coordinates, "incidencia": reading.issue}
+
+
 def analyze_clip(data: BytesIO, mime: str, movement: Movement, side: Side,
-                 rotation: int, mirrored: bool, cancel: Event):
+                 rotation: int, mirrored: bool, cancel: Event, *, include_frames: bool = False):
     fmt, codecs = container_type(data, mime)
     began = monotonic()
     try:
@@ -56,6 +69,7 @@ def analyze_clip(data: BytesIO, mime: str, movement: Movement, side: Side,
             stream.codec_context.options = {"err_detect": "explode", "max_pixels": "2073600"}
             first = last = None
             times = []
+            samples = []
             issues = Counter()
             shape = None
             duration = 0
@@ -89,9 +103,12 @@ def analyze_clip(data: BytesIO, mime: str, movement: Movement, side: Side,
                     if shape and image.shape != shape:
                         raise InvalidClip("La resolución cambia durante la toma.")
                     shape = image.shape
-                    reading = observe(model, image, index, ms, stamp, "video").angle(movement, side)
-                    if reading.issue:
-                        issues[reading.issue] += 1
+                    sample = observe(model, image, index, ms, stamp, "video")
+                    info = overlay_frame(sample, movement, side)
+                    if info["incidencia"]:
+                        issues[info["incidencia"]] += 1
+                    if include_frames:
+                        samples.append(info)
             if not shape or len(times) < 2:
                 raise InvalidClip("No se pudieron leer al menos dos fotogramas.")
             if stream.frames and len(times) != stream.frames:
@@ -102,8 +119,12 @@ def analyze_clip(data: BytesIO, mime: str, movement: Movement, side: Side,
                 raise InvalidClip("El video excede los 30 segundos.")
             if declared and duration + 250 < declared * 1000:
                 raise InvalidClip("El video terminó antes de lo previsto.")
-            return {"fotogramas": len(times), "validos": len(times)-sum(issues.values()),
+            report = {"fotogramas": len(times), "validos": len(times)-sum(issues.values()),
                     "duracion_ms": duration, "ancho": shape[1], "alto": shape[0],
                     "incidencias": dict(issues), "procesamiento_ms": round((monotonic()-began)*1000)}
+            if include_frames:
+                report.update(cuadros=samples, movimiento=movement, lado=side,
+                              referencias=list(POINTS[movement]))
+            return report
     except (av.FFmpegError, cv2.error, OverflowError, ZeroDivisionError) as exc:
         raise InvalidClip("No se pudo decodificar el video. Revisa el formato o repite la toma.") from exc

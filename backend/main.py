@@ -19,7 +19,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 
 
-app = FastAPI(title="Kiretra", version="0.6.3", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="Kiretra", version="0.6.4", docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 app.include_router(router)
 app.include_router(capture_router)

@@ -2,7 +2,9 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 6.3 · Captura e importación de video.** En una evaluación de una sesión abierta, pulsa **Capturar video**. Confirma el consentimiento y la supervisión antes de usar la cámara o importar un archivo MP4 o WebM. Se ofrece un resumen temporal de calidad, sin almacenar el video. [Guía de uso](docs/sprints/sprint-06-3.md) y [límites de captura](docs/computer-vision/capture-input.md).
+**Fase 6.4 · Revisión angular en video.** En una evaluación abierta, selecciona uso habitual o piloto y analiza una toma. Reproduce, pausa y revisa en pantalla el ángulo y los puntos del lado seleccionado. En piloto anota primero la referencia en la ficha externa. [Uso del visor](docs/computer-vision/video-overlay.md) y [pruebas de la fase 6.4](docs/sprints/sprint-06-4.md).
+
+En una evaluación de una sesión abierta, pulsa **Capturar video**. Confirma el consentimiento y la supervisión antes de usar la cámara o importar un archivo MP4 o WebM. Se ofrece un resumen temporal de calidad, sin almacenar el video. [Guía de uso](docs/sprints/sprint-06-3.md) y [límites de captura](docs/computer-vision/capture-input.md).
 
 En [Estado del sistema](http://127.0.0.1:8000/#estado) pulsa **Probar detección** para ver los resultados del clip de referencia. Consulta [la verificación](docs/sprints/sprint-06-2.md) y [la guía técnica](docs/computer-vision/pose-frames.md).
 
@@ -12,7 +14,7 @@ Abre [Sesiones](http://127.0.0.1:8000/#sesiones) para consultar el historial, re
 
 Desde [Agenda](http://127.0.0.1:8000/#agenda) puedes programar, reprogramar, cancelar y atender con o sin cita. Consulta la [guía del sprint 04](docs/sprints/sprint-04.md).
 
-Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. La superposición angular y el registro de mediciones siguen pendientes.
+Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. La selección definitiva y el registro de mediciones siguen pendientes.
 
 ## Iniciar en Windows
 

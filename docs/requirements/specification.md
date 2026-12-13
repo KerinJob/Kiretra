@@ -10,7 +10,7 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 | RF04 | Atender con o sin cita | Identificar al profesional real y conservar al responsable habitual | F04 |
 | RF05 | Documentar la atención | Vincular evaluaciones y observaciones a una sesión abierta | F04, I-01 |
 | RF06 | Grabar o importar una toma | Elegir movimiento y lado, revisar video y repetir si falla | F05, I-02 |
-| RF07 | Revisar la estimación | Mostrar fotograma, puntos, segmentos y grados. Permitir cambiar fotograma y confirmar | U-01 a U-03, A-01 |
+| RF07 | Revisar la estimación | Mostrar fotograma, puntos, segmentos y grados. Permitir cambiar fotograma y confirmar | U-01 a U-03, V-03, A-01 |
 | RF08 | Recuperar el resultado | Guardar automáticamente el valor confirmado y sus datos de origen | I-01 |
 | RF09 | Comparar sesiones | Mostrar fechas, valores y variación para igual paciente, movimiento y lado | I-03, A-02 |
 | RF10 | Reintentar una toma | Registrar el motivo y conservar el intento original sin inventar una lectura | I-02 |
@@ -36,6 +36,8 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 - RN12. Comprobar la versión de la sesión al documentar y cerrar. Tras el cierre, conservar las notas y evaluaciones para consulta incluso al inactivar al paciente.
 
 - RN13. Una autorización de captura identifica evaluación, versión de sesión, acceso profesional, referencia de consentimiento, movimiento y lado. Comprobar identidad, vigencia y sesión abierta al recibir y entregar resultados.
+
+- RN14. Asociar la modalidad a la autorización y en piloto exigir la confirmación de referencia externa en cada análisis. Mostrar únicamente el ángulo y los tres puntos requeridos del cuadro válido. Si falta la lectura, retirar el trazado y explicar la incidencia.
 
 ## Requisitos no funcionales verificables
 

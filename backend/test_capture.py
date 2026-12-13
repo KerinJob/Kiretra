@@ -8,7 +8,8 @@ import numpy as np
 import pytest
 from sqlalchemy import text
 
-from clip import MAX_BYTES, InvalidClip, analyze_clip
+from clip import MAX_BYTES, InvalidClip, analyze_clip, overlay_frame
+from test_pose import example, sample
 from test_agenda import setup, client, engine, S
 from vision_check import sample_image
 
@@ -26,6 +27,22 @@ def video(codec="libvpx", frames=4, image=None, rate=10):
             out.mux(stream.encode(frame))
         out.mux(stream.encode())
     return buf.getvalue()
+
+
+def test_overlay_only_selected_points_and_zero():
+    observed = sample([example()])
+    assert overlay_frame(observed, "flexion_codo", "I") == {
+        "tiempo_ms": 0, "angulo": 0, "incidencia": None,
+        "puntos": [[.7, .2], [.8, .2], [.9, .2]],
+    }
+    assert overlay_frame(observed, "abduccion_hombro", "I")["puntos"] == [
+        [.7, .8], [.7, .2], [.8, .2],
+    ]
+    body = example()
+    body[16].visibility = 0.25
+    missing = overlay_frame(sample([body]), "flexion_codo", "D")
+    assert missing["angulo"] is None and missing["puntos"] is None
+    assert missing["incidencia"] == "confianza_insuficiente"
 
 
 def test_validation():
@@ -77,6 +94,23 @@ def test_capture(setup):
             result=await c.post(url,content=raw,headers=headers)
             assert result.status_code==200,result.text
             assert result.json()["validos"]==4 and "angulo" not in result.text
+            assert "cuadros" not in result.json()
+            for mode in ("habitual", "piloto"):
+                grant = await c.post(base, json={**data, "modalidad": mode})
+                endpoint = "/api/capturas/"+grant.json()["id"]+"/analizar"
+                allow = dict(headers)
+                if mode == "piloto":
+                    blocked = await c.post(endpoint, content=raw, headers=headers)
+                    assert blocked.status_code == 409 and "cuadros" not in blocked.text
+                    allow["X-Referencia-Anotada"] = "1"
+                trace = await c.post(endpoint, content=raw, headers=allow)
+                assert trace.status_code == 200, trace.text
+                report = trace.json()
+                assert report["referencias"] == ["cadera","hombro","codo"]
+                assert report["lado"] == "I"
+                assert [r["tiempo_ms"] for r in report["cuadros"]] == [0,100,200,300]
+                assert all(len(r["puntos"]) == 3 and 0 <= r["angulo"] <= 180
+                           for r in report["cuadros"])
             with engine.begin() as db:
                 db.execute(text("UPDATE autorizacion_captura SET expira=now() WHERE id=:id"),
                            {"id":auth.json()["id"]})

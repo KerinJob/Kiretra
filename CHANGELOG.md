@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 6.4 · 2026-12-13
+
+- Superposición en video de puntos del lado elegido, segmentos, arco y ángulo con control de tiempo.
+- Visualización de incidencias por cuadro y función para ocultar el trazado.
+- Migración 0008 para distinguir uso habitual, piloto y resumen anterior.
+
 ## Fase 6.3 · 2026-12-13
 
 - Captura de cámara sin audio e importación local de MP4 y WebM desde evaluaciones abiertas.

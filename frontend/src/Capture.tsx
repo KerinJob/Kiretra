@@ -4,18 +4,12 @@ import { apiRequest } from './patientApi'
 import type { Evaluation, Session } from './sessionApi'
 import { GuideButton } from './MovementGuide'
 import './capture.css'
+import { FrameSummary, Overlay, ReviewControls, reasons, useClipFrame, type Report } from './VideoOverlay'
 
 type Props = {session:Session; evaluation:Evaluation; close:()=>void}
 type Authorization = {id:string; expira:string}
 type Clip = {blob:Blob; url:string; label:string; mime:string}
-type Report = {ancho:number; alto:number; duracion_ms:number; fotogramas:number; validos:number; incidencias:Record<string,number>}
 const MAX_BYTES=40*1024*1024
-const reasons: Record<string,string>={
-  sin_persona:'Sin persona detectada', varias_personas:'Varias personas',
-  punto_ausente:'Punto corporal ausente', confianza_insuficiente:'Visibilidad o presencia insuficiente',
-  calidad_no_disponible:'Calidad desconocida', coordenada_invalida:'Coordenada inválida',
-  fuera_de_cuadro:'Punto fuera del encuadre', segmento_degenerado:'Segmento demasiado corto',
-}
 
 export function Capture({session,evaluation,close}:Props){
   const dialog=useRef<HTMLDialogElement>(null)
@@ -41,6 +35,10 @@ export function Capture({session,evaluation,close}:Props){
   const [turn,setTurn]=useState(0)
   const [mirror,setMirror]=useState(false)
   const [report,setReport]=useState<Report>()
+  const [mode,setMode]=useState('')
+  const [manual,setManual]=useState(false)
+  const [visible,setVisible]=useState(true)
+  const index=useClipFrame(preview,report)
   const [error,setError]=useState('')
   const [busy,setBusy]=useState(false)
   const [expired,setExpired]=useState(false)
@@ -68,6 +66,7 @@ export function Capture({session,evaluation,close}:Props){
   }
   function discard(){
     release()
+    setManual(false);setVisible(true)
     setClip(undefined);setCamera('off');setReport(undefined);setError('')
     setPlaying(false);setReady(false);setTurn(0);setMirror(false);setBusy(false)
   }
@@ -101,12 +100,12 @@ export function Capture({session,evaluation,close}:Props){
 
   async function authorize(e:FormEvent<HTMLFormElement>){
     e.preventDefault()
-    if(!agreed||!side||busy)return
+    if(!agreed||!side||!mode||busy)return
     setBusy(true);setError('');setExpired(false)
     try{
       setAuth(await apiRequest<Authorization>('/capturas/autorizar',{
         evaluacion_id:evaluation.id,version:session.version,movimiento:movement,lado:side,
-        referencia:reference.trim(),consentimiento:agreed,supervision:agreed,
+        referencia:reference.trim(),modalidad:mode,consentimiento:agreed,supervision:agreed,
       }))
     }catch(err){setError((err as Error).message)}
     finally{setBusy(false)}
@@ -169,7 +168,7 @@ export function Capture({session,evaluation,close}:Props){
     }catch{discard();setError('El navegador no permite esta grabación. Puedes importar un archivo.')}
   }
   async function analyze(){
-    if(!clip||!auth||!ready||busy)return
+    if(!clip||!auth||!ready||busy||(mode==='piloto'&&!manual))return
     preview.current?.pause()
     setBusy(true);setError('');setReport(undefined)
     const controller=new AbortController()
@@ -177,12 +176,23 @@ export function Capture({session,evaluation,close}:Props){
     const timeout=window.setTimeout(()=>controller.abort(),150000)
     try{
       const res=await fetch('/api/capturas/'+auth.id+'/analizar?giro='+turn+'&espejo='+mirror,{
-        method:'POST',headers:{'X-Kiretra':'1','Content-Type':clip.mime},body:clip.blob,signal:controller.signal,
+        method:'POST',headers:{'X-Kiretra':'1','Content-Type':clip.mime,'X-Referencia-Anotada':manual?'1':'0'},body:clip.blob,signal:controller.signal,
       })
       if(res.status===401){window.location.replace('/');return}
       const result=await res.json()
       if(!res.ok)throw Error(result.detail||'No se pudo analizar el video.')
-      if(abort.current===controller)setReport(result)
+      if(abort.current===controller){
+        if(!result.cuadros?.length)throw Error('Actualiza la aplicación para ver el trazado.')
+        const v=preview.current
+        if(!v)return
+        const aspect=turn%180?v.videoHeight/v.videoWidth:v.videoWidth/v.videoHeight
+        if(Math.abs(aspect/(result.ancho/result.alto)-1)>0.01){
+          throw Error('El formato de imagen no coincide con la vista previa. Usa un video con píxeles cuadrados.')
+        }
+        setReport(result)
+        setManual(false)
+        dialog.current?.scrollTo(0,0)
+      }
     }catch(err){
       if(abort.current===controller)setError(controller.signal.aborted?'Procesamiento interrumpido. Prueba una toma más corta.':(err as Error).message)
     }finally{
@@ -191,26 +201,38 @@ export function Capture({session,evaluation,close}:Props){
     }
   }
 
-  return <dialog ref={dialog} className="capture" aria-labelledby="capture-title" onCancel={e=>{e.preventDefault();leave()}}>
+  function playPause(){
+    const v=preview.current
+    if(v?.paused)void v.play().catch(()=>setError('No se pudo reproducir.'))
+    else v?.pause()
+  }
+  return <dialog ref={dialog} className={report?"capture review":"capture"} aria-labelledby="capture-title" onCancel={e=>{e.preventDefault();leave()}}>
     <div className="care-flex"><h2 id="capture-title">Video de evaluación</h2>
       <button aria-label="Cerrar captura" onClick={leave}><X size={21}/></button></div>
     <p className="capture-name">{session.paciente} · {session.codigo}</p>
     <p className="capture-reason">{evaluation.motivo}</p>
     {!auth?<form onSubmit={authorize}>
       {expired&&<p role="alert">La autorización venció. Vuelve a confirmarla.</p>}
-      <label>Movimiento<select aria-label="Movimiento" value={movement} onChange={e=>setMovement(e.target.value)}>
+      <label>Movimiento<select aria-label="Movimiento" disabled={busy} value={movement} onChange={e=>setMovement(e.target.value)}>
         <option value="flexion_codo">Flexión de codo</option><option value="abduccion_hombro">Abducción de hombro</option>
       </select></label>
       <div className="care-flex capture-hint"><span>{elbow?'De perfil · Plano sagital':'De frente · Plano frontal'}</span><GuideButton code={movement}/></div>
-      <fieldset className="side"><legend>Lado del paciente</legend>
+      <fieldset disabled={busy} className="side"><legend>Lado del paciente</legend>
         {['D','I'].map(s=><label key={s}><input type="radio" name="lado" value={s} checked={side===s} onChange={()=>setSide(s)}/>{s==='D'?'Derecho':'Izquierdo'}</label>)}
       </fieldset>
+      <label className="review-mode">Uso de la toma
+        <select aria-label="Uso de la toma" required disabled={busy} value={mode} onChange={e=>setMode(e.target.value)}>
+          <option value="">Selecciona una opción</option>
+          <option value="habitual">Evaluación habitual</option>
+          <option value="piloto">Piloto con goniómetro</option>
+        </select>
+      </label>
       <label>Referencia del consentimiento<input autoComplete="off" value={reference} maxLength={64} placeholder="Código del documento, sin nombres" required onChange={e=>setReference(e.target.value)}/></label>
       {reference&&!validRef&&<p role="alert">Usa de 3 a 64 caracteres. Empieza con una letra o número. Ejemplo: P-01.</p>}
       <label className="consent"><input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)}/>
         Confirmo que existe consentimiento documentado para esta toma y que se realiza bajo supervisión profesional.</label>
       <p className="privacy"><LockKeyhole size={16}/>Se registra la referencia. El video se procesa en este equipo sin guardarse en la ficha.</p>
-      <button className="primary" disabled={busy||!agreed||!side||!validRef}>Confirmar y continuar</button>
+      <button className="primary" disabled={busy||!agreed||!side||!mode||!validRef}>Confirmar y continuar</button>
     </form>:<>
       <div className="capture-hint"><strong>{elbow?'Flexión de codo':'Abducción de hombro'} · {side==='D'?'Derecho':'Izquierdo'}</strong>
         <p>{elbow?'De perfil, con hombro, codo y muñeca visibles.':'De frente, con cadera, hombro y codo visibles.'} Una persona por toma.</p></div>
@@ -234,24 +256,33 @@ export function Capture({session,evaluation,close}:Props){
             <button className="stop" onClick={()=>{if(recorder.current?.state==='recording')recorder.current.stop()}}><CircleStop/>Detener · {seconds} s</button>}
         </div>
       </>}
-      {clip&&<>
+      {clip&&<div className={report?'review-layout':''}>
+        <div>
         <div className="clip-frame">
           <video ref={preview} playsInline muted preload="auto" disablePictureInPicture src={clip.url}
-            style={{transform:'scaleX('+(mirror?-1:1)+') rotate('+turn+'deg)',width:turn%180?'70%':'100%',height:turn%180?'140%':'100%'}}
+            style={{transform:'scaleX('+(mirror?-1:1)+') rotate('+turn+'deg)',width:turn%180?'70%':'100%',height:turn%180?'142.857142857%':'100%'}}
             onLoadedData={e=>{
               const v=e.currentTarget
               if(Number.isFinite(v.duration)&&v.duration>30.05){setError('El video supera los 30 segundos.');return}
               setReady(true)
             }} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
             onError={()=>{setReady(false);setError('No se puede reproducir el archivo. Revisa el formato o selecciona otro video.')}}/>
+          {report&&visible&&<Overlay report={report} index={index}/>}
         </div>
+        {report&&<ReviewControls report={report} index={index} video={preview}
+          visible={visible} toggle={()=>setVisible(v=>!v)} playing={playing} playPause={playPause}/>}
         <div className="care-flex clip-tools">
-          <button disabled={!ready||busy} onClick={()=>{const v=preview.current;if(v?.paused)void v.play().catch(()=>setError('No se pudo reproducir.'));else v?.pause()}}>
-            {playing?<Pause size={17}/>:<Play size={17}/>}{playing?'Pausar':'Reproducir'}</button>
-          <button disabled={busy} onClick={()=>{setTurn((turn+90)%360);setReport(undefined)}}><RotateCw size={17}/>Girar · {turn}°</button>
-          <button aria-pressed={mirror} disabled={busy} onClick={()=>{setMirror(!mirror);setReport(undefined)}}><FlipHorizontal size={17}/>Espejo</button>
+          {!report&&<button disabled={!ready||busy} onClick={playPause}>
+            {playing?<Pause size={17}/>:<Play size={17}/>}{playing?'Pausar':'Reproducir'}</button>}
+          <button disabled={busy} onClick={()=>{setTurn((turn+90)%360);setReport(undefined);setVisible(true)}}><RotateCw size={17}/>Girar · {turn}°</button>
+          <button aria-pressed={mirror} disabled={busy} onClick={()=>{setMirror(!mirror);setReport(undefined);setVisible(true)}}><FlipHorizontal size={17}/>Espejo</button>
         </div>
-        <p>{clip.label} · {clip.blob.size<1048576?Math.ceil(clip.blob.size/1024)+' KiB':(clip.blob.size/1048576).toFixed(2)+' MiB'}</p>
+        <p className="clip-description">{clip.label} · {clip.blob.size<1048576?Math.ceil(clip.blob.size/1024)+' KiB':(clip.blob.size/1048576).toFixed(2)+' MiB'}</p>
+        </div>
+        <div>
+        {report&&<FrameSummary report={report} index={index}/>}
+        {mode==='piloto'&&!report&&<label className="consent"><input type="checkbox" disabled={busy} checked={manual} onChange={e=>setManual(e.target.checked)}/>
+          Ya anoté en la ficha externa la lectura del goniómetro de esta toma, en el mismo lado y posición.</label>}
         {busy&&<p role="status">Analizando la toma en este equipo…</p>}
         {report&&<div className={report.validos?"capture-report":"capture-report retry-take"} role="status">
           <strong>{report.validos?<CheckCircle2 size={18}/>:<TriangleAlert size={18}/>}{report.validos?'Toma procesada':'Sin lectura válida. Repite la toma.'}</strong>
@@ -260,8 +291,9 @@ export function Capture({session,evaluation,close}:Props){
           <small>Resumen temporal. No se guardaron el video ni los ángulos.</small>
         </div>}
         <div className="care-flex clip-footer"><button onClick={discard}>{busy?'Cancelar análisis':'Descartar y repetir'}</button>
-          {!report&&<button className="primary" disabled={!ready||busy} onClick={analyze}><ScanLine size={18}/>Analizar toma</button>}</div>
-      </>}
+          {!report&&<button className="primary" disabled={!ready||busy||(mode==='piloto'&&!manual)} onClick={analyze}><ScanLine size={18}/>Analizar toma</button>}</div>
+        </div>
+      </div>}
     </>}
     {error&&<p role="alert">{error}</p>}
   </dialog>
