@@ -1,6 +1,6 @@
 # Plan de pruebas y piloto
 
-Estado inicial de todos los casos: **no ejecutado**. Para cada ejecución registrar versión, entorno, fecha, responsable codificado, resultado observado, estado, evidencia e incidencia. Usar datos sintéticos en las pruebas funcionales. Solo la comprobación técnica usa tomas consentidas del piloto.
+F01 aprobado en desarrollo el 12 de diciembre de 2026 según [el sprint 02](../sprints/sprint-02.md). Los demás casos permanecen pendientes. Para cada ejecución registrar versión, entorno, fecha, responsable codificado, resultado observado, estado, evidencia e incidencia. Usar datos sintéticos en las pruebas funcionales. Solo la comprobación técnica usa tomas consentidas del piloto.
 
 | Caso | Acción | Resultado esperado |
 |---|---|---|

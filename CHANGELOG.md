@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 2 · 2026-12-12
+
+- Cuentas individuales desde consola, migración 0002, sesiones revocables y rutas protegidas.
+- Acceso, inicio, perfil, estado y cierre con navegación adaptable.
+- Pruebas F01 y documentación de cuentas y demostración.
+
 ## Fase 1 · 2026-12-12
 
 - Inicio local con PowerShell, PostgreSQL aislado y migración 0001.

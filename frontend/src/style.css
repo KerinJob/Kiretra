@@ -1,25 +1,75 @@
 @import "tailwindcss";
-body { font: 15px/1.5 "Segoe UI", sans-serif; background: #f5f8f6; color: #18342c; }
-.wrap { width: min(860px, 90%); margin: auto; }
-header { background: white; border-bottom: 1px solid #dce6df; padding: 19px 0; color: #50675e; }
-.brand { display: flex; align-items:center; gap:10px; font-size:24px; font-weight:700; letter-spacing:-1px; color:#134c3a }
-.eyebrow { margin-top:clamp(38px,8vh,90px); font-size:12px; letter-spacing:2px; font-weight:700; color:#167251 }
-h1 { font-weight:650; font-size:clamp(29px,5vw,40px); letter-spacing:-1.4px; margin:5px 0 24px }
-h2 { font-size:20px; font-weight:650; letter-spacing:-.45px }
-p { font-size:14px; color:#536b61 }
-.panel,article { background:white; border:1px solid #dae5dd; border-radius:18px; box-shadow:0 4px 14px #123b2905; overflow:hidden }
-.summary,.service,article,button { display:flex; align-items:center; gap:16px }
-.summary { padding:30px; background:linear-gradient(110deg,#e4f6e9,#f5fcf6); justify-content:space-between; flex-wrap:wrap }
-.badge { display:grid; place-items:center; border-radius:100%; background:#fff0d5; color:#874206; width:44px; height:44px; flex-shrink:0 }
-.online,.checking { background:#116448; color:white }
-button { background:#125e45; color:white; padding:12px 17px; border-radius:10px; font-weight:600; font-size:14px; gap:9px; cursor:pointer }
-button:hover { background:#084a34 }
-button:disabled { opacity:.65; cursor:wait }
-.service { padding:20px 30px; border-top:1px solid #e6ede8 }
-.service span { margin-left:auto; font-size:13px; font-weight:600 }
-.good { color:#116448; background:#eaf8ee; padding:4px 10px; border-radius:20px }
-.catalog { margin:33px 0 15px }
-article { padding:23px; border-radius:14px }
-article svg,.service svg { color:#237858 }
-main { padding-bottom:40px }
-@media(max-width:600px){.summary,.service {padding:18px}.service{gap:9px}button{width:100%;justify-content:center}.service span{font-size:12px} }
+:root{font:16px/1.5 "Segoe UI",sans-serif;color:#13392f;background:#fff}
+button,a{cursor:pointer;transition:background .18s,color .18s}
+button:disabled{opacity:.65;cursor:wait}
+button:focus-visible,a:focus-visible{outline:3px solid #4ba989;outline-offset:3px}
+button,.brand,.foot,.profile,nav a,article{display:flex;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:27px;letter-spacing:-1.2px;color:#0b523e;line-height:1}
+p,small{color:#566d66}
+h1,h2{font-weight:650;line-height:1.2;letter-spacing:-.045em}
+h1{font-size:clamp(34px,3vw,46px);margin:10px 0 12px}
+h2{font-size:23px;margin:36px 0 18px;letter-spacing:-.025em}
+.eyebrow{font-size:12px;letter-spacing:.16em;font-weight:700;text-transform:uppercase;color:#0f7353}
+.login{min-height:100dvh;display:grid;grid-template-columns:49% 51%;padding:18px}
+.entry{display:flex;flex-direction:column;justify-content:space-between;gap:54px;padding:clamp(24px,5vh,60px) 12%}
+.entry form{width:min(100%,396px);align-self:center}
+label{display:block;font-size:14px;font-weight:600;margin:24px 0 8px}
+form>p+label{margin-top:36px}
+.field{border:1px solid #cddbd6;border-radius:12px;padding:0 15px;display:flex;align-items:center;gap:12px;color:#637c74}
+.field:focus-within{box-shadow:0 0 0 3px #d9f3e6;border-color:#16815e}
+.field svg{width:19px;height:19px;flex-shrink:0}
+.field button{padding:10px 0 10px 5px}
+input{outline:none;color:#13392f;width:100%;height:52px;min-width:0}
+input::placeholder{color:#667b74}
+.primary{background:#096748;color:white;min-height:52px;padding:12px 22px;margin-top:30px;border-radius:12px;font-weight:600;justify-content:center}
+form .primary{width:100%}
+.primary:hover{background:#074d38}
+.foot{font-size:13px;gap:8px}
+.art,.welcome{background:radial-gradient(ellipse at 80% 10%,#267963,transparent 68%),#073f35;border-radius:26px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.art .motion{width:100%;max-height:88vh}
+[role=alert]{margin-top:15px;color:#a12c27;font-size:14px}
+.loading{margin:20vh auto;text-align:center}
+.workspace{display:grid;grid-template-columns:254px minmax(0,1fr);min-height:100dvh;background:#f4f8f6}
+aside{background:white;border-right:1px solid #dfe9e5;padding:32px 20px;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh}
+aside .brand{margin-left:12px}
+nav{margin-top:56px;display:grid;gap:6px}
+nav a,.logout{padding:14px 16px;border-radius:11px;font-size:15px;font-weight:600;color:#4b635c}
+nav a:hover,.logout:hover{background:#f1f7f4}
+nav a[aria-current]{color:#095b42;background:#dff5e9}
+.logout{margin-top:auto}
+header{background:white;display:flex;align-items:center;padding:19px 5%;gap:12px;border-bottom:1px solid #dfe9e5;font-weight:600}
+.profile{margin-left:auto;font-size:14px;max-width:55%;overflow-wrap:anywhere}
+.profile small{display:block;font-size:12px;font-weight:400}
+.profile b,.avatar{width:42px;height:42px;border-radius:50%;background:#daf3e6;color:#0d6549;display:grid;place-items:center;flex-shrink:0}
+.content{width:90%;max-width:1100px;margin:44px auto;overflow-wrap:anywhere}
+.welcome{position:relative;color:white;justify-content:start;min-height:232px;padding:36px 5%}
+.welcome div{width:62%}
+.welcome p{color:#dcf8e9}
+.welcome .eyebrow{color:#bcf9a8}
+.welcome .motion{position:absolute;right:2%;width:36%;max-height:130%}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article,.box{background:white;padding:26px;border-radius:17px;border:1px solid #dfe9e5}
+article svg{color:#0c6b50;background:#e5f8ed;border-radius:12px;padding:12px;width:48px;height:48px;flex-shrink:0}
+article p{font-size:14px;margin-top:3px}
+.box{margin-top:28px;max-width:600px}
+.box h2{margin:16px 0 6px}
+hr{margin:24px 0;border-color:#dfe9e5}
+.mobile{display:none}
+@media(max-width:900px){
+ .entry{padding:24px 8%}
+ .workspace{display:block}
+ aside{position:fixed;left:0;z-index:3;width:270px;display:none}
+ aside.open,.mobile{display:flex}
+ .scrim{position:fixed;inset:0;background:#052c2580;z-index:2}
+}
+@media(max-width:720px){
+ .login{display:flex;padding:0}
+ .entry{padding:36px 7%;width:100%;gap:40px}
+ .art,.profile span{display:none}
+ .cards{grid-template-columns:1fr}
+ .welcome{min-height:180px;border-radius:18px;padding:22px}
+ .welcome .motion{right:-10%;opacity:.5}
+ .welcome div{width:82%;z-index:1}
+ .content{margin:24px auto}
+ .foot{font-size:12px}
+}

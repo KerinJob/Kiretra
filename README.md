@@ -2,7 +2,7 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 1 · Fundamentos locales.** La pantalla de estado consulta el catálogo de movimientos en PostgreSQL. Esta versión es de desarrollo y todavía no admite pacientes ni mediciones.
+**Fase 2 · Acceso individual y panel principal.** La interfaz permite iniciar sesión, consultar el catálogo y perfil, comprobar el estado y cerrar sesión. Esta versión es de desarrollo y todavía no admite pacientes ni mediciones.
 
 ## Iniciar en Windows
 
@@ -19,6 +19,26 @@ En el equipo ya preparado, ejecutar:
 ```
 
 Abrir [Kiretra local](http://127.0.0.1:8000) o consultar [la API](http://127.0.0.1:8000/api/health). Ctrl+C detiene la API. Para detener también la base usar `.\.venv\Scripts\python backend/local_db.py stop`. Las credenciales, el modelo y el clúster de desarrollo quedan en %LOCALAPPDATA%\Kiretra. No compartir esa carpeta. Si el puerto 55432 está ocupado, revisar el conflicto sin detener otros servicios. Consultar postgres.log en esa carpeta para fallos de arranque.
+
+## Acceso de fisioterapeutas
+
+Con la base iniciada, usar otra terminal PowerShell en la raíz. El responsable local crea una cuenta por profesional. Sustituir el usuario y nombre del ejemplo. La consola pide la contraseña dos veces sin mostrarla (12 a 128 caracteres). Los usuarios admiten de 3 a 48 letras sin tilde, números, puntos, guiones y guiones bajos.
+
+```powershell
+.\.venv\Scripts\python backend/accounts.py crear ana --nombre "Ana Ejemplo"
+```
+
+Para restablecer la contraseña, desactivar o reactivar, elegir el comando correspondiente:
+
+```powershell
+.\.venv\Scripts\python backend/accounts.py clave ana
+.\.venv\Scripts\python backend/accounts.py desactivar ana
+.\.venv\Scripts\python backend/accounts.py activar ana
+```
+
+En la PC original de desarrollo se preparó una cuenta ficticia `demo`. Para copiar su clave al portapapeles ejecutar `.\Copiar-ClaveDemo.ps1` con el mismo usuario de Windows. El secreto está cifrado fuera del proyecto. El script solo lo copia, no lo actualiza si cambias la contraseña. No hay cuentas predeterminadas en instalaciones nuevas. Desactivar la cuenta de demostración antes de utilizar datos reales.
+
+Ver [flujo y pruebas del sprint 02](docs/sprints/sprint-02.md).
 
 ## Desarrollo y pruebas
 

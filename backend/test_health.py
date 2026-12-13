@@ -7,7 +7,7 @@ import main
 
 async def get_health():
     transport = httpx.ASGITransport(app=main.app)
-    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+    async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1") as client:
         return await client.get("/api/health")
 
 
@@ -15,10 +15,7 @@ def test_catalogo_local():
     result = asyncio.run(get_health())
     assert result.status_code == 200
     assert result.headers["cache-control"] == "no-store"
-    assert result.json() == {"status": "ok", "movimientos": [
-        {"codigo": "flexion_codo", "nombre": "Flexión de codo", "plano": "Sagital"},
-        {"codigo": "abduccion_hombro", "nombre": "Abducción de hombro", "plano": "Frontal"},
-    ]}
+    assert result.json() == {"status": "ok"}
 
 
 def test_fallo_sin_filtrar_credenciales(monkeypatch):

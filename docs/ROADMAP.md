@@ -1,6 +1,6 @@
 # Plan incremental
 
-Fases 0 y 1 completadas. Fases 2 a 8 pendientes. Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
+Fases 0, 1 y 2 completadas. Fases 3 a 8 pendientes. Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
 
 | Fase | Entrega | Criterio de salida |
 |---|---|---|
