@@ -2,7 +2,36 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 0 · Diseño.** El repositorio contiene la especificación inicial. Todavía no hay aplicación ejecutable, instalación ni resultados de pacientes.
+**Fase 1 · Fundamentos locales.** La pantalla de estado consulta el catálogo de movimientos en PostgreSQL. Esta versión es de desarrollo y todavía no admite pacientes ni mediciones.
+
+## Iniciar en Windows
+
+Usar PowerShell 7.4 o superior, Python 3.11 con el lanzador py, Node 24 con npm y PostgreSQL 17 con initdb y pg_ctl en PATH. Desde la raíz del proyecto, solo durante la instalación o al actualizar dependencias, ejecutar con Internet:
+
+```powershell
+.\Start-Kiretra.ps1 -Setup
+```
+
+En el equipo ya preparado, ejecutar:
+
+```powershell
+.\Start-Kiretra.ps1
+```
+
+Abrir [Kiretra local](http://127.0.0.1:8000) o consultar [la API](http://127.0.0.1:8000/api/health). Ctrl+C detiene la API. Para detener también la base usar `.\.venv\Scripts\python backend/local_db.py stop`. Las credenciales, el modelo y el clúster de desarrollo quedan en %LOCALAPPDATA%\Kiretra. No compartir esa carpeta. Si el puerto 55432 está ocupado, revisar el conflicto sin detener otros servicios. Consultar postgres.log en esa carpeta para fallos de arranque.
+
+## Desarrollo y pruebas
+
+Con la base iniciada, ejecutar desde la raíz:
+
+```powershell
+.\.venv\Scripts\python -m pytest backend -q
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend test
+.\.venv\Scripts\python backend/vision_check.py
+```
+
+Playwright utiliza Edge instalado y levanta una API temporal en 8011. Para edición en vivo, mantener la API en 8000 y usar `npm.cmd --prefix frontend run dev` en otra terminal. Consultar [el sprint 01](docs/sprints/sprint-01.md) para la inferencia positiva y resultados.
 
 ## Recorrido previsto
 

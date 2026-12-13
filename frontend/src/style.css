@@ -1,0 +1,25 @@
+@import "tailwindcss";
+body { font: 15px/1.5 "Segoe UI", sans-serif; background: #f5f8f6; color: #18342c; }
+.wrap { width: min(860px, 90%); margin: auto; }
+header { background: white; border-bottom: 1px solid #dce6df; padding: 19px 0; color: #50675e; }
+.brand { display: flex; align-items:center; gap:10px; font-size:24px; font-weight:700; letter-spacing:-1px; color:#134c3a }
+.eyebrow { margin-top:clamp(38px,8vh,90px); font-size:12px; letter-spacing:2px; font-weight:700; color:#167251 }
+h1 { font-weight:650; font-size:clamp(29px,5vw,40px); letter-spacing:-1.4px; margin:5px 0 24px }
+h2 { font-size:20px; font-weight:650; letter-spacing:-.45px }
+p { font-size:14px; color:#536b61 }
+.panel,article { background:white; border:1px solid #dae5dd; border-radius:18px; box-shadow:0 4px 14px #123b2905; overflow:hidden }
+.summary,.service,article,button { display:flex; align-items:center; gap:16px }
+.summary { padding:30px; background:linear-gradient(110deg,#e4f6e9,#f5fcf6); justify-content:space-between; flex-wrap:wrap }
+.badge { display:grid; place-items:center; border-radius:100%; background:#fff0d5; color:#874206; width:44px; height:44px; flex-shrink:0 }
+.online,.checking { background:#116448; color:white }
+button { background:#125e45; color:white; padding:12px 17px; border-radius:10px; font-weight:600; font-size:14px; gap:9px; cursor:pointer }
+button:hover { background:#084a34 }
+button:disabled { opacity:.65; cursor:wait }
+.service { padding:20px 30px; border-top:1px solid #e6ede8 }
+.service span { margin-left:auto; font-size:13px; font-weight:600 }
+.good { color:#116448; background:#eaf8ee; padding:4px 10px; border-radius:20px }
+.catalog { margin:33px 0 15px }
+article { padding:23px; border-radius:14px }
+article svg,.service svg { color:#237858 }
+main { padding-bottom:40px }
+@media(max-width:600px){.summary,.service {padding:18px}.service{gap:9px}button{width:100%;justify-content:center}.service span{font-size:12px} }

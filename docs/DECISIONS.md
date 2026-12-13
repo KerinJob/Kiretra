@@ -13,3 +13,5 @@
 | D09 | Provisional | Parámetros de captura y reglas de selección sujetos a prueba local antes de fijar el protocolo. |
 | D10 | Acordada | Versionar documentación y código en KerinJob/Kiretra. Excluir datos privados del repositorio público. |
 | D11 | Propuesta técnica | Alta inicial de cuentas mediante comando local del responsable de instalación. Evita registro público y roles adicionales. |
+| D12 | Implementada | PostgreSQL 17 aislado en 127.0.0.1 puerto 55432 y almacenamiento fuera de OneDrive. Docker opcional a futuro. |
+| D13 | Implementada | FastAPI sirve la compilación de Vite desde el mismo origen. La inferencia de prueba se ejecuta por separado. |

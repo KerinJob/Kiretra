@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 1 · 2026-12-12
+
+- Inicio local con PowerShell, PostgreSQL aislado y migración 0001.
+- API de disponibilidad y pantalla React con recuperación de errores.
+- Pruebas de API y navegador e inferencia de MediaPipe con verificación del modelo.
+
 ## Fase 0 · 2026-12-12
 
 - Se establecieron las instrucciones de continuidad y el plan incremental.
