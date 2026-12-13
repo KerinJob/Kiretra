@@ -2,11 +2,13 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 3 · Pacientes compartidos.** Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. Las citas, evaluaciones y mediciones se integrarán en las siguientes fases.
+**Fase 4 · Agenda compartida.** Desde [Agenda](http://127.0.0.1:8000/#agenda) puedes programar, reprogramar, cancelar y atender con o sin cita. Consulta la [guía del sprint 04](docs/sprints/sprint-04.md).
+
+Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. Las evaluaciones y mediciones se integrarán en las siguientes fases.
 
 ## Iniciar en Windows
 
-Usar PowerShell 7.4 o superior, Python 3.11 con el lanzador py, Node 24 con npm y PostgreSQL 17 con initdb y pg_ctl en PATH. Desde la raíz del proyecto, solo durante la instalación o al actualizar dependencias, ejecutar con Internet:
+Usar PowerShell 7.4 o superior, Python 3.11 con el lanzador py, Node 24 con npm y PostgreSQL 17 con initdb y pg_ctl en PATH y la extensión btree_gist disponible. Desde la raíz del proyecto, solo durante la instalación o al actualizar dependencias, ejecutar con Internet:
 
 ```powershell
 .\Start-Kiretra.ps1 -Setup

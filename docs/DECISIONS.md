@@ -19,3 +19,5 @@
 | D15 | Implementada | Navegación limitada a módulos funcionales. Añadir los accesos restantes conforme se completen. |
 | D16 | Implementada | Pacientes compartidos con código permanente, control de versión e inactivación reversible. La búsqueda usa POST para mantener nombres y documentos fuera de la URL. |
 | D17 | Provisional | Antecedentes generales opcionales solo en la ficha detallada. Las observaciones y el diagnóstico de cada evaluación quedan para la fase 5. |
+| D18 | Implementada provisionalmente | D06 se aplica con rangos semiabiertos de PostgreSQL y btree_gist. La disponibilidad refleja reservas registradas. No se presuponen horarios de apertura. |
+| D19 | Implementada | Se abre una sesión por paciente y profesional efectivo a la vez. La atención directa no crea una cita. La sustitución conserva al responsable y al profesional programado. |

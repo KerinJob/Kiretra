@@ -1,9 +1,10 @@
 # Estado al 13 de diciembre de 2026
 
-**Fase 3 implementada. Siguiente incremento: fase 4, agenda y citas (RF03 y F03).**
+**Fase 4 implementada. Siguiente incremento: fase 5, sesiones y evaluaciones.**
 
-Abrir AppKiretra con PowerShell 7.4 o superior. [Arranque y cuentas](../README.md). PostgreSQL aislado en 55432, Alembic 0004 y FastAPI en 8000. El directorio de pacientes cuenta con búsqueda, filtros, alta, ficha compartida, edición, responsable y estado reversible. [Evidencia F02](sprints/sprint-03.md).
+AppKiretra, versión 0.4.0. PostgreSQL aislado en 55432 con Alembic 0005 y FastAPI en 8000. [Inicio local](../README.md) y [guía de la agenda](sprints/sprint-04.md).
 
-- Para la agenda revisar RN01, RN02, D04 y D06. Reutilizar paciente.id y fisioterapeuta.id. Guardar por separado el responsable habitual, el profesional programado y, en fase 5, quien atiende. Prever atención sin cita y sustituciones. Confirmar la política de simultaneidad del centro.
-- Desde la raíz ejecutar ./.venv/Scripts/python -m pytest backend -q, npm.cmd --prefix frontend run build y npm.cmd --prefix frontend test. Reiniciar la API después de cambiar código Python. Las pruebas usan fichas sintéticas, consumen códigos y limpian sus datos.
-- La cuenta demo de esta PC es exclusivamente para desarrollo. Desactivarla antes de usar información real. El centro aún debe revisar la ficha provisional. Siguen pendientes agenda, evaluaciones, procesamiento angular, comparación y validación.
+- Agenda compartida con navegación diaria y semanal, filtro profesional, control de solapes, asistencia y atención directa. Abrir o cerrar una sesión ya es posible desde Agenda. Reutilizar la tabla sesion y sus claves. Evitar duplicar los flujos de apertura y cierre.
+- Fase 5: revisar RF04, RF05, F04, RN02 y RN03. Incorporar observaciones, evaluaciones y consulta de sesiones desde la ficha, preservando responsable, programado y profesional efectivo. Aplicar la siguiente migración 0006. La integración con videos y mediciones corresponde a fases posteriores.
+- Confirmar con el centro la regla provisional de solapes y la ficha general. El sistema todavía no administra jornadas ni feriados. Solo usar datos ficticios. Desactivar demo antes de introducir datos reales.
+- Verificar con ./.venv/Scripts/python -m pytest backend -q, npm.cmd --prefix frontend run build y npm.cmd --prefix frontend test. Reiniciar la API tras modificar Python. Actualizar documentación y comprobar el SHA de GitHub al publicar.

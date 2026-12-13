@@ -25,8 +25,8 @@ Tablas con id UUID como clave primaria y fecha de creación timestamptz. Los cam
 | fisioterapeuta | nombre, usuario, password_hash, activo | Usuario único sin distinguir mayúsculas |
 | acceso | fisioterapeuta_id, token_hash, expira, revocado | Token único, separado de la sesión asistencial |
 | paciente | codigo, nombres, apellidos, nombre_busqueda, nacimiento?, documento?, documento_normalizado?, telefono?, antecedentes?, responsable_id, activo, version, actualizado_en | Código único, documento normalizado único si existe, edición por versión |
-| cita | paciente_id, programado_id, inicio, fin, estado, motivo? | Fin posterior al inicio, verificar solapes concurrentes |
-| sesion | paciente_id, cita_id?, responsable_id, atendio_id, inicio, fin?, motivo_sustitucion?, observaciones? | Cita única si existe. Responsable histórico al abrir |
+| cita | paciente_id, programado_id, inicio, fin, estado, motivo?, version | Fin posterior al inicio, exclusión por profesional y por paciente con btree_gist |
+| sesion | paciente_id, cita_id?, responsable_id, atendio_id, inicio, fin?, motivo_sustitucion? | Cita única si existe. Responsable histórico al abrir. Una sesión abierta por profesional y paciente. Observaciones pendientes en fase 5 |
 | evaluacion | sesion_id, fecha, motivo, antecedentes?, diagnostico_profesional?, observaciones? | Requiere sesión abierta al crear |
 | movimiento | codigo, articulacion, nombre, plano | Catálogo cerrado a dos pruebas |
 | medicion | evaluacion_id, movimiento_id, lado, repeticion | Combinación única. Lado D o I, repetición positiva |

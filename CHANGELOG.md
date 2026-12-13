@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 4 · 2026-12-13
+
+- Agenda diaria y semanal, filtros, resumen de hoy y programación desde la ficha.
+- Migración 0005 con control de cruces simultáneos y sesiones con o sin cita.
+- Reprogramación, cancelación, inasistencia, sustituciones y cierre. Pruebas F03 en API y Edge.
+
 ## Fase 3 · 2026-12-13
 
 - Directorio de pacientes con ficha general, responsable, búsqueda y filtros.

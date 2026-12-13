@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Activity, ArrowRight, CircleUserRound, Eye, EyeOff, House, KeyRound, LockKeyhole, LogOut, PanelLeft, RefreshCw, Server, UserRound, X } from 'lucide-react'
+import { Agenda, Today } from './Agenda'
+import { CalendarDays } from 'lucide-react'
 import { Patients } from './Patients'
 import { UsersRound } from 'lucide-react'
 import { Motion } from './Motion'
@@ -8,9 +10,9 @@ import './style.css'
 
 type Profile = { usuario: string; nombre: string }
 type Movement = { codigo: string; nombre: string; plano: string }
-type Page = 'inicio' | 'pacientes' | 'perfil' | 'estado'
-const pages = { inicio: 'Inicio', pacientes: 'Pacientes', perfil: 'Mi perfil', estado: 'Estado del sistema' }
-const icons = { inicio: House, pacientes: UsersRound, perfil: CircleUserRound, estado: Server }
+type Page = 'inicio' | 'agenda' | 'pacientes' | 'perfil' | 'estado'
+const pages = { inicio: 'Inicio', agenda:'Agenda', pacientes: 'Pacientes', perfil: 'Mi perfil', estado: 'Estado del sistema' }
+const icons = { inicio: House, agenda: CalendarDays, pacientes: UsersRound, perfil: CircleUserRound, estado: Server }
 
 function Brand() {
   return <div className="brand"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true">
@@ -71,7 +73,7 @@ function Login({onSuccess, notice}: {onSuccess: (user: Profile)=>void; notice: s
 function Workspace({user, exit}: {user: Profile; exit: (message: string)=>void}) {
   const readPage = (): Page => {
     const key = location.hash.slice(1).split('/')[0]
-    if (key === 'pacientes') return 'pacientes'
+    if (key === 'pacientes' || key === 'agenda') return key
     return key === 'perfil' || key === 'estado' ? key : 'inicio'
   }
   const [page, setPage] = useState<Page>(readPage)
@@ -128,10 +130,12 @@ function Workspace({user, exit}: {user: Profile; exit: (message: string)=>void})
           <section className="welcome"><div><p className="eyebrow">Panel principal</p><h1>Hola, {user.nombre.split(' ')[0]}</h1>
             <p>{new Intl.DateTimeFormat('es-BO',{dateStyle:'full',timeZone:'America/La_Paz'}).format(new Date())}</p></div><Motion/></section>
           <a className="patient-shortcut" href="#pacientes"><UsersRound/>Buscar o registrar pacientes<ArrowRight size={19}/></a>
+          <Today/>
           <h2>Movimientos registrados</h2>
           {status!=='Sistema conectado' && <p role="status">{status}</p>}
           <div className="cards">{items.map(m=><article key={m.codigo}><Activity/><div><strong>{m.nombre}</strong><p>Plano {m.plano.toLowerCase()}</p></div></article>)}</div>
         </>}
+        {page==='agenda' && <Agenda user={user.usuario}/>}
         {page==='pacientes' && <Patients user={user.usuario}/>}
         {page==='perfil' && <><h1>Mi perfil</h1><section className="box"><b className="avatar">{initials}</b><h2>{user.nombre}</h2><p>Fisioterapeuta · Kinesport Tarija</p><hr/><p>Usuario</p><strong>{user.usuario}</strong></section></>}
         {page==='estado' && <><h1>Estado del sistema</h1><section className="box"><Server/><h2 role="status">{status}</h2><p>Servidor local y base de datos de Kiretra</p>

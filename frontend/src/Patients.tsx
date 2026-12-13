@@ -41,7 +41,7 @@ function Detail({p, onSave}:{p:Patient; onSave:(value:Patient)=>void}) {
       <dl className="pair">{fields.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value||'Sin registrar'}</dd></div>)}</dl>
       <div className="history"><h2>Antecedentes relevantes</h2><p>{p.antecedentes||'Sin registrar'}</p></div>
       {error && <p role="alert">{error}</p>}
-      <div className="buttons"><button disabled={busy} className={p.activo?'danger':'secondary'} onClick={toggle}>{p.activo?'Inactivar paciente':'Reactivar paciente'}</button></div>
+      <div className="buttons">{p.activo && <a href={'#agenda/nueva/'+p.id}>Programar cita</a>}<button disabled={busy} className={p.activo?'danger':'secondary'} onClick={toggle}>{p.activo?'Inactivar paciente':'Reactivar paciente'}</button></div>
     </section>
   </>
 }

@@ -28,6 +28,9 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 - RN07. Nombres, apellidos y responsable activo son obligatorios. Documento opcional, único aun si la ficha está inactiva. Ignorar espacios, puntos, guiones y mayúsculas para comparar documentos. Advertir homónimos sin bloquear registros confirmados.
 - RN08. Rechazar nacimiento futuro según America/La_Paz, teléfono inválido y edición basada en versión obsoleta. Conservar código y ficha al cambiar el estado.
 
+- RN09. Horarios de Tarija dentro de un día. Las citas programadas y en atención reservan la franja. La cancelación, inasistencia o finalización la libera. Solo registrar inasistencia una vez alcanzado el inicio.
+- RN10. La atención desde reserva se inicia el día previsto. En atención directa se usa la hora del servidor. Cada profesional efectivo y cada paciente pueden tener como máximo una sesión abierta.
+
 ## Requisitos no funcionales verificables
 
 | ID | Condición | Verificación |
