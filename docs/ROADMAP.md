@@ -1,6 +1,6 @@
 # Plan incremental
 
-Fases 0 a 5 y 6.1 a 6.6 completadas. Continúa la fase 7. Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
+Fases 0 a 7 implementadas. Continúa la fase 8 de validación y entrega. Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
 
 | Fase | Entrega | Criterio de salida |
 |---|---|---|

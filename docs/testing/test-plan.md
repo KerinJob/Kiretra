@@ -26,6 +26,8 @@ F01 aprobado en desarrollo el 12 de diciembre de 2026 según [el sprint 02](../s
 | A-01 | Registrar evaluación, cargar, revisar y confirmar | El profesional recupera evaluación y valor en el historial |
 | A-02 | Buscar y comparar dos sesiones | El profesional identifica fechas, valores y variación |
 
+I-03 verificado en desarrollo con datos sintéticos el 13 de diciembre de 2026. Ver [fase 7](../sprints/sprint-07.md). A-01 y A-02 siguen pendientes de ejecución con los tres profesionales.
+
 ## Aceptación
 
 Cada uno de los tres fisioterapeutas realiza A-01 y A-02. Por profesional y tarea registrar pasos habituales y fuente, pasos observados, dificultades, comentarios del profesional y motivo si no se ejecutó. Separar observación y opinión. No cronometrar ni atribuir ahorros.

@@ -1,0 +1,58 @@
+import { test, expect } from '@playwright/test'
+import { execFileSync } from 'node:child_process'
+
+const python='../.venv/Scripts/python.exe'
+const fixture=(...args:string[])=>execFileSync(python,['../backend/browser_fixture.py',...args],{encoding:'utf8'})
+
+test('I-03 · evolución por sesión, lado y repetición',async({page},info)=>{
+  const account=JSON.parse(fixture())
+  const headers={'X-Kiretra':'1'}
+  try{
+    await page.request.post('/api/login',{headers,data:{usuario:account.username,clave:account.password}})
+    const patient=await (await page.request.post('/api/pacientes',{headers,
+      data:{nombres:'Prueba',apellidos:account.username,responsable_id:account.id}})).json()
+    await page.goto('/#pacientes')
+    await page.getByRole('searchbox').fill(account.username)
+    await page.locator('a.row').filter({hasText:account.username}).click()
+    const panel=page.getByRole('region',{name:'Evolución angular'})
+    await expect(panel).toContainText('Aún no hay mediciones confirmadas')
+    execFileSync(python,['../backend/test_evolution.py',account.id,patient.id])
+    await panel.getByLabel('Actualizar evolución').click()
+    const compare=panel.getByRole('button',{name:'Comparar sesiones'})
+    await expect(compare).toBeDisabled()
+    const first=panel.getByLabel('Repetición anterior')
+    await expect(first.locator('option')).toHaveCount(3)
+    await expect(panel.getByLabel('Sesión anterior').locator('option')).toHaveCount(3)
+    await first.focus()
+    await first.press('ArrowDown')
+    await expect(compare).toBeEnabled()
+    await compare.focus()
+    await compare.press('Enter')
+    await expect(panel.getByRole('status')).toContainText(/−14[.,]5°/)
+    await expect(panel.getByRole('img')).toHaveAccessibleName(/Flexión de codo · Derecho/)
+    await expect(panel.getByRole('table')).toContainText('Anterior')
+    await expect(panel.getByRole('table').getByRole('link')).toHaveCount(2)
+    await panel.scrollIntoViewIfNeeded()
+    await panel.screenshot({path:info.outputPath('comparacion.png')})
+    await first.selectOption({index:2})
+    await expect(panel.getByRole('table')).toHaveCount(0)
+    await compare.click()
+    await expect(panel.getByRole('status')).toContainText(/[+]85[.,]8°/)
+    await page.setViewportSize({width:375,height:812})
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy()
+    await panel.screenshot({path:info.outputPath('comparacion-movil.png')})
+    await panel.getByLabel('Sesión anterior').selectOption('1')
+    await compare.click()
+    await expect(panel.getByRole('status')).toContainText(/0[.,]0°/)
+    await expect(panel.getByRole('columnheader',{name:'Repetición'})).toHaveCSS('white-space','nowrap')
+    await panel.getByLabel('Movimiento y lado').selectOption('flexion_codo-I')
+    await expect(panel).toContainText('Solo hay una sesión')
+    await expect(panel.getByRole('table')).toHaveCount(0)
+    await panel.getByLabel('Movimiento y lado').selectOption('flexion_codo-D')
+    await first.selectOption({index:1})
+    await compare.click()
+    await panel.getByRole('link',{name:/Posterior/}).click()
+    await expect(page.getByRole('heading',{name:'Ficha de atención'})).toBeVisible()
+    await expect(page.getByRole('region',{name:'Mediciones de la evaluación'})).toContainText(/85[.,]8°/)
+  }finally{fixture(account.id)}
+})

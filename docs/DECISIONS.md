@@ -35,3 +35,5 @@
 | D31 | Implementada | La confirmación en 6.5 verifica un comprobante por cuadro y autorización con clave efímera del proceso. Solo se conserva en pantalla. |
 | D32 | Implementada | Un intento por análisis habitual o piloto recibido. Se exige motivo para reintentar la misma repetición. Confirmación única y atómica con comprobante por intento. Sustituye la confirmación temporal de D31. |
 | D33 | Implementada | Metadatos e incidencias agregadas por causa en el intento. El video y la trayectoria permanecen en memoria. La referencia del goniómetro sigue en la ficha externa. |
+| D34 | Implementada | El inicio de la sesión define el orden temporal. Se muestran primero las sesiones extremas compatibles. El profesional puede cambiar ambas y debe elegir entre lecturas múltiples. |
+| D35 | Implementada | Calcular la variación en el servidor con valores originales y redondear a una décima al presentar. Usar barras de 0 a 180 grados y una tabla accesible. El signo expresa solo la dirección del cambio. |

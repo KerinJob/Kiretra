@@ -2,7 +2,9 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 6.6 · Mediciones en la evaluación.** Selecciona movimiento, lado y repetición. Tras analizar la toma, pulsa **Seleccionar cuadro** y después **Confirmar y guardar**. En la evaluación abre **Mediciones** para revisar el resultado y los intentos. [Guía de registro](docs/computer-vision/measurements.md) y [pruebas de la fase 6.6](docs/sprints/sprint-06-6.md).
+**Fase 7 · Historial y evolución.** En [Pacientes](http://127.0.0.1:8000/#pacientes) abre una ficha y busca **Evolución angular**. Selecciona el movimiento, el lado y las sesiones. Si se ofrecen varios resultados, elige la repetición de cada sesión y pulsa **Comparar sesiones**. [Guía y pruebas de la fase 7](docs/sprints/sprint-07.md).
+
+**Mediciones en la evaluación.** Selecciona movimiento, lado y repetición. Tras analizar la toma, pulsa **Seleccionar cuadro** y después **Confirmar y guardar**. En la evaluación abre **Mediciones** para revisar el resultado y los intentos. [Guía de registro](docs/computer-vision/measurements.md) y [pruebas de la fase 6.6](docs/sprints/sprint-06-6.md).
 
 En una evaluación de una sesión abierta, pulsa **Capturar video**. Confirma el consentimiento y la supervisión antes de usar la cámara o importar un archivo MP4 o WebM. Se registran los intentos e incidencias. El video se procesa en memoria. [Guía de uso](docs/sprints/sprint-06-3.md) y [límites de captura](docs/computer-vision/capture-input.md).
 

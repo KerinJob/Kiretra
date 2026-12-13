@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronRight, Pencil, Search, UserPlus, UsersRound } from 'lucide-react'
+import { Evolution } from './Evolution'
 import { SessionHistory } from './Sessions'
 import { PatientForm } from './PatientForm'
 import { dateLabel, request, type Summary, type Directory, type Patient, type Staff } from './patientApi'
@@ -44,6 +45,7 @@ function Detail({p, onSave}:{p:Patient; onSave:(value:Patient)=>void}) {
       {error && <p role="alert">{error}</p>}
       <div className="buttons">{p.activo && <a href={'#agenda/nueva/'+p.id}>Programar cita</a>}<button disabled={busy} className={p.activo?'danger':'secondary'} onClick={toggle}>{p.activo?'Inactivar paciente':'Reactivar paciente'}</button></div>
     </section>
+    <Evolution key={p.id} patient={p.id}/>
     <SessionHistory patientId={p.id}/>
   </>
 }

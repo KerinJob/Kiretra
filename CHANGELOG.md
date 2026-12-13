@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 7 · 2026-12-13
+
+- Comparación de dos sesiones desde la ficha del paciente con selección de movimiento, lado y repetición.
+- Gráfica angular y tabla con fechas, valores y enlaces a las atenciones. Variación con signo calculada por el servidor.
+- Solo se utilizan mediciones confirmadas. Sin cambios en la base de datos.
+
 ## Fase 6.6 · 2026-12-13
 
 - Registro por evaluación, movimiento, lado y repetición con Alembic 0009.
