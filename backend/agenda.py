@@ -102,7 +102,7 @@ def agenda(desde: date, dias: int = Query(1, ge=1, le=7), profesional: UUID | No
     with engine.connect() as db:
         rows = db.execute(text("""
             SELECT c.id AS cita_id, c.version, c.programado_id, f.nombre AS programado,
-                c.motivo, s.id AS sesion_id, s.atendio_id, a.nombre AS atendio,
+                c.motivo, s.id AS sesion_id, s.version AS version_sesion, s.atendio_id, a.nombre AS atendio,
                 s.motivo_sustitucion, s.inicio AS apertura, s.fin AS cierre,
                 coalesce(c.inicio,s.inicio) AS inicio, coalesce(c.fin,s.fin) AS fin,
                 coalesce(c.estado, CASE WHEN s.fin IS NULL THEN 'en_atencion' ELSE 'completada' END) AS estado,
@@ -177,9 +177,18 @@ def start_session(data: Start):
         """, {**data.model_dump(), "owner": owner})
 
 
+class Close(Input):
+    version: int | None = Field(None, ge=1)
+
+
 @router.post("/sesiones/{uid}/cerrar")
-def finish(uid: UUID):
+def finish(uid: UUID, data: Close | None = None):
     with engine.begin() as db:
+        # Las llamadas previas a la fase 5 solo pueden cerrar una ficha sin notas.
+        expected = data.version if data and data.version else 1
+        current = db.scalar(text("SELECT version FROM sesion WHERE id=:id FOR UPDATE"), {"id": uid})
+        if current != expected:
+            raise HTTPException(409, "La ficha cambió. Actualízala antes de finalizar.")
         row = db.execute(text("""
             UPDATE sesion SET fin=clock_timestamp() WHERE id=:id AND fin IS NULL
             RETURNING id,cita_id

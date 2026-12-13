@@ -28,6 +28,8 @@ def setup():
         yield a, b, p, q, dict(usuario=names[0], clave=password)
     finally:
         with engine.begin() as db:
+            db.execute(text("""DELETE FROM evaluacion e USING sesion s
+                               WHERE e.sesion_id=s.id AND s.paciente_id IN (:p,:q)"""), dict(p=p,q=q))
             for table in ("sesion", "cita"):
                 db.execute(text(f"DELETE FROM {table} WHERE paciente_id IN (:p,:q)"), dict(p=p,q=q))
             db.execute(text("DELETE FROM paciente WHERE id IN (:p,:q)"), dict(p=p,q=q))

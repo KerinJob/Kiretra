@@ -5,7 +5,7 @@ import { clock, heading, load, statuses, today, type Entry, type Panel } from '.
 
 type Props = {
   panel:Panel; staff:Staff[]; day:string; user:string; close:()=>void
-  done:(day:string,message:string)=>void
+  done:(day:string,message:string,sessionId?:string)=>void
 }
 export function Appointment({panel,staff,day,user,close,done}:Props) {
   const dialog=useRef<HTMLDialogElement>(null)
@@ -64,8 +64,8 @@ export function Appointment({panel,staff,day,user,close,done}:Props) {
   async function run(path:string,body:object,method:string,message:string,target:string){
     setBusy(true);setError('')
     try{
-      await apiRequest('/agenda/'+path,body,method)
-      done(target,message)
+      const result=await apiRequest<{id:string}>('/agenda/'+path,body,method)
+      done(target,message,path==='sesiones'?result.id:undefined)
     } catch(e){setError((e as Error).message);setBusy(false)}
   }
   function save(event:FormEvent<HTMLFormElement>){
@@ -104,8 +104,9 @@ export function Appointment({panel,staff,day,user,close,done}:Props) {
         {Date.parse(item.inicio)<=Date.now()&&<button disabled={busy} className="outline" onClick={()=>outcome('inasistencia')}>Marcar inasistencia</button>}
         <button className="cancel" disabled={busy} onClick={()=>outcome('cancelada')}>Cancelar cita</button>
       </div>}
+      {item.sesion_id&&<a className="outline" href={'#sesiones/'+item.sesion_id}>Abrir ficha de atención</a>}
       {item.estado==='en_atencion'&&<button className="primary" disabled={busy} onClick={()=>{
-        if(confirm('¿Finalizar esta atención?')) void run('sesiones/'+item.sesion_id+'/cerrar',{},'POST','Atención finalizada.',date)
+        if(confirm('¿Finalizar esta atención?')) void run('sesiones/'+item.sesion_id+'/cerrar',{version:item.version_sesion},'POST','Atención finalizada.',date)
       }}>Finalizar atención</button>}
     </>:<form onSubmit={save} autoComplete="off">
       <fieldset disabled={busy}>

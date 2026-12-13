@@ -27,6 +27,7 @@ export function Agenda({user}:{user:string}){
   const [reload,setReload]=useState(0)
   const [error,setError]=useState('')
   const [notice,setNotice]=useState('')
+  const [started,setStarted]=useState<string>()
   const monday=offset(day,-((dateOf(day).getUTCDay()+6)%7))
   const days=Array.from({length:7},(_,i)=>offset(monday,i))
   const start=week?monday:day
@@ -51,7 +52,8 @@ export function Agenda({user}:{user:string}){
       .catch(err=>{if(valid)setError(err.message)})
     return ()=>{valid=false}
   },[start,week,filter,reload])
-  function done(date:string,message:string){
+  function done(date:string,message:string,sessionId?:string){
+    setStarted(sessionId)
     setDay(date);setPanel(undefined);setNotice(message);setFilter('');setReload(r=>r+1)
   }
   function open(next:Panel){
@@ -73,7 +75,7 @@ export function Agenda({user}:{user:string}){
         <button className="primary" disabled={!staff.length} onClick={()=>open({mode:'create'})}><CalendarPlus size={18}/>Nueva cita</button>
       </div>
     </div>
-    {notice&&<p role="status" className="ag-notice">{notice}</p>}
+    {notice&&<p role="status" className="ag-notice">{notice} {started&&<a className="underline font-semibold" href={'#sesiones/'+started}>Abrir ficha de atención</a>}</p>}
     <section className="planner">
       <div className="ag-line controls">
         <div className="ag-actions">

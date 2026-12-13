@@ -15,6 +15,11 @@ if __name__ == "__main__":
             uid = update_account(conn, "crear", username, "Ana Prueba", password)
             print(json.dumps(dict(id=str(uid), username=username, password=password)))
         else:
+            conn.execute(text("""
+                DELETE FROM evaluacion e USING sesion s, paciente p, fisioterapeuta f
+                WHERE e.sesion_id=s.id AND s.paciente_id=p.id AND p.responsable_id=f.id
+                  AND f.id=:id AND left(f.usuario,4)='e2e_' AND p.apellidos=f.usuario
+            """), {"id": UUID(sys.argv[1])})
             for table in ("sesion", "cita"):
                 conn.execute(text(f"""
                     DELETE FROM {table} t USING paciente p, fisioterapeuta f

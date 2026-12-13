@@ -8,7 +8,7 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 | RF02 | Buscar, crear y editar pacientes | Los compañeros encuentran la misma ficha. Inactivar conserva historial | F02 |
 | RF03 | Consultar la agenda y reservar | Filtrar por profesional, programar, reprogramar y cancelar sin crear una sesión | F03 |
 | RF04 | Atender con o sin cita | Identificar al profesional real y conservar al responsable habitual | F04 |
-| RF05 | Documentar la atención | Vincular evaluaciones y observaciones a una sesión abierta | I-01 |
+| RF05 | Documentar la atención | Vincular evaluaciones y observaciones a una sesión abierta | F04, I-01 |
 | RF06 | Grabar o importar una toma | Elegir movimiento y lado, revisar video y repetir si falla | F05, I-02 |
 | RF07 | Revisar la estimación | Mostrar fotograma, puntos, segmentos y grados. Permitir cambiar fotograma y confirmar | U-01 a U-03, A-01 |
 | RF08 | Recuperar el resultado | Guardar automáticamente el valor confirmado y sus datos de origen | I-01 |
@@ -30,6 +30,9 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 
 - RN09. Horarios de Tarija dentro de un día. Las citas programadas y en atención reservan la franja. La cancelación, inasistencia o finalización la libera. Solo registrar inasistencia una vez alcanzado el inicio.
 - RN10. La atención desde reserva se inicia el día previsto. En atención directa se usa la hora del servidor. Cada profesional efectivo y cada paciente pueden tener como máximo una sesión abierta.
+
+- RN11. Una sesión abierta admite varias evaluaciones. Registrar fecha del servidor, profesional autenticado y motivo obligatorio. Mantener observaciones generales separadas de los datos propios de cada evaluación.
+- RN12. Comprobar la versión de la sesión al documentar y cerrar. Tras el cierre, conservar las notas y evaluaciones para consulta incluso al inactivar al paciente.
 
 ## Requisitos no funcionales verificables
 

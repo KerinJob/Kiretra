@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 5 · 2026-12-13
+
+- Módulo de sesiones con historial por paciente y enlaces desde la agenda.
+- Migración 0006 para observaciones y evaluaciones, con autor, último editor y versión.
+- Protección ante guardados simultáneos y cambios tras el cierre. Recorrido F04 en API y Edge.
+
 ## Fase 4 · 2026-12-13
 
 - Agenda diaria y semanal, filtros, resumen de hoy y programación desde la ficha.

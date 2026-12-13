@@ -21,3 +21,5 @@
 | D17 | Provisional | Antecedentes generales opcionales solo en la ficha detallada. Las observaciones y el diagnóstico de cada evaluación quedan para la fase 5. |
 | D18 | Implementada provisionalmente | D06 se aplica con rangos semiabiertos de PostgreSQL y btree_gist. La disponibilidad refleja reservas registradas. No se presuponen horarios de apertura. |
 | D19 | Implementada | Se abre una sesión por paciente y profesional efectivo a la vez. La atención directa no crea una cita. La sustitución conserva al responsable y al profesional programado. |
+| D20 | Implementada | El equipo puede documentar una sesión abierta. Se conserva el profesional efectivo de la atención y se identifica por separado al autor y al último editor de la evaluación. |
+| D21 | Implementada | El cierre deja las observaciones y evaluaciones en modo de consulta. No se implementa reapertura ni eliminación. Los antecedentes actuales del paciente se distinguen de los anotados en cada evaluación. |

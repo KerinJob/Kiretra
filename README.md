@@ -2,9 +2,11 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 4 · Agenda compartida.** Desde [Agenda](http://127.0.0.1:8000/#agenda) puedes programar, reprogramar, cancelar y atender con o sin cita. Consulta la [guía del sprint 04](docs/sprints/sprint-04.md).
+**Fase 5 · Sesiones y evaluaciones.** Abre [Sesiones](http://127.0.0.1:8000/#sesiones) para consultar el historial, registrar observaciones y documentar una o varias evaluaciones durante la atención. Consulta la [guía del sprint 05](docs/sprints/sprint-05.md).
 
-Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. Las evaluaciones y mediciones se integrarán en las siguientes fases.
+Desde [Agenda](http://127.0.0.1:8000/#agenda) puedes programar, reprogramar, cancelar y atender con o sin cita. Consulta la [guía del sprint 04](docs/sprints/sprint-04.md).
+
+Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. La medición angular por video corresponde a la fase 6.
 
 ## Iniciar en Windows
 

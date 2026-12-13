@@ -1,6 +1,6 @@
 # Plan de pruebas y piloto
 
-F01 aprobado en desarrollo el 12 de diciembre de 2026 según [el sprint 02](../sprints/sprint-02.md). F02 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 03](../sprints/sprint-03.md), con conservación de la ficha. Falta probar el historial de sesiones cuando se implemente. F03 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 04](../sprints/sprint-04.md). F04 tiene cobertura de apertura, sustitución y cierre. Falta integrar las observaciones y evaluaciones. Los demás casos permanecen pendientes. Para cada ejecución registrar versión, entorno, fecha, responsable codificado, resultado observado, estado, evidencia e incidencia. Usar datos sintéticos en las pruebas funcionales. Solo la comprobación técnica usa tomas consentidas del piloto.
+F01 aprobado en desarrollo el 12 de diciembre de 2026 según [el sprint 02](../sprints/sprint-02.md). F02 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 03](../sprints/sprint-03.md), con conservación de la ficha. La fase 5 verifica también el historial del paciente inactivo. F03 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 04](../sprints/sprint-04.md). F04 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 05](../sprints/sprint-05.md). I-01 sigue pendiente de integración con video. Los demás casos permanecen pendientes. Para cada ejecución registrar versión, entorno, fecha, responsable codificado, resultado observado, estado, evidencia e incidencia. Usar datos sintéticos en las pruebas funcionales. Solo la comprobación técnica usa tomas consentidas del piloto.
 
 | Caso | Acción | Resultado esperado |
 |---|---|---|
@@ -15,7 +15,7 @@ F01 aprobado en desarrollo el 12 de diciembre de 2026 según [el sprint 02](../s
 | F01 | Ingresar, cerrar, reutilizar sesión y probar cuenta inactiva | Solo acceso activo autorizado |
 | F02 | Crear, buscar desde otra cuenta, intentar duplicar documento e inactivar | Ficha compartida, duplicado bloqueado, historial conservado |
 | F03 | Probar turnos contiguos, solapados, reprogramados y cancelados | Aplicar RN01 y RN02 incluso con solicitudes concurrentes |
-| F04 | Atender sin cita y luego sustituir al profesional en otra cita | Sesiones válidas, identidades y responsable preservados |
+| F04 | Atender sin cita y luego sustituir al profesional en otra cita | Sesiones válidas, identidades y responsable preservados. Notas y evaluaciones recuperables tras el cierre, sin posibilidad de modificación |
 | F05 | Grabar, denegar cámara e importar archivo válido o corrupto | Permitir alternativa y mostrar causa si falla |
 | F06 | Solicitar video sin sesión y eliminarlo tras validación | Acceso denegado y archivo irrecuperable desde la app, medición conservada |
 | A-01 | Registrar evaluación, cargar, revisar y confirmar | El profesional recupera evaluación y valor en el historial |

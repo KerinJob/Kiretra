@@ -9,6 +9,8 @@ erDiagram
     PACIENTE ||--o{ SESION : recibe
     CITA o|--o| SESION : origina
     SESION ||--o{ EVALUACION : contiene
+    FISIOTERAPEUTA ||--o{ EVALUACION : registra
+    FISIOTERAPEUTA ||--o{ EVALUACION : edita
     EVALUACION ||--o{ MEDICION : agrupa
     MOVIMIENTO ||--o{ MEDICION : clasifica
     MEDICION ||--o{ INTENTO : conserva
@@ -26,8 +28,8 @@ Tablas con id UUID como clave primaria y fecha de creación timestamptz. Los cam
 | acceso | fisioterapeuta_id, token_hash, expira, revocado | Token único, separado de la sesión asistencial |
 | paciente | codigo, nombres, apellidos, nombre_busqueda, nacimiento?, documento?, documento_normalizado?, telefono?, antecedentes?, responsable_id, activo, version, actualizado_en | Código único, documento normalizado único si existe, edición por versión |
 | cita | paciente_id, programado_id, inicio, fin, estado, motivo?, version | Fin posterior al inicio, exclusión por profesional y por paciente con btree_gist |
-| sesion | paciente_id, cita_id?, responsable_id, atendio_id, inicio, fin?, motivo_sustitucion? | Cita única si existe. Responsable histórico al abrir. Una sesión abierta por profesional y paciente. Observaciones pendientes en fase 5 |
-| evaluacion | sesion_id, fecha, motivo, antecedentes?, diagnostico_profesional?, observaciones? | Requiere sesión abierta al crear |
+| sesion | paciente_id, cita_id?, responsable_id, atendio_id, inicio, fin?, motivo_sustitucion?, observaciones?, anotado_por_id?, anotado_en?, version | Cita única si existe. Responsable histórico al abrir. Una sesión abierta por profesional y paciente. Versión compartida con las evaluaciones |
+| evaluacion | sesion_id, fecha, motivo, antecedentes?, diagnostico_profesional?, observaciones?, creado_por_id, actualizado_por_id, actualizado_en | Requiere sesión abierta para crear o editar. Fecha y autor inicial permanecen al corregir |
 | movimiento | codigo, articulacion, nombre, plano | Catálogo cerrado a dos pruebas |
 | medicion | evaluacion_id, movimiento_id, lado, repeticion | Combinación única. Lado D o I, repetición positiva |
 | intento | medicion_id, numero, estado, angulo?, tiempo_ms?, modelo, algoritmo, protocolo, confirmado_por_id?, confirmado_en? | Número positivo único por medición. Un confirmado como máximo |

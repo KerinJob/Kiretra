@@ -1,7 +1,7 @@
 import { apiRequest } from './patientApi'
 
 export type Entry = {
-  cita_id:string|null; sesion_id:string|null; version:number|null
+  cita_id:string|null; sesion_id:string|null; version_sesion:number|null; version:number|null
   paciente_id:string; paciente:string; codigo:string
   programado_id:string|null; programado:string|null; responsable_id:string; responsable:string
   atendio_id:string|null; atendio:string|null; apertura:string|null; cierre:string|null
