@@ -37,3 +37,6 @@
 | D33 | Implementada | Metadatos e incidencias agregadas por causa en el intento. El video y la trayectoria permanecen en memoria. La referencia del goniómetro sigue en la ficha externa. |
 | D34 | Implementada | El inicio de la sesión define el orden temporal. Se muestran primero las sesiones extremas compatibles. El profesional puede cambiar ambas y debe elegir entre lecturas múltiples. |
 | D35 | Implementada | Calcular la variación en el servidor con valores originales y redondear a una décima al presentar. Usar barras de 0 a 180 grados y una tabla accesible. El signo expresa solo la dirección del cambio. |
+| D36 | Implementada | La copia se recupera en una base nueva con los accesos revocados. La aplicación no cambia automáticamente de base. RNF07 utiliza dos bases efímeras y un conjunto ficticio. |
+| D37 | Implementada | Las fichas de campo externas se generan bajo el perfil local. El resumen conserva una fila por repetición prevista y el número de intentos. Solo calcula diferencia absoluta con ambas lecturas en la misma posición. |
+| D38 | Pendiente de campo | Distinguir evidencia técnica, aceptación por profesionales y piloto. La verificación local de F06 se completa en el centro con el control de archivos externos. |

@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 8 · 2026-12-13
+
+- Ensayo aislado de respaldo y recuperación con control de integridad, verificación de relaciones y revocación de accesos en la copia.
+- Fichas externas de aceptación, piloto, verificación técnica y retiro. Resumen por repetición compatible.
+- Manuales de uso y operación, pruebas de acceso revocado y liberación del video en el navegador. Pendiente la ejecución en campo.
+
 ## Fase 7 · 2026-12-13
 
 - Comparación de dos sesiones desde la ficha del paciente con selección de movimiento, lado y repetición.

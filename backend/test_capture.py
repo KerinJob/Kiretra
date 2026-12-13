@@ -9,6 +9,7 @@ import pytest
 from sqlalchemy import text
 
 from clip import MAX_BYTES, InvalidClip, analyze_clip, overlay_frame
+from auth import COOKIE
 from test_pose import example, sample
 from test_agenda import setup, client, engine, S, C, slot
 from vision_check import sample_image
@@ -163,6 +164,21 @@ def test_capture(setup):
             assert (await c.post(confirm, json=choice)).status_code == 409
             assert (await c.post(base,json=data)).status_code==409
             assert (await c.post("/api/capturas/"+fresh["id"]+"/analizar",content=raw,headers=headers)).status_code==409
+            # F06. Ninguna ruta de descarga y ningún comprobante o trazado en el historial.
+            assert all(set(item).isdisjoint({"cuadros","puntos","comprobante","video","url","archivo"})
+                       for item in attempts)
+            direct = "/api/capturas/"+grant.json()["id"]+"/video"
+            assert (await c.get(direct)).status_code == 404
+            old_token = c.cookies[COOKIE]
+            assert (await c.post("/api/logout")).status_code == 204
+            for revoked in (False,True):
+                if revoked:
+                    c.cookies.set(COOKIE,old_token)
+                assert (await c.get(direct)).status_code == 404
+                assert (await c.get("/api/sesiones/"+uid)).status_code == 401
+                assert (await c.post(endpoint,content=raw,headers=allow)).status_code == 401
+                assert (await c.post(confirm,json=choice)).status_code == 401
+            assert (await other.get("/api/sesiones/"+uid)).json()["evaluaciones"][0]["intentos"] == attempts
 
     asyncio.run(run())
 
@@ -198,6 +214,19 @@ def test_zero_discard_and_concurrent_confirmation(setup, monkeypatch):
             assert discarded.status_code == 200
             assert (await c.post(path+"/confirmar",json=first)).status_code == 409
             second = await analyze("?motivo=revision")
+            # RNF03. Simular un error entre la escritura y la confirmación de la transacción.
+            from sqlalchemy import event
+            from sqlalchemy.exc import OperationalError
+            def interrupt(conn, cursor, statement, parameters, context, executemany):
+                if "UPDATE intento SET estado='confirmado'" in statement:
+                    raise OperationalError("interrupción simulada", {}, Exception())
+            event.listen(engine, "after_cursor_execute", interrupt)
+            try:
+                assert (await c.post(path+"/confirmar",json=second)).status_code == 503
+            finally:
+                event.remove(engine, "after_cursor_execute", interrupt)
+            pending = (await c.get(url)).json()["evaluaciones"][0]["intentos"][1]
+            assert pending["estado"] == "revisable" and pending["angulo"] is None
             results = await asyncio.gather(*(c.post(path+"/confirmar",json=second) for _ in range(2)))
             assert sorted(r.status_code for r in results) == [200,409]
             attempts = (await c.get(url)).json()["evaluaciones"][0]["intentos"]

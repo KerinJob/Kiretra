@@ -1,6 +1,6 @@
 # Plan incremental
 
-Fases 0 a 7 implementadas. Continúa la fase 8 de validación y entrega. Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
+Fases 0 a 7 implementadas. La fase 8 cuenta con entrega técnica. Quedan pendientes la verificación en el centro, la aceptación y el piloto. Ver [sprint 8](sprints/sprint-08.md). Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
 
 | Fase | Entrega | Criterio de salida |
 |---|---|---|

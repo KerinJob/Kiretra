@@ -1,9 +1,10 @@
 # Estado al 13 de diciembre de 2026
 
-**Fase 7 implementada. Sigue la fase 8 de validación y entrega.**
+**Fase 8 con entrega técnica preparada. Validación de campo pendiente.**
 
-AppKiretra 0.7.0. PostgreSQL local en 55432 con Alembic 0009 y FastAPI en 8000. [Inicio local](../README.md), [sprint 7](sprints/sprint-07.md) y [plan de pruebas](testing/test-plan.md).
+AppKiretra 0.8.0. PostgreSQL 17 en 55432 con Alembic 0009. FastAPI en 8000. [Inicio local](../README.md), [informe de pruebas](sprints/sprint-08.md), [manual profesional](manuals/fisioterapeuta.md), [instalación y recuperación](manuals/operacion.md).
 
-- La ficha del paciente permite comparar dos sesiones con mediciones confirmadas para igual movimiento y lado. La tabla enlaza las atenciones originales. La variación se calcula sin interpretación clínica. Ver backend/evolution.py y frontend/src/Evolution.tsx.
-- Para fase 8 preparar instalación, manuales, prueba de respaldo y restauración aislada, F06 y formularios de validación. El ensayo con cámara física, A-01 y A-02 con tres fisioterapeutas y el piloto supervisado con cinco adultos requieren participación real y consentimiento. Mantener fuera del repositorio los datos y evidencias identificables.
-- La siguiente migración disponible es 0010. Verificar con ./.venv/Scripts/python -m pytest backend -q, npm.cmd --prefix frontend run build y npm.cmd --prefix frontend test. Aplicar migraciones y reiniciar la API con ./Start-Kiretra.ps1, actualizar documentación y verificar el SHA publicado.
+- Los incrementos 0 a 7 están implementados. La fase 8 incluye herramientas locales de copia y restauración separada, fichas externas, documentación y ensayos de desarrollo con datos ficticios.
+- Próximo paso en el centro según el [procedimiento de campo](testing/campo.md). Verificar el arranque sin Internet y la cámara física, registrar aceptación A-01 y A-02 con tres fisioterapeutas y ejecutar el piloto supervisado con cinco adultos y consentimiento. Verificar retiro de copias externas para completar F06.
+- No registrar como ejecutadas las tareas pendientes ni crear resultados simulados para sustituir evidencia real. Mantener datos y archivos de campo fuera de OneDrive y Git. Revisar incidencias y resultados autorizados antes del cierre de la fase.
+- Comandos de verificación en el [README](../README.md). Para ensayar RNF07 usar `.venv/Scripts/python -X utf8 backend/backup.py ensayar`. La siguiente migración disponible es 0010.

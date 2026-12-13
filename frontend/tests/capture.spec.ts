@@ -181,8 +181,15 @@ test('F05 · consentimiento, cámara denegada, archivo, grabación y liberación
     await modal.getByText('Siguiente ›').click()
     await modal.getByText('Seleccionar cuadro 2').click()
     const angle=await modal.getByTestId('current-angle').innerText()
+    const localUrl=await modal.locator('.clip-frame video').getAttribute('src')
+    expect(localUrl).toMatch(/^blob:/)
+    const readable=()=>page.evaluate(async url=>{
+      try{return (await fetch(url!)).ok}catch{return false}
+    },localUrl)
+    expect(await readable()).toBeTruthy()
     await modal.getByText('Confirmar y guardar').click()
     await expect(measurements.locator('summary')).toContainText(angle)
+    expect(await readable()).toBeFalsy()
     await post('agenda/sesiones/'+session.id+'/cerrar',{version:record.version})
     await page.reload()
     await expect(page.getByText('Completada',{exact:true})).toBeVisible()
