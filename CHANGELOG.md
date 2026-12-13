@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## Corrección de acceso demo · 2026-12-13
+
+- El script de copia consulta la carpeta local de Windows y LOCALAPPDATA. Si falta la credencial, indica dónde buscó. Los mensajes se guardan en UTF-8 con BOM para Windows PowerShell 5.1.
+
 ## Fase 2 · 2026-12-12
 
 - Cuentas individuales desde consola, migración 0002, sesiones revocables y rutas protegidas.
