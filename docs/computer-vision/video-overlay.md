@@ -8,7 +8,7 @@
 4. Tras el procesamiento, reproducir o pausar la toma. La barra de tiempo permite revisar otras posiciones. **Ocultar trazado** retira el dibujo para comparar con la imagen original. El panel lateral mantiene el valor del cuadro consultado.
 5. Revisar si las referencias coinciden con el cuerpo. Cuando la detección falla, el visor indica el motivo y retira el trazado. Para corregir el giro o espejo hay que volver a analizar. Al descartar, repetir o cerrar se elimina la revisión temporal.
 
-La visualización todavía no selecciona automáticamente un valor representativo, no confirma una medición y no escribe grados en la historia. La lectura clínica corresponde al fisioterapeuta.
+La [selección de fotograma](frame-selection.md) permite revisar una propuesta o elegir otro cuadro válido y confirmar temporalmente. La lectura clínica corresponde al fisioterapeuta.
 
 ## Representación
 
@@ -36,4 +36,4 @@ Las modalidades con revisión añaden movimiento, lado, referencias y cuadros al
 - El visor usa el tiempo de presentación que comunica el navegador mediante requestVideoFrameCallback. En navegadores sin esta función utiliza requestAnimationFrame y currentTime. Una búsqueda binaria identifica el último cuadro presentado hasta el instante consultado, sin promediar ni rellenar huecos.
 - El SVG usa las dimensiones del video ya orientado. Tanto la imagen como el trazado mantienen su proporción y se centran con los mismos márgenes. Una discrepancia de proporción superior al 1 % bloquea la superposición para evitar mostrar un trazado desplazado.
 - El cliente recibe solo los tres puntos necesarios del lado seleccionado para cada lectura válida. No recibe los 33 puntos de la pose completa, otra persona ni otra articulación. El resultado es transitorio y está sujeto al mismo acceso y versión de sesión que la captura.
-- La precisión temporal de la navegación depende de las marcas y la capacidad de búsqueda del archivo en el navegador. Este control permite inspección visual. La confirmación de un fotograma concreto corresponde a la siguiente subfase.
+- La precisión temporal de la navegación depende de las marcas y la capacidad de búsqueda del archivo en el navegador. Este control permite inspección visual. Revisar el número de cuadro antes de confirmar.

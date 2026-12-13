@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from sqlalchemy import text
 from starlette.concurrency import run_in_threadpool
 
+from selection import prepare, read_ticket
 from angles import Movement, Side
 from auth import COOKIE, digest, engine, require_profile
 
@@ -116,9 +117,25 @@ async def analyze(uid: UUID, request: Request, giro: Literal["0","90","180","270
                 raise HTTPException(503, "Revisa el modelo local desde Estado del sistema.") from None
             finally:
                 cancel.set()
+            if "cuadros" in result:
+                await run_in_threadpool(prepare, uid, result)
             await run_in_threadpool(verify, uid, token)
             return result
     except TimeoutError:
         raise HTTPException(408, "Se agotó el tiempo de recepción.") from None
     finally:
         slot.release()
+
+
+class Confirmation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    comprobante: str = Field(min_length=1, max_length=128)
+
+
+@router.post("/{uid}/confirmar")
+def confirm(uid: UUID, body: Confirmation, request: Request):
+    context = verify(uid, digest(request.cookies[COOKIE]))
+    frame = read_ticket(uid, body.comprobante)
+    if frame is None or context["modalidad"] == "resumen":
+        raise HTTPException(409, "Lectura no verificable. Analiza de nuevo la toma.")
+    return dict(**frame, movimiento=context["codigo"], lado=context["lado"], temporal=True)

@@ -89,9 +89,19 @@ test('F05 · consentimiento, cámara denegada, archivo, grabación y liberación
     await expect(modal.getByText('Cuadro 4 de 4')).toBeVisible()
     await modal.getByRole('slider').fill('100')
     await expect(modal.getByText('Cuadro 2 de 4')).toBeVisible()
+    await modal.getByText(/Sin propuesta estable/).waitFor()
+    await modal.getByText('Siguiente ›').click()
+    await expect(modal.getByText('Cuadro 3 de 4')).toBeVisible()
+    await modal.getByText('‹ Anterior').click()
+    await modal.getByText('Confirmar cuadro 2').click()
+    await expect(modal.getByText(/Confirmado ·/)).toBeVisible()
+    await modal.getByText('Siguiente ›').click()
+    await modal.getByText('Ver selección').click()
+    await expect(modal.getByText('Cuadro 2 de 4')).toBeVisible()
     // Prueba determinista del visor con el mismo MP4 y resultados sintéticos.
     await modal.getByText('Girar · 0°').click()
     await modal.getByText('Espejo').click()
+    await expect(modal.getByText(/Confirmado ·/)).toHaveCount(0)
     await expect(modal.locator('.pose-lines')).toHaveCount(0)
     await expect(analyze).toBeDisabled()
     await modal.getByLabel(/Ya anoté/).check()
@@ -99,6 +109,7 @@ test('F05 · consentimiento, cámara denegada, archivo, grabación y liberación
     await page.route(routePattern,route=>route.fulfill({json:{
       ancho:666,alto:1000,duracion_ms:400,fotogramas:4,validos:3,incidencias:{sin_persona:1},
       movimiento:'abduccion_hombro',lado:'I',referencias:['cadera','hombro','codo'],
+      ventanas:[{inicio:2,fin:3,cuadro:2,variacion:0}],
       cuadros:[
         {tiempo_ms:0,angulo:0,puntos:[[.5,.8],[.5,.5],[.5,.7]],incidencia:null},
         {tiempo_ms:100,angulo:null,puntos:null,incidencia:'sin_persona'},
@@ -108,12 +119,20 @@ test('F05 · consentimiento, cámara denegada, archivo, grabación y liberación
     }}))
     await analyze.click()
     await expect(modal.getByText(/3 de 4 fotogramas/)).toBeVisible()
+    await modal.getByText('Ir a la propuesta').click()
+    await expect(modal.getByText('Cuadro 3 de 4')).toBeVisible()
+    await modal.getByText(/Delimitar tramo/).click()
+    await modal.getByText('Marcar fin').click()
+    await expect(modal.getByText(/Sin propuesta estable/)).toBeVisible()
+    await modal.getByText('Todo el video').click()
+    await expect(modal.getByText('Ir a la propuesta')).toBeVisible()
     const seek=modal.getByRole('slider')
     await seek.fill('0')
     await expect(modal.getByTestId('current-angle')).toHaveText(/^0[.,]0°$/)
     await expect(modal.locator('.pose-lines circle')).toHaveCount(3)
     await seek.fill('100')
     await expect(modal.getByTestId('no-angle')).toBeVisible()
+    await expect(modal.getByText('Confirmar cuadro 2')).toBeDisabled()
     await expect(modal.locator('.pose-lines')).toHaveCount(0)
     await seek.fill('200')
     await expect(modal.getByTestId('current-angle')).toHaveText(/^90[.,]0°$/)

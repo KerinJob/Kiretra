@@ -18,9 +18,9 @@ La segunda medida aproxima el brazo respecto del tronco. No aísla la articulaci
 
 ## Implementación por etapas
 
-La [geometría 2D y las guías sintéticas](angular-calculation.md) corresponden a la fase 6.1. La inferencia por cuadro, la selección temporal y la confirmación con video se implementarán en las siguientes subfases.
+La [geometría 2D y las guías sintéticas](angular-calculation.md) corresponden a la fase 6.1. La [selección temporal y confirmación](frame-selection.md) están disponibles desde la fase 6.5. El registro en la evaluación queda para 6.6.
 
-- Decodificar con OpenCV, corregir orientación y conservar tiempo de presentación en milisegundos. Ejecutar Pose Landmarker en modo VIDEO con tiempos crecientes. Usar solo coordenadas de imagen. Para puntos normalizados multiplicar x por ancho e y por alto antes del cálculo.
+- Decodificar la toma web con PyAV en memoria, corregir orientación y conservar tiempo de presentación en milisegundos. Ejecutar Pose Landmarker en modo VIDEO con tiempos crecientes. Usar solo coordenadas de imagen. Para puntos normalizados multiplicar x por ancho e y por alto antes del cálculo.
 - Verificar lado, presencia, visibilidad, coordenadas finitas y segmentos no degenerados. Ensayar umbral de visibilidad 0,7 por punto, estudiar pérdidas antes de fijarlo y registrar la versión. Una detección confiable no acredita una postura correcta.
 - Calcular u = A − B y v = C − B. Si alguna norma es nula o demasiado pequeña para el criterio calibrado, devolver incidencia. En otro caso θ = acos(clamp((u · v) / (‖u‖ ‖v‖), −1, 1)) × 180 / π. Aplicar la convención de la tabla. Redondear solo al presentar.
 - Probar ventanas continuas de 0,5 s con todos los puntos válidos dentro de la posición objetivo marcada. Proponer el fotograma más cercano a la mediana de la ventana de menor dispersión angular. Desempatar por el primer instante. Excluir la posición de partida. Sin ventana suficiente, exigir revisión de fotograma válido o repetir.

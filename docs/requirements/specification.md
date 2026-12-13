@@ -10,7 +10,7 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 | RF04 | Atender con o sin cita | Identificar al profesional real y conservar al responsable habitual | F04 |
 | RF05 | Documentar la atención | Vincular evaluaciones y observaciones a una sesión abierta | F04, I-01 |
 | RF06 | Grabar o importar una toma | Elegir movimiento y lado, revisar video y repetir si falla | F05, I-02 |
-| RF07 | Revisar la estimación | Mostrar fotograma, puntos, segmentos y grados. Permitir cambiar fotograma y confirmar | U-01 a U-03, V-03, A-01 |
+| RF07 | Revisar la estimación | Mostrar fotograma, puntos, segmentos y grados. Permitir cambiar fotograma y confirmar | U-01 a U-03, V-03, V-04, A-01 |
 | RF08 | Recuperar el resultado | Guardar automáticamente el valor confirmado y sus datos de origen | I-01 |
 | RF09 | Comparar sesiones | Mostrar fechas, valores y variación para igual paciente, movimiento y lado | I-03, A-02 |
 | RF10 | Reintentar una toma | Registrar el motivo y conservar el intento original sin inventar una lectura | I-02 |

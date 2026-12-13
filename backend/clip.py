@@ -41,14 +41,17 @@ def check_size(w: int, h: int):
 def overlay_frame(sample: Observation, movement: Movement, side: Side):
     """Devolver solo referencias 2D válidas del lado solicitado, en orden A, B, C."""
     reading = sample.angle(movement, side)
+    quality = None
     coordinates = None
     if reading.angle is not None:
+        quality = 1.0
         coordinates = []
         for joint in POINTS[movement]:
             p = sample.points[f"{joint}_{side}"]
+            quality = min(quality, p.visibility, p.presence)
             coordinates.append([p.x, p.y])
     return {"tiempo_ms": sample.timestamp_ms, "angulo": reading.angle,
-            "puntos": coordinates, "incidencia": reading.issue}
+            "calidad": quality, "puntos": coordinates, "incidencia": reading.issue}
 
 
 def analyze_clip(data: BytesIO, mime: str, movement: Movement, side: Side,

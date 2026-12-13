@@ -31,3 +31,5 @@
 | D27 | Provisional | PyAV decodifica en memoria la toma recibida. Se limitan peso, duración, resolución y cantidad de cuadros. La conservación del material del piloto se tratará al integrar las mediciones. |
 | D28 | Implementada | La API devuelve solo los puntos del lado y movimiento elegidos por cuadro válido. Se usa el tiempo de presentación y no se interpolan lecturas. |
 | D29 | Implementada | La autorización determina la modalidad. En piloto se requiere declaración por toma de la anotación manual en la ficha externa. Las autorizaciones previas solo permiten el resumen. |
+| D30 | Provisional | [Selección](computer-vision/frame-selection.md) en ventanas de al menos 500 ms. Usar amplitud angular y cuadro real más próximo a la mediana. Validar umbrales antes del piloto. |
+| D31 | Implementada | La confirmación en 6.5 verifica un comprobante por cuadro y autorización con clave efímera del proceso. Solo se conserva en pantalla. |

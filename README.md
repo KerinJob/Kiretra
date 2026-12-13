@@ -2,7 +2,7 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 6.4 · Revisión angular en video.** En una evaluación abierta, selecciona uso habitual o piloto y analiza una toma. Reproduce, pausa y revisa en pantalla el ángulo y los puntos del lado seleccionado. En piloto anota primero la referencia en la ficha externa. [Uso del visor](docs/computer-vision/video-overlay.md) y [pruebas de la fase 6.4](docs/sprints/sprint-06-4.md).
+**Fase 6.5 · Selección de fotograma.** Desde una evaluación abierta, analiza la toma y delimita el tramo de la postura objetivo. Usa **Ir a la propuesta** o revisa cuadro por cuadro. Pausa para confirmar una lectura válida. En piloto anota antes la referencia externa. La confirmación es temporal. [Guía de selección](docs/computer-vision/frame-selection.md) y [pruebas de la fase 6.5](docs/sprints/sprint-06-5.md).
 
 En una evaluación de una sesión abierta, pulsa **Capturar video**. Confirma el consentimiento y la supervisión antes de usar la cámara o importar un archivo MP4 o WebM. Se ofrece un resumen temporal de calidad, sin almacenar el video. [Guía de uso](docs/sprints/sprint-06-3.md) y [límites de captura](docs/computer-vision/capture-input.md).
 
@@ -14,7 +14,7 @@ Abre [Sesiones](http://127.0.0.1:8000/#sesiones) para consultar el historial, re
 
 Desde [Agenda](http://127.0.0.1:8000/#agenda) puedes programar, reprogramar, cancelar y atender con o sin cita. Consulta la [guía del sprint 04](docs/sprints/sprint-04.md).
 
-Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. La selección definitiva y el registro de mediciones siguen pendientes.
+Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. El registro de mediciones en la historia queda para la fase 6.6.
 
 ## Iniciar en Windows
 

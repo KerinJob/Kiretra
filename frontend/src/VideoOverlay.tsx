@@ -4,12 +4,15 @@ import './videoOverlay.css'
 
 type Point = [number,number]
 type Frame = {
+  calidad:number|null
+  comprobante?:string
   tiempo_ms:number
   angulo:number|null
   incidencia:string|null
   puntos:[Point,Point,Point]|null
 }
 export type Report = {
+  ventanas:{inicio:number;fin:number;cuadro:number;variacion:number}[]
   ancho:number; alto:number; duracion_ms:number; fotogramas:number; validos:number
   incidencias:Record<string,number>; movimiento:'flexion_codo'|'abduccion_hombro'
   referencias:string[]; lado:'D'|'I'; cuadros:Frame[]
@@ -72,7 +75,7 @@ export function useClipFrame(video:VideoRef,report?:Report){
   return index
 }
 
-const degrees=(angle:number)=>angle.toLocaleString('es-BO',{minimumFractionDigits:1,maximumFractionDigits:1})+'°'
+export const degrees=(angle:number)=>angle.toLocaleString('es-BO',{minimumFractionDigits:1,maximumFractionDigits:1})+'°'
 
 export function Overlay({report,index}:{report:Report;index:number}){
   const frame=report.cuadros[index]
@@ -114,6 +117,16 @@ export function Overlay({report,index}:{report:Report;index:number}){
   </svg>
 }
 
+export function goToFrame(video:VideoRef,report:Report,index:number){
+  const node=video.current
+  const frame=report.cuadros[index]
+  if(!node||!frame)return
+  node.pause()
+  const next=report.cuadros[index+1]?.tiempo_ms??report.duracion_ms
+  const start=node.seekable.length?node.seekable.start(0):0
+  node.currentTime=start+(frame.tiempo_ms+Math.min(10,Math.max(0,next-frame.tiempo_ms)/2))/1000
+}
+
 export function ReviewControls({report,index,video,visible,toggle,playing,playPause}:{
   report:Report; index:number; video:VideoRef; visible:boolean; toggle:()=>void; playing:boolean; playPause:()=>void
 }){
@@ -137,11 +150,15 @@ export function ReviewControls({report,index,video,visible,toggle,playing,playPa
         }}/>
       <span>{fmt(end)}</span>
     </div>
+    <div className="frame-steps">
+      <button disabled={index<=0} onClick={()=>goToFrame(video,report,index-1)}>‹ Anterior</button>
+      <span>{frame?'Cuadro '+(index+1)+' de '+report.fotogramas:'Buscando…'}</span>
+      <button disabled={!frame||index===report.cuadros.length-1} onClick={()=>goToFrame(video,report,index+1)}>Siguiente ›</button>
+    </div>
     <div className="care-flex">
       <button className="toggle-pose" aria-pressed={visible} onClick={toggle}>
         {visible?<EyeOff size={16}/>:<Eye size={16}/>}{visible?'Ocultar trazado':'Mostrar trazado'}
       </button>
-      <span>{frame?'Cuadro '+(index+1)+' de '+report.fotogramas:'Buscando…'}</span>
     </div>
   </div>
 }
@@ -153,6 +170,7 @@ export function FrameSummary({report,index}:{report:Report; index:number}){
     <strong data-testid="current-angle">{frame?.angulo!=null?degrees(frame.angulo):'—'}</strong>
     {frame?.incidencia?<p className="issue">{reasons[frame.incidencia]??'Sin lectura válida'}</p>:
       <p>{report.movimiento==='flexion_codo'?'Hombro · Codo · Muñeca':'Cadera · Hombro · Codo'}</p>}
+    {frame?.calidad!=null&&<small>Visibilidad y presencia mínimas · {Math.floor(frame.calidad*100)} %</small>}
     {frame?.puntos&&<div className="overlay-key"><span>Segmentos</span><span>Arco angular</span></div>}
   </section>
 }

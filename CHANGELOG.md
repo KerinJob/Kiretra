@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 6.5 · 2026-12-13
+
+- Propuesta de cuadro representativo con exclusión de la posición inicial y ajuste del tramo objetivo.
+- Navegación cuadro a cuadro, indicador de visibilidad y presencia y confirmación temporal verificada por el servidor.
+- Sin cambios en la base de datos.
+
 ## Fase 6.4 · 2026-12-13
 
 - Superposición en video de puntos del lado elegido, segmentos, arco y ángulo con control de tiempo.

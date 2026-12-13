@@ -1,6 +1,6 @@
 # Plan incremental
 
-Fases 0 a 5 y 6.1 a 6.4 completadas. Continúa la fase 6.5. Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
+Fases 0 a 5 y 6.1 a 6.5 completadas. Continúa la fase 6.6. Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
 
 | Fase | Entrega | Criterio de salida |
 |---|---|---|
@@ -22,7 +22,7 @@ Fases 0 a 5 y 6.1 a 6.4 completadas. Continúa la fase 6.5. Organizar cada fase 
 | 6.2 | MediaPipe y extracción temporal de puntos 2D por lado | Completada |
 | 6.3 | Cámara y carga local con consentimiento | Completada |
 | 6.4 | Superposición de segmentos y grados en el video | Completada |
-| 6.5 | Propuesta de fotograma y revisión manual | Siguiente |
-| 6.6 | Integración con evaluaciones, registro de mediciones, reintentos e incidencias | Pendiente |
+| 6.5 | Propuesta de fotograma y revisión manual | Completada |
+| 6.6 | Integración con evaluaciones, registro de mediciones, reintentos e incidencias | Siguiente |
 
 En cada incremento revisar reglas y privacidad, ejecutar pruebas aplicables, registrar incidencias y actualizar el estado antes del commit. Publicar y comparar SHA local y remoto. Las fechas del piloto dependen de acceso al centro y consentimiento.

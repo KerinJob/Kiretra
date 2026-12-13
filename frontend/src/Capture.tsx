@@ -4,6 +4,7 @@ import { apiRequest } from './patientApi'
 import type { Evaluation, Session } from './sessionApi'
 import { GuideButton } from './MovementGuide'
 import './capture.css'
+import { FrameSelection } from './FrameSelection'
 import { FrameSummary, Overlay, ReviewControls, reasons, useClipFrame, type Report } from './VideoOverlay'
 
 type Props = {session:Session; evaluation:Evaluation; close:()=>void}
@@ -281,6 +282,8 @@ export function Capture({session,evaluation,close}:Props){
         </div>
         <div>
         {report&&<FrameSummary report={report} index={index}/>}
+        {auth&&report&&report.validos>0&&<FrameSelection report={report} index={index}
+          video={preview} playing={playing} authorization={auth.id}/>}
         {mode==='piloto'&&!report&&<label className="consent"><input type="checkbox" disabled={busy} checked={manual} onChange={e=>setManual(e.target.checked)}/>
           Ya anoté en la ficha externa la lectura del goniómetro de esta toma, en el mismo lado y posición.</label>}
         {busy&&<p role="status">Analizando la toma en este equipo…</p>}

@@ -32,7 +32,7 @@ def video(codec="libvpx", frames=4, image=None, rate=10):
 def test_overlay_only_selected_points_and_zero():
     observed = sample([example()])
     assert overlay_frame(observed, "flexion_codo", "I") == {
-        "tiempo_ms": 0, "angulo": 0, "incidencia": None,
+        "tiempo_ms": 0, "angulo": 0, "calidad": 1, "incidencia": None,
         "puntos": [[.7, .2], [.8, .2], [.9, .2]],
     }
     assert overlay_frame(observed, "abduccion_hombro", "I")["puntos"] == [
@@ -111,12 +111,23 @@ def test_capture(setup):
                 assert [r["tiempo_ms"] for r in report["cuadros"]] == [0,100,200,300]
                 assert all(len(r["puntos"]) == 3 and 0 <= r["angulo"] <= 180
                            for r in report["cuadros"])
+                assert report["ventanas"] == []
+                frame = report["cuadros"][1]
+                assert 0.7 <= frame["calidad"] <= 1
+                confirm = endpoint.replace("/analizar", "/confirmar")
+                choice = {"comprobante": frame["comprobante"]}
+                checked = await c.post(confirm, json=choice)
+                assert checked.json() == dict(cuadro=1, tiempo_ms=100, angulo=frame["angulo"],
+                                              movimiento="abduccion_hombro", lado="I", temporal=True)
+                assert (await c.post(confirm, json={"comprobante":"1"+frame["comprobante"]})).status_code == 409
+                assert (await c.post(confirm, json={**choice, "angulo":13})).status_code == 422
             with engine.begin() as db:
                 db.execute(text("UPDATE autorizacion_captura SET expira=now() WHERE id=:id"),
                            {"id":auth.json()["id"]})
             assert (await c.post(url,content=raw,headers=headers)).status_code==409
             fresh=(await c.post(base,json=data)).json()
             await c.post(S+"/"+uid+"/cerrar",json={"version":session["version"]})
+            assert (await c.post(confirm, json=choice)).status_code == 409
             assert (await c.post(base,json=data)).status_code==409
             assert (await c.post("/api/capturas/"+fresh["id"]+"/analizar",content=raw,headers=headers)).status_code==409
 

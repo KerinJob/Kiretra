@@ -45,3 +45,19 @@
  .review .clip-tools{justify-content:center}
  .review .clip-description{text-align:center;font-size:12px;margin:0}
 }
+
+.frame-steps,.selection-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+.frame-steps button{background:#244339;border-radius:7px;padding:7px;font-size:inherit}
+.selection{margin-top:12px;display:grid;gap:9px;color:#21463a;font-size:14px;line-height:1.4}
+.selection summary{cursor:pointer;padding:4px 0;font-weight:600}
+.selection button{justify-content:center;font-size:14px;padding:9px;border-radius:9px}
+.selection button:not(.primary){background:#e6f5ec;color:#11543f}
+.selection button:not(.primary):hover:not(:disabled){background:#cef0df}
+.selection-actions button{flex:auto;font-size:13px;padding:7px}
+.selection.confirmed{border:1px solid #94cdb1;border-radius:12px;padding:12px}
+.selection.confirmed strong{font-size:18px}
+.selection [role=alert]{color:#863e08}
+.selection button:disabled,.frame-steps button:disabled{opacity:.5;cursor:not-allowed}
+@media(min-width:761px) and (min-height:670px){
+ .review-layout>div:first-child{position:sticky;top:0}
+}
