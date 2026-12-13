@@ -1,11 +1,11 @@
 # Estado al 13 de diciembre de 2026
 
-**Fase 6.1 implementada. Siguiente incremento: fase 6.2, integración de MediaPipe por fotograma.**
+**Fase 6.2 implementada. Siguiente incremento: fase 6.3, cámara y carga local con consentimiento.**
 
-AppKiretra 0.6.1. PostgreSQL en 55432 con Alembic 0006 y FastAPI en 8000. [Inicio local](../README.md), [fase 6.1](sprints/sprint-06-1.md) y [cálculo 2D](computer-vision/angular-calculation.md).
+AppKiretra 0.6.2. PostgreSQL aislado en 55432, Alembic 0006 y FastAPI en 8000. [Inicio local](../README.md), [sprint 6.2](sprints/sprint-06-2.md) y [adaptador por fotograma](computer-vision/pose-frames.md).
 
-- La geometría y las guías animadas ya funcionan con puntos sintéticos. Los GIF se consultan desde Inicio y desde evaluaciones. Los ángulos de ejemplo no se guardan. No hay carga de videos ni captura de cámara en la interfaz todavía.
-- En 6.2 partir de backend/vision_check.py y backend/angles.py. Mapear los puntos anatómicos, mantener el tiempo de cada cuadro, corregir orientación y validar presencia y visibilidad reales. No sustituir calidad faltante por los valores del ejemplo. Conservar las incidencias sin convertirlas en cero.
-- La migración 0007 queda disponible para la persistencia de mediciones cuando se implemente. Conservar evaluacion.id, sesión abierta, lado, repetición e intentos. Separar captura, visualización, selección y persistencia según el roadmap.
-- Trabajar con datos ficticios. El piloto requiere consentimiento y contraste profesional. No almacenar videos en el repositorio ni en OneDrive. Desactivar demo antes de usar datos reales.
-- Ejecutar ./.venv/Scripts/python -m pytest backend -q, npm.cmd --prefix frontend run build y npm.cmd --prefix frontend test. Reiniciar la API tras cambios de Python. Actualizar el sprint y verificar el SHA remoto al publicar.
+- Estado del sistema ofrece una prueba con clip de referencia fijo. El generador analyze_file procesa un archivo local confiable con un detector nuevo por clip. Observation.angle utiliza la geometría 2D de la fase 6.1. Todavía no se reciben videos de usuario.
+- Para 6.3 revisar RF06, RF11, RN06, F05 y F06. Validar consentimiento, permisos, formato real, duración, peso, decodificación y rotación. Prever cancelación, liberación de cámara, directorio privado fuera de OneDrive y eliminación de temporales. No aceptar rutas arbitrarias ni enviar archivos a terceros.
+- La migración 0007 está disponible para la integración cuando corresponda. Mantener el vínculo evaluación → sesión abierta → paciente. Selección de fotograma y persistencia son 6.5 y 6.6.
+- Tras actualizar instalar dependencias y preparar los recursos con ./Start-Kiretra.ps1 -Setup. Verificar ./.venv/Scripts/python -m pytest backend -q, npm.cmd --prefix frontend run build y npm.cmd --prefix frontend test. Documentar el resultado y comprobar SHA remoto.
+- Datos exclusivamente ficticios. Convenciones, calidad de detección y precisión siguen pendientes del piloto profesional. Desactivar demo antes de usar datos reales.

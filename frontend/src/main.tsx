@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Activity, ArrowRight, CircleUserRound, Eye, EyeOff, House, KeyRound, LockKeyhole, LogOut, PanelLeft, RefreshCw, Server, UserRound, X } from 'lucide-react'
+import { VisionCheck } from './VisionCheck'
 import { GuideButton } from './MovementGuide'
 import { Sessions } from './Sessions'
 import { ClipboardList } from 'lucide-react'
@@ -143,7 +144,7 @@ function Workspace({user, exit}: {user: Profile; exit: (message: string)=>void})
         {page==='pacientes' && <Patients user={user.usuario}/>}
         {page==='perfil' && <><h1>Mi perfil</h1><section className="box"><b className="avatar">{initials}</b><h2>{user.nombre}</h2><p>Fisioterapeuta · Kinesport Tarija</p><hr/><p>Usuario</p><strong>{user.usuario}</strong></section></>}
         {page==='estado' && <><h1>Estado del sistema</h1><section className="box"><Server/><h2 role="status">{status}</h2><p>Servidor local y base de datos de Kiretra</p>
-          <button className="primary" onClick={refresh} disabled={status==='Comprobando…'}><RefreshCw size={17}/>Volver a comprobar</button></section></>}
+          <button className="primary" onClick={refresh} disabled={status==='Comprobando…'}><RefreshCw size={17}/>Volver a comprobar</button></section><VisionCheck expired={exit}/></>}
       </div>
     </main>
   </div>

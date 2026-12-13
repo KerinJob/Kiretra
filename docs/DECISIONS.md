@@ -25,3 +25,5 @@
 | D21 | Implementada | El cierre deja las observaciones y evaluaciones en modo de consulta. No se implementa reapertura ni eliminación. Los antecedentes actuales del paciente se distinguen de los anotados en cada evaluación. |
 | D22 | Implementada | La fase 6.1 usa geometría independiente del modelo y no almacena mediciones. Los umbrales y la convención clínica son provisionales hasta el piloto. |
 | D23 | Implementada | Los GIF originales usan puntos sintéticos del lado derecho. El visor local permite pausar y consultar grados sin registrar datos en la ficha. |
+| D24 | Implementada | El detector se reinicia por clip y busca hasta dos poses para rechazar cuadros ambiguos. Las puntuaciones ausentes impiden el cálculo afectado. |
+| D25 | Implementada | Se separan la marca original y el reloj creciente de inferencia. El diagnóstico web solo utiliza recursos fijos verificados localmente. |

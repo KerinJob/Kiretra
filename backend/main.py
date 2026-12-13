@@ -6,6 +6,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from sessions import router as sessions_router
+from vision_api import router as vision_router
 from angle_api import router as angle_router
 from agenda import router as agenda_router
 from patients import router as patients_router
@@ -17,12 +18,13 @@ from sqlalchemy.exc import SQLAlchemyError
 
 
 
-app = FastAPI(title="Kiretra", version="0.6.1", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="Kiretra", version="0.6.2", docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 app.include_router(router)
 app.include_router(patients_router)
 app.include_router(agenda_router)
 app.include_router(angle_router)
+app.include_router(vision_router)
 app.include_router(sessions_router)
 
 

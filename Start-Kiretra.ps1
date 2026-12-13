@@ -9,7 +9,7 @@ try {
         & $py -m pip install -r backend/requirements.txt
         npm.cmd --prefix frontend ci
         npm.cmd --prefix frontend run build
-        & $py backend/vision_check.py
+        & $py backend/vision_check.py --preparar-ejemplo
     }
     if (!(Test-Path 'frontend/dist/index.html')) { throw 'Ejecuta primero con -Setup' }
     Set-Location backend

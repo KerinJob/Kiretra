@@ -1,6 +1,6 @@
 # Plan incremental
 
-Fases 0 a 5 y 6.1 completadas. Continúa la fase 6.2. Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
+Fases 0 a 5, 6.1 y 6.2 completadas. Continúa la fase 6.3. Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
 
 | Fase | Entrega | Criterio de salida |
 |---|---|---|
@@ -19,8 +19,8 @@ Fases 0 a 5 y 6.1 completadas. Continúa la fase 6.2. Organizar cada fase en spr
 | Subfase | Resultado | Estado |
 |---|---|---|
 | 6.1 | Cálculo angular, U-01 a U-05 y guías GIF | Completada |
-| 6.2 | MediaPipe y extracción temporal de puntos 2D por lado | Siguiente |
-| 6.3 | Cámara y carga local con consentimiento | Pendiente |
+| 6.2 | MediaPipe y extracción temporal de puntos 2D por lado | Completada |
+| 6.3 | Cámara y carga local con consentimiento | Siguiente |
 | 6.4 | Superposición de segmentos y grados en el video | Pendiente |
 | 6.5 | Propuesta de fotograma y revisión manual | Pendiente |
 | 6.6 | Integración con evaluaciones, registro de mediciones, reintentos e incidencias | Pendiente |

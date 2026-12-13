@@ -1,6 +1,6 @@
 # Plan de pruebas y piloto
 
-F01 aprobado en desarrollo el 12 de diciembre de 2026 según [el sprint 02](../sprints/sprint-02.md). F02 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 03](../sprints/sprint-03.md), con conservación de la ficha. La fase 5 verifica también el historial del paciente inactivo. F03 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 04](../sprints/sprint-04.md). F04 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 05](../sprints/sprint-05.md). I-01 sigue pendiente de integración con video. U-01 a U-05 y G-01 aprobados en desarrollo el 13 de diciembre según [la fase 6.1](../sprints/sprint-06-1.md). Los demás casos permanecen pendientes. Para cada ejecución registrar versión, entorno, fecha, responsable codificado, resultado observado, estado, evidencia e incidencia. Usar datos sintéticos en las pruebas funcionales. Solo la comprobación técnica usa tomas consentidas del piloto.
+F01 aprobado en desarrollo el 12 de diciembre de 2026 según [el sprint 02](../sprints/sprint-02.md). F02 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 03](../sprints/sprint-03.md), con conservación de la ficha. La fase 5 verifica también el historial del paciente inactivo. F03 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 04](../sprints/sprint-04.md). F04 aprobado en desarrollo el 13 de diciembre de 2026 según [el sprint 05](../sprints/sprint-05.md). I-01 sigue pendiente de integración con video. U-01 a U-05 y G-01 aprobados en desarrollo el 13 de diciembre según [la fase 6.1](../sprints/sprint-06-1.md). V-01 y V-02 aprobados en desarrollo según [la fase 6.2](../sprints/sprint-06-2.md). Los demás casos permanecen pendientes. Para cada ejecución registrar versión, entorno, fecha, responsable codificado, resultado observado, estado, evidencia e incidencia. Usar datos sintéticos en las pruebas funcionales. Solo la comprobación técnica usa tomas consentidas del piloto.
 
 | Caso | Acción | Resultado esperado |
 |---|---|---|
@@ -10,6 +10,8 @@ F01 aprobado en desarrollo el 12 de diciembre de 2026 según [el sprint 02](../s
 | U-04 | Probar brazo alineado y ángulo interno de 60° en codo | Según protocolo provisional, flexión 0° y 120° respectivamente |
 | U-05 | Comparar coordenadas normalizadas y píxeles en imagen rectangular | Mismo ángulo tras corregir escala |
 | G-01 | Reproducir y pausar ambas guías, seleccionar fotogramas y abrir desde una evaluación | Marcadores y ángulos del ejemplo sincronizados, sin crear mediciones |
+| V-01 | Procesar el clip de referencia con dos cuadros vacíos y cuatro positivos | Tiempo creciente, ausencia de persona sin ángulo y detección válida por lado |
+| V-02 | Probar orientación, espejo, puntuaciones ausentes, varias personas y tiempos variables | Corregir orientación, conservar marcas originales y rechazar lecturas ambiguas |
 | I-01 | Crear paciente, cita, sesión y evaluación. Procesar, confirmar y reabrir historial | Coinciden paciente, sesión, articulación, movimiento, lado y valor |
 | I-02 | Ocultar punto requerido y reintentar | Incidencia, ángulo nulo, aviso y segundo intento vinculado |
 | I-03 | Comparar dos sesiones compatibles y probar otra de lado distinto | Fechas y valores correctos, incompatible excluida |

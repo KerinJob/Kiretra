@@ -1,0 +1,23 @@
+.box.vision-check{margin-top:18px}
+.vision-title,.vision-notice,.vision-frame{display:flex;align-items:center;gap:10px;color:#126448}
+.vision-title h2{margin:0;color:#13392f}
+.vision-check p{margin-top:12px;font-size:15px}
+.vision-check .primary{margin-top:18px;min-height:46px}
+.vision-notice{font-weight:600;background:#e5f6ed;padding:12px;margin:22px 0;border-radius:12px;font-size:14px}
+.vision-check h3{font-size:15px;font-weight:600}
+.vision-timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+.vision-timeline button{font-size:13px;border:1px solid #cfe0d9;border-radius:8px;padding:10px 0;justify-content:center}
+.vision-timeline [aria-pressed=true]{background:#106448;border-color:#106448;color:white}
+.vision-frame{justify-content:space-between;flex-wrap:wrap;font-size:15px;margin:22px 0 10px}
+.vision-check table{font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+.vision-check th,.vision-check td{padding:10px 6px;text-align:right;border-bottom:1px solid #dee9e3}
+.vision-check th:first-child{text-align:left}
+.vision-check th{font-weight:600}
+.vision-check .vision-info{font-size:13px;margin-bottom:7px}
+@media(max-width:540px){
+ .box.vision-check{padding:16px}
+ .vision-timeline{grid-template-columns:repeat(3,1fr)}
+ .vision-check table{font-size:13px}
+ .vision-check th,.vision-check td{padding:10px 3px}
+ .vision-check .vision-title h2{font-size:20px}
+}

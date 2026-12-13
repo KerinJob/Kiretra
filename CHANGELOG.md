@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 6.2 · 2026-12-13
+
+- Lectura secuencial con OpenCV y detección en CPU con MediaPipe, separada por clip.
+- Selección anatómica de lado, control de calidad, orientación y marcas de tiempo.
+- Diagnóstico en Estado del sistema con un clip local de referencia y pruebas de integración.
+
 ## Fase 6.1 · 2026-12-13
 
 - Cálculo 2D de flexión de codo y abducción de hombro con selección de lado y corrección de escala.

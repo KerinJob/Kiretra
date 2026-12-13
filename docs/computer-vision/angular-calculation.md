@@ -19,7 +19,7 @@ La salida está entre 0° y 180°. La API conserva los decimales y la guía form
 
 - Para puntos normalizados se multiplica x por el ancho e y por el alto del fotograma original, antes de calcular los vectores. Los dos ejes deben quedar en píxeles. No usar las dimensiones CSS del reproductor.
 - Solo se seleccionan las tres referencias del mismo lado. Por ejemplo, hombro_D, codo_D y muneca_D. Los nombres técnicos omiten la tilde. No se reemplazan puntos con el lado opuesto.
-- visibility y presence se expresan entre 0 y 1. En ejemplos geométricos se admite omitir ambas y se asume 1. En la fase 6.2 el adaptador debe suministrar la calidad real y tratar los campos faltantes antes de medir.
+- visibility y presence se expresan entre 0 y 1. En ejemplos geométricos se admite omitir ambas y se asume 1. El [adaptador de la fase 6.2](pose-frames.md) suministra la calidad observada y rechaza referencias con puntuaciones ausentes.
 - Se ensayan mínimos de 0,70 en ambas puntuaciones y longitudes mayores de un píxel en ambos segmentos. Son parámetros de desarrollo pendientes de calibración. La función geométrica aislada usa una tolerancia numérica menor para las pruebas unitarias.
 - Ante punto ausente, confianza insuficiente, coordenada no finita, punto fuera del encuadre o vector degenerado, la medición queda en null y se identifica la incidencia. Un ángulo numérico igual a cero puede ser válido.
 
