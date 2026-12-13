@@ -1,6 +1,6 @@
 {
   "name": "kiretra",
-  "version": "0.5.0",
+  "version": "0.6.1",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -9,6 +9,7 @@
   "type": "module",
   "private": true,
   "dependencies": {
+    "gifuct-js": "2.1.2",
     "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

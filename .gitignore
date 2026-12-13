@@ -12,6 +12,9 @@ storage/
 videos/
 consentimientos/
 backups/
+*.gif
+!frontend/public/guias/flexion_codo.gif
+!frontend/public/guias/abduccion_hombro.gif
 *.mp4
 *.mov
 *.webm

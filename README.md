@@ -2,11 +2,13 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 5 · Sesiones y evaluaciones.** Abre [Sesiones](http://127.0.0.1:8000/#sesiones) para consultar el historial, registrar observaciones y documentar una o varias evaluaciones durante la atención. Consulta la [guía del sprint 05](docs/sprints/sprint-05.md).
+**Fase 6.1 · Geometría y guías animadas.** En [Inicio](http://127.0.0.1:8000) selecciona **Ver guía** o abre **Guía de movimiento** en una evaluación. Pausa el GIF para revisar los puntos y el ángulo del ejemplo. La fase actual trabaja con coordenadas sintéticas. Consulta [la fase 6.1](docs/sprints/sprint-06-1.md) y el [algoritmo](docs/computer-vision/angular-calculation.md).
+
+Abre [Sesiones](http://127.0.0.1:8000/#sesiones) para consultar el historial, registrar observaciones y documentar una o varias evaluaciones durante la atención. Consulta la [guía del sprint 05](docs/sprints/sprint-05.md).
 
 Desde [Agenda](http://127.0.0.1:8000/#agenda) puedes programar, reprogramar, cancelar y atender con o sin cita. Consulta la [guía del sprint 04](docs/sprints/sprint-04.md).
 
-Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. La medición angular por video corresponde a la fase 6.
+Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. La detección en videos y el registro de mediciones siguen pendientes.
 
 ## Iniciar en Windows
 

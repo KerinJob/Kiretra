@@ -1,0 +1,44 @@
+.guide-launch,.guide-view,.guide-controls,.guide-options,.guide-heading,.guide-angle>div{display:flex;align-items:center;gap:9px}
+.guide-launch{font-weight:600;font-size:14px;color:#0b644b;padding:10px 13px;border-radius:10px;background:#e9f7f0}
+.guide-launch:hover{background:#d4f2e4}
+.movement-card{background:white;padding:22px;border:1px solid #dfe9e5;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.movement-card p{font-size:14px;margin-top:4px}
+.care-card .guide-launch{margin-top:18px}
+.movement-guide{border:0;background:white;position:fixed;margin:auto;color:#13392f;border-radius:22px;width:min(900px,94vw);max-height:94dvh;padding:26px;overscroll-behavior:contain}
+.movement-guide::backdrop{background:#062e2599}
+body:has(.movement-guide[open]){overflow:hidden}
+.guide-heading,.guide-angle>div{justify-content:space-between}
+.guide-heading h2{margin:0;font-size:24px}
+.guide-heading button{padding:7px;border-radius:50%;background:#f2f6f4}
+.guide-options{margin:18px 0;gap:6px;flex-wrap:wrap}
+.guide-options button{border:1px solid #d5e5df;color:#385b50;border-radius:24px;font-weight:600;padding:9px 16px;font-size:14px}
+.guide-options [aria-pressed=true]{background:#106448;color:white;border-color:#106448}
+.guide-body{display:grid;grid-template-columns:1.12fr 1fr;gap:28px;align-items:center}
+.guide-player{border-radius:16px;overflow:hidden;background:#e9f5ef;min-width:0}
+.guide-player canvas{display:block;width:100%;height:auto}
+.guide-player [role]{text-align:center}
+.guide-player [role=alert]{padding:22px}
+.guide-player [role=alert] button{margin:12px auto}
+.guide-controls{background:#103f36;color:white;padding:8px 12px}
+.guide-controls button{padding:9px}
+.guide-controls input{accent-color:#c6fa76;height:28px;cursor:pointer;min-width:0;outline-offset:3px}
+.guide-controls input:focus-visible{outline:2px solid #b6f885}
+.guide-view{font-size:14px;font-weight:600;color:#0d7155}
+.guide-instructions h3{margin:18px 0 4px;font-weight:650;font-size:17px}
+.movement-guide p{line-height:1.5;margin:0;font-size:15px;color:#476358}
+.guide-angle{padding:14px 18px;background:#f1f7f4;border-radius:14px;margin-top:20px}
+.guide-angle>div{font-weight:600;font-size:14px}
+.guide-angle b{font-size:26px;font-variant-numeric:tabular-nums;color:#0c654c}
+.guide-angle p,.guide-angle small{font-size:13px;display:block;margin-top:4px}
+.movement-guide .guide-caption{font-size:13px;margin-top:18px}
+@media(max-width:720px){
+ .movement-guide{padding:16px;border-radius:18px}
+ .guide-heading h2{font-size:20px}
+ .guide-body{grid-template-columns:minmax(0,1fr);gap:15px}
+ .guide-instructions{display:flex;flex-direction:column}
+ .guide-angle{order:-1;margin:0 0 12px;padding:9px 12px}
+ .guide-options button{padding:8px 10px;font-size:12px}
+ .guide-options{margin:12px 0}
+ .guide-player canvas{max-height:40dvh;object-fit:contain}
+ .guide-instructions h3{margin-top:12px}
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Activity, ArrowRight, CircleUserRound, Eye, EyeOff, House, KeyRound, LockKeyhole, LogOut, PanelLeft, RefreshCw, Server, UserRound, X } from 'lucide-react'
+import { GuideButton } from './MovementGuide'
 import { Sessions } from './Sessions'
 import { ClipboardList } from 'lucide-react'
 import { Agenda, Today } from './Agenda'
@@ -135,7 +136,7 @@ function Workspace({user, exit}: {user: Profile; exit: (message: string)=>void})
           <Today/>
           <h2>Movimientos registrados</h2>
           {status!=='Sistema conectado' && <p role="status">{status}</p>}
-          <div className="cards">{items.map(m=><article key={m.codigo}><Activity/><div><strong>{m.nombre}</strong><p>Plano {m.plano.toLowerCase()}</p></div></article>)}</div>
+          <div className="cards">{items.map(m=><div className="movement-card" key={m.codigo}><div><strong>{m.nombre}</strong><p>Plano {m.plano.toLowerCase()}</p></div><GuideButton code={m.codigo}/></div>)}</div>
         </>}
         {page==='sesiones' && <Sessions/>}
         {page==='agenda' && <Agenda user={user.usuario}/>}

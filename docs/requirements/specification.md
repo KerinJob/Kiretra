@@ -15,6 +15,7 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 | RF09 | Comparar sesiones | Mostrar fechas, valores y variación para igual paciente, movimiento y lado | I-03, A-02 |
 | RF10 | Reintentar una toma | Registrar el motivo y conservar el intento original sin inventar una lectura | I-02 |
 | RF11 | Proteger las grabaciones | Restringir acceso y eliminar archivos al terminar la validación | F06 |
+| RF12 | Mostrar el movimiento antes de captar video | Ver una guía lateral o frontal, pausar y revisar el ángulo ilustrativo sin afectar el historial | G-01 |
 
 ## Reglas
 

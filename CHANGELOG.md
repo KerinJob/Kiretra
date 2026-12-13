@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 6.1 · 2026-12-13
+
+- Cálculo 2D de flexión de codo y abducción de hombro con selección de lado y corrección de escala.
+- Guías GIF originales con control por fotograma y valores ilustrativos desde Inicio y las evaluaciones.
+- Pruebas geométricas, sincronización de las guías y separación entre incidencias y cero válido.
+
 ## Fase 5 · 2026-12-13
 
 - Módulo de sesiones con historial por paciente y enlaces desde la agenda.

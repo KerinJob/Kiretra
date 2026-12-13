@@ -16,7 +16,9 @@ Objetivo técnico: obtener una proyección comparable con la posición observada
 
 La segunda medida aproxima el brazo respecto del tronco. No aísla la articulación glenohumeral. La proyección 2D no distingue toda rotación fuera del plano ni caracteriza hiperextensión. Revisar la convención del goniómetro antes de comparar.
 
-## Algoritmo previsto
+## Implementación por etapas
+
+La [geometría 2D y las guías sintéticas](angular-calculation.md) corresponden a la fase 6.1. La inferencia por cuadro, la selección temporal y la confirmación con video se implementarán en las siguientes subfases.
 
 - Decodificar con OpenCV, corregir orientación y conservar tiempo de presentación en milisegundos. Ejecutar Pose Landmarker en modo VIDEO con tiempos crecientes. Usar solo coordenadas de imagen. Para puntos normalizados multiplicar x por ancho e y por alto antes del cálculo.
 - Verificar lado, presencia, visibilidad, coordenadas finitas y segmentos no degenerados. Ensayar umbral de visibilidad 0,7 por punto, estudiar pérdidas antes de fijarlo y registrar la versión. Una detección confiable no acredita una postura correcta.

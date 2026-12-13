@@ -1,6 +1,6 @@
 # Plan incremental
 
-Fases 0 a 5 completadas. Fases 6 a 8 pendientes. Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
+Fases 0 a 5 y 6.1 completadas. Continúa la fase 6.2. Organizar cada fase en sprints breves con revisión, demostración y retrospectiva. Una fase puede requerir más de un sprint.
 
 | Fase | Entrega | Criterio de salida |
 |---|---|---|
@@ -13,5 +13,16 @@ Fases 0 a 5 completadas. Fases 6 a 8 pendientes. Organizar cada fase en sprints 
 | 6 | Medición por video | U-01 a U-05, F05, I-01 e I-02 |
 | 7 | Historial y evolución | I-03, selección de repetición y gráfica accesible |
 | 8 | Validación y entrega | F06, aceptación, piloto documentado, restauración, instalación y manuales |
+
+## Entregas de la fase 6
+
+| Subfase | Resultado | Estado |
+|---|---|---|
+| 6.1 | Cálculo angular, U-01 a U-05 y guías GIF | Completada |
+| 6.2 | MediaPipe y extracción temporal de puntos 2D por lado | Siguiente |
+| 6.3 | Cámara y carga local con consentimiento | Pendiente |
+| 6.4 | Superposición de segmentos y grados en el video | Pendiente |
+| 6.5 | Propuesta de fotograma y revisión manual | Pendiente |
+| 6.6 | Integración con evaluaciones, registro de mediciones, reintentos e incidencias | Pendiente |
 
 En cada incremento revisar reglas y privacidad, ejecutar pruebas aplicables, registrar incidencias y actualizar el estado antes del commit. Publicar y comparar SHA local y remoto. Las fechas del piloto dependen de acceso al centro y consentimiento.

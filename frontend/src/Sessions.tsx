@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronRight, ClipboardList, FilePlus2, Pencil, RefreshCw, Search } from 'lucide-react'
 import { apiRequest } from './patientApi'
 import { timestamp, type History, type Session, type Evaluation } from './sessionApi'
+import { GuideButton } from './MovementGuide'
 import { ClinicalForm } from './ClinicalForm'
 import './sessions.css'
 
@@ -127,6 +128,7 @@ function SessionDetail({id}:{id:string}){
           {e.diagnostico_profesional&&<div><dt>Diagnóstico del fisioterapeuta</dt><dd>{e.diagnostico_profesional}</dd></div>}
           {e.observaciones&&<div><dt>Observaciones de la evaluación</dt><dd>{e.observaciones}</dd></div>}
         </dl>
+        <GuideButton/>
       </section>)}
       {form&&<ClinicalForm {...form} session={session} onSaved={saved} onCancel={()=>setForm(undefined)}/>}
     </>}

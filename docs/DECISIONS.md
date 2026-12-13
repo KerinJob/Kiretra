@@ -23,3 +23,5 @@
 | D19 | Implementada | Se abre una sesión por paciente y profesional efectivo a la vez. La atención directa no crea una cita. La sustitución conserva al responsable y al profesional programado. |
 | D20 | Implementada | El equipo puede documentar una sesión abierta. Se conserva el profesional efectivo de la atención y se identifica por separado al autor y al último editor de la evaluación. |
 | D21 | Implementada | El cierre deja las observaciones y evaluaciones en modo de consulta. No se implementa reapertura ni eliminación. Los antecedentes actuales del paciente se distinguen de los anotados en cada evaluación. |
+| D22 | Implementada | La fase 6.1 usa geometría independiente del modelo y no almacena mediciones. Los umbrales y la convención clínica son provisionales hasta el piloto. |
+| D23 | Implementada | Los GIF originales usan puntos sintéticos del lado derecho. El visor local permite pausar y consultar grados sin registrar datos en la ficha. |
