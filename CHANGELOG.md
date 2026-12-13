@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 6.3 · 2026-12-13
+
+- Captura de cámara sin audio e importación local de MP4 y WebM desde evaluaciones abiertas.
+- Migración 0007 y control de vigencia del consentimiento declarado por el profesional.
+- Vista previa, rotación, espejo, procesamiento transitorio en memoria y resumen de incidencias.
+
 ## Fase 6.2 · 2026-12-13
 
 - Lectura secuencial con OpenCV y detección en CPU con MediaPipe, separada por clip.

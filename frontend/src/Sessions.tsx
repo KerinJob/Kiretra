@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronRight, ClipboardList, FilePlus2, Pencil, RefreshCw, Search } from 'lucide-react'
 import { apiRequest } from './patientApi'
 import { timestamp, type History, type Session, type Evaluation } from './sessionApi'
+import { Video } from 'lucide-react'
+import { Capture } from './Capture'
 import { GuideButton } from './MovementGuide'
 import { ClinicalForm } from './ClinicalForm'
 import './sessions.css'
@@ -61,6 +63,7 @@ export function SessionHistory({patientId}:{patientId?:string}){
 
 function SessionDetail({id}:{id:string}){
   const [session,setSession]=useState<Session>()
+  const [capture,setCapture]=useState<Evaluation>()
   const [form,setForm]=useState<{mode:'note'|'evaluation';evaluation?:Evaluation}>()
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
@@ -128,8 +131,12 @@ function SessionDetail({id}:{id:string}){
           {e.diagnostico_profesional&&<div><dt>Diagnóstico del fisioterapeuta</dt><dd>{e.diagnostico_profesional}</dd></div>}
           {e.observaciones&&<div><dt>Observaciones de la evaluación</dt><dd>{e.observaciones}</dd></div>}
         </dl>
-        <GuideButton/>
+        <div className="evaluation-tools">
+          {!session.fin&&<button disabled={busy} className="take-video" onClick={()=>setCapture(e)}><Video size={17}/>Capturar video</button>}
+          <GuideButton/>
+        </div>
       </section>)}
+      {capture&&!session.fin&&<Capture session={session} evaluation={capture} close={()=>setCapture(undefined)}/>}
       {form&&<ClinicalForm {...form} session={session} onSaved={saved} onCancel={()=>setForm(undefined)}/>}
     </>}
   </div>

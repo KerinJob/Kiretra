@@ -2,7 +2,9 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 6.2 · MediaPipe por fotograma.** En [Estado del sistema](http://127.0.0.1:8000/#estado) pulsa **Probar detección** para ver los resultados del clip de referencia. Consulta [la verificación](docs/sprints/sprint-06-2.md) y [la guía técnica](docs/computer-vision/pose-frames.md).
+**Fase 6.3 · Captura e importación de video.** En una evaluación de una sesión abierta, pulsa **Capturar video**. Confirma el consentimiento y la supervisión antes de usar la cámara o importar un archivo MP4 o WebM. Se ofrece un resumen temporal de calidad, sin almacenar el video. [Guía de uso](docs/sprints/sprint-06-3.md) y [límites de captura](docs/computer-vision/capture-input.md).
+
+En [Estado del sistema](http://127.0.0.1:8000/#estado) pulsa **Probar detección** para ver los resultados del clip de referencia. Consulta [la verificación](docs/sprints/sprint-06-2.md) y [la guía técnica](docs/computer-vision/pose-frames.md).
 
 En [Inicio](http://127.0.0.1:8000) selecciona **Ver guía** o abre **Guía de movimiento** en una evaluación. Pausa el GIF para revisar los puntos y el ángulo del ejemplo. Estas guías usan coordenadas sintéticas. Consulta [la fase 6.1](docs/sprints/sprint-06-1.md) y el [algoritmo](docs/computer-vision/angular-calculation.md).
 
@@ -10,7 +12,7 @@ Abre [Sesiones](http://127.0.0.1:8000/#sesiones) para consultar el historial, re
 
 Desde [Agenda](http://127.0.0.1:8000/#agenda) puedes programar, reprogramar, cancelar y atender con o sin cita. Consulta la [guía del sprint 04](docs/sprints/sprint-04.md).
 
-Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. La captura de videos de usuarios y el registro de mediciones siguen pendientes.
+Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. La superposición angular y el registro de mediciones siguen pendientes.
 
 ## Iniciar en Windows
 
@@ -20,7 +22,7 @@ Usar PowerShell 7.4 o superior, Python 3.11 con el lanzador py, Node 24 con npm 
 .\Start-Kiretra.ps1 -Setup
 ```
 
-La instalación prepara el modelo y la imagen de prueba de MediaPipe en %LOCALAPPDATA%\Kiretra, con comprobación SHA-256. Para actualizar desde 0.6.1 sin reinstalar paquetes, ejecutar `.\.venv\Scripts\python backend/vision_check.py --preparar-ejemplo` y `npm.cmd --prefix frontend run build`.
+La instalación prepara el modelo y la imagen de prueba de MediaPipe en %LOCALAPPDATA%\Kiretra, con comprobación SHA-256. Para actualizar desde 0.6.2 utilizar -Setup porque se ha añadido PyAV para la decodificación en memoria.
 
 En el equipo ya preparado, ejecutar:
 

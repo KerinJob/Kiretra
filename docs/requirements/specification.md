@@ -35,6 +35,8 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 - RN11. Una sesión abierta admite varias evaluaciones. Registrar fecha del servidor, profesional autenticado y motivo obligatorio. Mantener observaciones generales separadas de los datos propios de cada evaluación.
 - RN12. Comprobar la versión de la sesión al documentar y cerrar. Tras el cierre, conservar las notas y evaluaciones para consulta incluso al inactivar al paciente.
 
+- RN13. Una autorización de captura identifica evaluación, versión de sesión, acceso profesional, referencia de consentimiento, movimiento y lado. Comprobar identidad, vigencia y sesión abierta al recibir y entregar resultados.
+
 ## Requisitos no funcionales verificables
 
 | ID | Condición | Verificación |

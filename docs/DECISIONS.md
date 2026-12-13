@@ -27,3 +27,5 @@
 | D23 | Implementada | Los GIF originales usan puntos sintéticos del lado derecho. El visor local permite pausar y consultar grados sin registrar datos en la ficha. |
 | D24 | Implementada | El detector se reinicia por clip y busca hasta dos poses para rechazar cuadros ambiguos. Las puntuaciones ausentes impiden el cálculo afectado. |
 | D25 | Implementada | Se separan la marca original y el reloj creciente de inferencia. El diagnóstico web solo utiliza recursos fijos verificados localmente. |
+| D26 | Implementada | La constancia de consentimiento queda en PostgreSQL. Su vigencia operativa es de 15 minutos para la misma evaluación, acceso, versión, movimiento y lado. |
+| D27 | Provisional | PyAV decodifica en memoria la toma recibida. Se limitan peso, duración, resolución y cantidad de cuadros. La conservación del material del piloto se tratará al integrar las mediciones. |

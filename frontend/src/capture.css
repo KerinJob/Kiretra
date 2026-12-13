@@ -1,0 +1,47 @@
+.capture{position:fixed;margin:auto;width:min(620px,94vw);max-height:93dvh;border:0;border-radius:20px;background:white;color:#13392f;padding:clamp(16px,3vw,26px);overscroll-behavior:contain;overflow-wrap:anywhere}
+.capture::backdrop{background:#062e2590}
+body:has(.capture[open]){overflow:hidden}
+.capture h2{font-size:23px;margin:0}
+.capture p{font-size:14px;margin:8px 0}
+.capture .capture-name{color:#106448;font-weight:600;margin:10px 0 0}
+.capture .capture-reason{margin-top:2px}
+.capture label,.capture legend{font-size:14px;font-weight:600}
+.capture label{display:block;margin:18px 0 0}
+.capture input:not([type=checkbox],[type=radio],[type=range],[type=file]),.capture select{width:100%;display:block;border:1px solid #bfd6ca;padding:10px 12px;border-radius:10px;height:44px;margin-top:6px;font-size:15px;font-weight:400}
+.capture input:focus-visible,.capture select:focus-visible{outline:2px solid #127758}
+.capture .side{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.capture .side label,.capture .consent,.capture .privacy,.capture-report strong{display:flex;align-items:center;gap:9px}
+.capture .side label{padding:11px;border-radius:10px;border:1px solid #cddbd6;cursor:pointer;margin-top:6px}
+.capture .side label:has(:checked){background:#e6f6ed;border-color:#106448}
+.capture input[type=checkbox],.capture input[type=radio]{width:17px;height:17px;accent-color:#106448;flex-shrink:0}
+.capture .consent,.capture .privacy{align-items:flex-start;font-weight:400}
+.capture .consent input,.capture .privacy svg{margin-top:3px;flex-shrink:0}
+.capture .privacy{font-size:13px;margin-top:12px}
+.capture .primary,.capture .stop,.take-video{padding:12px 16px;font-size:14px;min-height:44px;border-radius:11px;margin:0}
+.capture form>.primary{width:100%;margin-top:18px}
+.capture .stop{background:#a12c27;color:white}
+.capture-hint,.capture-report{font-size:14px;padding:12px 16px;border-radius:12px;background:#eff8f4;margin:15px 0}
+.capture-hint p{margin:4px 0 0}
+.capture .guide-launch{margin:0;background:white}
+.capture-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 12px}
+.capture-options button{justify-content:center;flex-direction:column;min-height:126px;border-radius:14px;border:1px dashed #83b29f;color:#106448;font-size:15px;font-weight:600}
+.capture-options button:hover{background:#e7f6ef}
+.capture-back{font-weight:600;color:#106448;font-size:14px;margin-top:18px}
+.clip-frame,.live{display:grid;place-items:center;position:relative;overflow:hidden;width:100%;aspect-ratio:10/7;background:#10251f;border-radius:14px;margin:14px 0}
+.clip-frame video{position:absolute;max-width:none;object-fit:contain}
+.clip-tools button{font-size:14px;font-weight:600;padding:8px;border-radius:8px}
+.clip-tools [aria-pressed=true]{background:#d5f3e3;color:#105439}
+.clip-footer{border-top:1px solid #d5e3de;margin-top:16px;padding-top:16px;font-size:14px}
+.capture [role=alert]{color:#992923}
+.take-video{background:#106448;color:white;font-weight:600}
+.evaluation-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.care-card .evaluation-tools .guide-launch{margin:0}
+@media(max-width:520px){
+ .capture .clip-tools{gap:4px}
+ .clip-tools button{padding:6px;font-size:13px;gap:4px}
+ .clip-footer .primary{padding:10px}
+ .capture-options button{min-height:100px}
+ .evaluation-tools{gap:8px}
+ .evaluation-tools button{padding:10px;font-size:13px}
+}
+.capture-report.retry-take{background:#fff4de;color:#79410b}

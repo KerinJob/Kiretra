@@ -11,6 +11,9 @@ erDiagram
     SESION ||--o{ EVALUACION : contiene
     FISIOTERAPEUTA ||--o{ EVALUACION : registra
     FISIOTERAPEUTA ||--o{ EVALUACION : edita
+    EVALUACION ||--o{ AUTORIZACION_CAPTURA : permite
+    ACCESO ||--o{ AUTORIZACION_CAPTURA : confirma
+    MOVIMIENTO ||--o{ AUTORIZACION_CAPTURA : identifica
     EVALUACION ||--o{ MEDICION : agrupa
     MOVIMIENTO ||--o{ MEDICION : clasifica
     MEDICION ||--o{ INTENTO : conserva
@@ -31,6 +34,7 @@ Tablas con id UUID como clave primaria y fecha de creación timestamptz. Los cam
 | sesion | paciente_id, cita_id?, responsable_id, atendio_id, inicio, fin?, motivo_sustitucion?, observaciones?, anotado_por_id?, anotado_en?, version | Cita única si existe. Responsable histórico al abrir. Una sesión abierta por profesional y paciente. Versión compartida con las evaluaciones |
 | evaluacion | sesion_id, fecha, motivo, antecedentes?, diagnostico_profesional?, observaciones?, creado_por_id, actualizado_por_id, actualizado_en | Requiere sesión abierta para crear o editar. Fecha y autor inicial permanecen al corregir |
 | movimiento | codigo, articulacion, nombre, plano | Catálogo cerrado a dos pruebas |
+| autorizacion_captura | evaluacion_id, acceso_id, movimiento_id, lado, referencia, version_sesion, expira | Constancia de consentimiento y supervisión. Vigencia operativa de 15 minutos en el acceso original |
 | medicion | evaluacion_id, movimiento_id, lado, repeticion | Combinación única. Lado D o I, repetición positiva |
 | intento | medicion_id, numero, estado, angulo?, tiempo_ms?, modelo, algoritmo, protocolo, confirmado_por_id?, confirmado_en? | Número positivo único por medición. Un confirmado como máximo |
 | video | intento_id, clave_privada?, formato, duracion_ms, consentimiento_ref, eliminado_en? | Intento único. Anular clave al eliminar |
