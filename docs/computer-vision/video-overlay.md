@@ -8,7 +8,7 @@
 4. Tras el procesamiento, reproducir o pausar la toma. La barra de tiempo permite revisar otras posiciones. **Ocultar trazado** retira el dibujo para comparar con la imagen original. El panel lateral mantiene el valor del cuadro consultado.
 5. Revisar si las referencias coinciden con el cuerpo. Cuando la detección falla, el visor indica el motivo y retira el trazado. Para corregir el giro o espejo hay que volver a analizar. Al descartar, repetir o cerrar se elimina la revisión temporal.
 
-La [selección de fotograma](frame-selection.md) permite revisar una propuesta o elegir otro cuadro válido y confirmar temporalmente. La lectura clínica corresponde al fisioterapeuta.
+La [selección de fotograma](frame-selection.md) permite revisar una propuesta o elegir otro cuadro válido y [confirmar y guardar](measurements.md). La lectura clínica corresponde al fisioterapeuta.
 
 ## Representación
 

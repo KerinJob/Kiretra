@@ -12,6 +12,7 @@ type Frame = {
   puntos:[Point,Point,Point]|null
 }
 export type Report = {
+  intento_id:string; numero:number; repeticion:number
   ventanas:{inicio:number;fin:number;cuadro:number;variacion:number}[]
   ancho:number; alto:number; duracion_ms:number; fotogramas:number; validos:number
   incidencias:Record<string,number>; movimiento:'flexion_codo'|'abduccion_hombro'
@@ -19,7 +20,8 @@ export type Report = {
 }
 
 export const reasons: Record<string,string>={
-  sin_persona:'Sin persona detectada', varias_personas:'Varias personas',
+  video_invalido:'Video no válido', error_modelo:'Error del modelo', interrumpido:'Análisis interrumpido',
+  sin_lectura:'Sin lectura válida', sin_persona:'Sin persona detectada', varias_personas:'Varias personas',
   punto_ausente:'Punto corporal ausente', confianza_insuficiente:'Visibilidad o presencia insuficiente',
   calidad_no_disponible:'Calidad desconocida', coordenada_invalida:'Coordenada inválida',
   fuera_de_cuadro:'Punto fuera del encuadre', segmento_degenerado:'Segmento demasiado corto',

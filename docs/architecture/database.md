@@ -46,3 +46,9 @@ Una medición agrupa intentos de una repetición. El valor histórico se obtiene
 Usar clave foránea compuesta para comprobar paciente y cita al enlazar la sesión. Crear índices para agenda por profesional e inicio, historial por paciente y fecha y unicidad parcial del intento confirmado. No borrar sesiones en cascada al inactivar pacientes. Eliminar la grabación sin borrar el registro de su eliminación.
 
 La tabla comparativa del piloto se mantiene fuera de la base hasta resolver D08. No incluir nombres ni vincular públicamente códigos con personas.
+
+## Implementación de la fase 6.6
+
+Alembic 0009 implementa medicion e intento. La combinación de evaluación, movimiento, lado y repetición es única. Un índice parcial impide dos confirmaciones por medición. La autorización enlaza el intento con el acceso, modalidad y consentimiento. La confirmación registra el profesional y la fecha del servidor. La identificación del modelo usa su SHA-256. Se guardan las versiones del algoritmo y protocolo, formato, orientación, tiempo y recuentos.
+
+El diagrama conceptual anterior prevé video e incidencia. En el esquema físico actual se usa un mapa JSONB de causas y recuentos por intento y se mantienen solo metadatos del video. No existe archivo de video para recuperar o eliminar en el servidor. [Flujo y estados](../computer-vision/measurements.md).

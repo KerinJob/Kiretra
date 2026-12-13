@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Fase 6.6 · 2026-12-13
+
+- Registro por evaluación, movimiento, lado y repetición con Alembic 0009.
+- Confirmación única de un cuadro verificado, historial de intentos e incidencias y motivo obligatorio al reintentar.
+- Consulta desde la sesión abierta o cerrada. Los videos se procesan en memoria.
+
 ## Fase 6.5 · 2026-12-13
 
 - Propuesta de cuadro representativo con exclusión de la posición inicial y ajuste del tramo objetivo.

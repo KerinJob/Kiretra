@@ -4,6 +4,7 @@ import { apiRequest } from './patientApi'
 import type { Evaluation, Session } from './sessionApi'
 import { GuideButton } from './MovementGuide'
 import './capture.css'
+import { retryReasons } from './Measurements'
 import { FrameSelection } from './FrameSelection'
 import { FrameSummary, Overlay, ReviewControls, reasons, useClipFrame, type Report } from './VideoOverlay'
 
@@ -24,6 +25,10 @@ export function Capture({session,evaluation,close}:Props){
   const objectUrl=useRef('')
   const abort=useRef<AbortController|null>(null)
   const [movement,setMovement]=useState('flexion_codo')
+  const [repeat,setRepeat]=useState<number>()
+  const [retry,setRetry]=useState(false)
+  const [reason,setReason]=useState('')
+  const [saving,setSaving]=useState(false)
   const [side,setSide]=useState('')
   const [reference,setReference]=useState('')
   const [agreed,setAgreed]=useState(false)
@@ -43,6 +48,12 @@ export function Capture({session,evaluation,close}:Props){
   const [error,setError]=useState('')
   const [busy,setBusy]=useState(false)
   const [expired,setExpired]=useState(false)
+  const same=evaluation.intentos.filter(i=>i.movimiento===movement&&i.lado===side)
+  const next=same.reduce((n,i)=>Math.max(n,i.repeticion+1),1)
+  const repetition=repeat??next
+  const confirmed=new Set(same.filter(i=>i.estado==='confirmado').map(i=>i.repeticion))
+  const options=[...new Set(same.map(i=>i.repeticion))].filter(n=>!confirmed.has(n))
+  const needsReason=retry||repetition!==next
   const elbow=movement==='flexion_codo'
   const validRef=/^[A-Za-z0-9][A-Za-z0-9._/-]{2,63}$/.test(reference.trim())
 
@@ -71,8 +82,22 @@ export function Capture({session,evaluation,close}:Props){
     setClip(undefined);setCamera('off');setReport(undefined);setError('')
     setPlaying(false);setReady(false);setTurn(0);setMirror(false);setBusy(false)
   }
+  async function dropReview(nextAction:()=>void){
+    if(saving)return
+    if(auth&&report?.intento_id&&report.validos){
+      setSaving(true)
+      try{
+        await apiRequest('/capturas/'+auth.id+'/descartar',{intento_id:report.intento_id})
+      }catch(err){
+        setError((err as Error).message)
+        return
+      }finally{setSaving(false)}
+    }
+    nextAction()
+  }
   function leave(){
-    if((clip||camera==='recording')&&!window.confirm('¿Cerrar y descartar la toma? No se guardará el video.'))return
+    if(saving)return
+    if((clip||camera==='recording')&&!window.confirm('¿Cerrar la captura? Se conservarán los intentos analizados sin guardar el video.'))return
     release();close()
   }
   useEffect(()=>{
@@ -105,7 +130,7 @@ export function Capture({session,evaluation,close}:Props){
     setBusy(true);setError('');setExpired(false)
     try{
       setAuth(await apiRequest<Authorization>('/capturas/autorizar',{
-        evaluacion_id:evaluation.id,version:session.version,movimiento:movement,lado:side,
+        evaluacion_id:evaluation.id,version:session.version,movimiento:movement,lado:side,repeticion:repetition,
         referencia:reference.trim(),modalidad:mode,consentimiento:agreed,supervision:agreed,
       }))
     }catch(err){setError((err as Error).message)}
@@ -169,16 +194,17 @@ export function Capture({session,evaluation,close}:Props){
     }catch{discard();setError('El navegador no permite esta grabación. Puedes importar un archivo.')}
   }
   async function analyze(){
-    if(!clip||!auth||!ready||busy||(mode==='piloto'&&!manual))return
+    if(!clip||!auth||!ready||busy||(needsReason&&!reason)||(mode==='piloto'&&!manual))return
     preview.current?.pause()
     setBusy(true);setError('');setReport(undefined)
     const controller=new AbortController()
     abort.current=controller
     const timeout=window.setTimeout(()=>controller.abort(),150000)
     try{
-      const res=await fetch('/api/capturas/'+auth.id+'/analizar?giro='+turn+'&espejo='+mirror,{
+      const res=await fetch('/api/capturas/'+auth.id+'/analizar?giro='+turn+'&espejo='+mirror+(reason?'&motivo='+reason:''),{
         method:'POST',headers:{'X-Kiretra':'1','Content-Type':clip.mime,'X-Referencia-Anotada':manual?'1':'0'},body:clip.blob,signal:controller.signal,
       })
+      if(abort.current===controller){setRetry(true);setReason('')}
       if(res.status===401){window.location.replace('/');return}
       const result=await res.json()
       if(!res.ok)throw Error(result.detail||'No se pudo analizar el video.')
@@ -214,13 +240,19 @@ export function Capture({session,evaluation,close}:Props){
     <p className="capture-reason">{evaluation.motivo}</p>
     {!auth?<form onSubmit={authorize}>
       {expired&&<p role="alert">La autorización venció. Vuelve a confirmarla.</p>}
-      <label>Movimiento<select aria-label="Movimiento" disabled={busy} value={movement} onChange={e=>setMovement(e.target.value)}>
+      <label>Movimiento<select aria-label="Movimiento" disabled={busy} value={movement} onChange={e=>{setMovement(e.target.value);setRepeat(undefined);setRetry(false)}}>
         <option value="flexion_codo">Flexión de codo</option><option value="abduccion_hombro">Abducción de hombro</option>
       </select></label>
       <div className="care-flex capture-hint"><span>{elbow?'De perfil · Plano sagital':'De frente · Plano frontal'}</span><GuideButton code={movement}/></div>
       <fieldset disabled={busy} className="side"><legend>Lado del paciente</legend>
-        {['D','I'].map(s=><label key={s}><input type="radio" name="lado" value={s} checked={side===s} onChange={()=>setSide(s)}/>{s==='D'?'Derecho':'Izquierdo'}</label>)}
+        {['D','I'].map(s=><label key={s}><input type="radio" name="lado" value={s} checked={side===s} onChange={()=>{setSide(s);setRepeat(undefined);setRetry(false)}}/>{s==='D'?'Derecho':'Izquierdo'}</label>)}
       </fieldset>
+      {side&&<label>Repetición
+        <select aria-label="Repetición" disabled={busy} value={repetition} onChange={e=>{setRepeat(Number(e.target.value));setRetry(false);setReason('')}}>
+          <option value={next}>Nueva repetición · {next}</option>
+          {options.map(n=><option key={n} value={n}>Reintentar repetición {n}</option>)}
+        </select>
+      </label>}
       <label className="review-mode">Uso de la toma
         <select aria-label="Uso de la toma" required disabled={busy} value={mode} onChange={e=>setMode(e.target.value)}>
           <option value="">Selecciona una opción</option>
@@ -232,10 +264,10 @@ export function Capture({session,evaluation,close}:Props){
       {reference&&!validRef&&<p role="alert">Usa de 3 a 64 caracteres. Empieza con una letra o número. Ejemplo: P-01.</p>}
       <label className="consent"><input type="checkbox" checked={agreed} onChange={e=>setAgreed(e.target.checked)}/>
         Confirmo que existe consentimiento documentado para esta toma y que se realiza bajo supervisión profesional.</label>
-      <p className="privacy"><LockKeyhole size={16}/>Se registra la referencia. El video se procesa en este equipo sin guardarse en la ficha.</p>
+      <p className="privacy"><LockKeyhole size={16}/>Se registran la referencia, los intentos y sus incidencias. Solo se guarda el ángulo al confirmar. El video se procesa sin almacenarlo.</p>
       <button className="primary" disabled={busy||!agreed||!side||!mode||!validRef}>Confirmar y continuar</button>
     </form>:<>
-      <div className="capture-hint"><strong>{elbow?'Flexión de codo':'Abducción de hombro'} · {side==='D'?'Derecho':'Izquierdo'}</strong>
+      <div className="capture-hint"><strong>{elbow?'Flexión de codo':'Abducción de hombro'} · {side==='D'?'Derecho':'Izquierdo'} · Repetición {repetition}{report?.numero?' · Intento '+report.numero:''}</strong>
         <p>{elbow?'De perfil, con hombro, codo y muñeca visibles.':'De frente, con cadera, hombro y codo visibles.'} Una persona por toma.</p></div>
       {!clip&&camera==='off'&&<>
         <div className="capture-options">
@@ -246,7 +278,7 @@ export function Capture({session,evaluation,close}:Props){
           const file=e.target.files?.[0];e.target.value='';if(file)choose(file,file.name)
         }}/>
         <p>MP4 (H.264) o WebM (VP8/VP9) · Hasta 30 s, 40 MiB y 1080p. Cámara sin audio.</p>
-        <button className="capture-back" onClick={()=>{setAuth(undefined);setAgreed(false);setError('')}}>Cambiar datos de la toma</button>
+        <button className="capture-back" onClick={()=>{if(retry)close();else{setAuth(undefined);setAgreed(false);setError('')}}}>{retry?'Volver a la evaluación':'Cambiar datos de la toma'}</button>
       </>}
       {camera!=='off'&&<>
         <video ref={live} className="live" autoPlay playsInline muted/>
@@ -275,15 +307,21 @@ export function Capture({session,evaluation,close}:Props){
         <div className="care-flex clip-tools">
           {!report&&<button disabled={!ready||busy} onClick={playPause}>
             {playing?<Pause size={17}/>:<Play size={17}/>}{playing?'Pausar':'Reproducir'}</button>}
-          <button disabled={busy} onClick={()=>{setTurn((turn+90)%360);setReport(undefined);setVisible(true)}}><RotateCw size={17}/>Girar · {turn}°</button>
-          <button aria-pressed={mirror} disabled={busy} onClick={()=>{setMirror(!mirror);setReport(undefined);setVisible(true)}}><FlipHorizontal size={17}/>Espejo</button>
+          <button disabled={busy||saving} onClick={()=>dropReview(()=>{setTurn((turn+90)%360);setReport(undefined);setVisible(true)})}><RotateCw size={17}/>Girar · {turn}°</button>
+          <button aria-pressed={mirror} disabled={busy||saving} onClick={()=>dropReview(()=>{setMirror(!mirror);setReport(undefined);setVisible(true)})}><FlipHorizontal size={17}/>Espejo</button>
         </div>
         <p className="clip-description">{clip.label} · {clip.blob.size<1048576?Math.ceil(clip.blob.size/1024)+' KiB':(clip.blob.size/1048576).toFixed(2)+' MiB'}</p>
         </div>
         <div>
         {report&&<FrameSummary report={report} index={index}/>}
         {auth&&report&&report.validos>0&&<FrameSelection report={report} index={index}
-          video={preview} playing={playing} authorization={auth.id}/>}
+          video={preview} playing={playing} authorization={auth.id} busy={saving} setBusy={setSaving} onSaved={()=>{release();close()}}/>}
+        {!report&&needsReason&&<label>Motivo del reintento
+          <select disabled={busy} value={reason} onChange={e=>setReason(e.target.value)}>
+            <option value="">Selecciona el motivo</option>
+            {Object.entries(retryReasons).map(([code,label])=><option key={code} value={code}>{label}</option>)}
+          </select>
+        </label>}
         {mode==='piloto'&&!report&&<label className="consent"><input type="checkbox" disabled={busy} checked={manual} onChange={e=>setManual(e.target.checked)}/>
           Ya anoté en la ficha externa la lectura del goniómetro de esta toma, en el mismo lado y posición.</label>}
         {busy&&<p role="status">Analizando la toma en este equipo…</p>}
@@ -291,10 +329,10 @@ export function Capture({session,evaluation,close}:Props){
           <strong>{report.validos?<CheckCircle2 size={18}/>:<TriangleAlert size={18}/>}{report.validos?'Toma procesada':'Sin lectura válida. Repite la toma.'}</strong>
           <p>{report.validos} de {report.fotogramas} fotogramas con lectura · {report.ancho} × {report.alto} · {(report.duracion_ms/1000).toFixed(1)} s</p>
           {Object.entries(report.incidencias).map(([key,n])=><p key={key}>{reasons[key]??key} · {n}</p>)}
-          <small>Resumen temporal. No se guardaron el video ni los ángulos.</small>
+          <small>Intento registrado sin guardar el video. El ángulo requiere confirmación.</small>
         </div>}
-        <div className="care-flex clip-footer"><button onClick={discard}>{busy?'Cancelar análisis':'Descartar y repetir'}</button>
-          {!report&&<button className="primary" disabled={!ready||busy||(mode==='piloto'&&!manual)} onClick={analyze}><ScanLine size={18}/>Analizar toma</button>}</div>
+        <div className="care-flex clip-footer"><button disabled={saving} onClick={()=>dropReview(discard)}>{busy?'Cancelar análisis':'Descartar y repetir'}</button>
+          {!report&&<button className="primary" disabled={!ready||busy||(needsReason&&!reason)||(mode==='piloto'&&!manual)} onClick={analyze}><ScanLine size={18}/>Analizar toma</button>}</div>
         </div>
       </div>}
     </>}

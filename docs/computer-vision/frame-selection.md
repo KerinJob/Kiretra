@@ -1,4 +1,4 @@
-# Selección de fotograma · 6.5
+# Selección de fotograma · 6.6
 
 ## Revisión en la evaluación
 
@@ -6,9 +6,9 @@
 2. Tras analizar, comprueba el lado, el movimiento y el trazado en el [visor](video-overlay.md). La propuesta inicial explora el video completo. Una pausa intermedia también puede ser estable.
 3. Abre **Delimitar tramo**. Pausa y pulsa **Marcar inicio** y **Marcar fin** en los límites de la postura que quieres revisar. Solo entran ventanas completas del tramo. **Todo el video** restablece ambos límites.
 4. Pulsa **Ir a la propuesta** o usa **Anterior** y **Siguiente**. Los botones recorren también los cuadros con incidencias para inspeccionarlos. Si no hay propuesta, revisa manualmente un cuadro válido de la posición objetivo o repite. Si ninguno es válido, repite.
-5. Pausa y comprueba el número del cuadro antes de pulsar **Confirmar cuadro**. La elección queda fija aunque sigas reproduciendo. Usa **Ver selección** para volver al instante elegido o **Cambiar** para elegir de nuevo.
+5. Pausa y comprueba el número del cuadro antes de pulsar **Seleccionar cuadro**. La elección queda fija aunque sigas reproduciendo. Usa **Ver selección** para volver al instante elegido o **Cambiar** para elegir de nuevo. Vuelve al cuadro elegido y pulsa **Confirmar y guardar** para incorporarlo a la evaluación.
 
-El porcentaje indica el menor valor de visibilidad o presencia entre las tres referencias del lado elegido. No estima el error angular. La selección se pierde al girar, reflejar, descartar, cerrar o vencer la autorización. En 6.5 no se escribe la medición en el historial.
+El porcentaje indica el menor valor de visibilidad o presencia entre las tres referencias del lado elegido. No estima el error angular. La selección sin confirmar se pierde al girar, reflejar, descartar, cerrar o vencer la autorización. La lectura confirmada queda disponible en el [historial de intentos](measurements.md).
 
 ## Regla reproducible
 
@@ -19,10 +19,8 @@ El porcentaje indica el menor valor de visibilidad o presencia entre las tres re
 
 Los umbrales técnicos son provisionales. Revisarlos con el equipo del centro y validar la sincronización en cámaras físicas antes del piloto.
 
-## Contrato temporal
+## Contrato de análisis
 
-En habitual y piloto, POST `/api/capturas/{id}/analizar` añade `ventanas` ordenadas con inicio, fin, cuadro y variación angular. Los índices empiezan en cero en la API y en uno en pantalla. Los cuadros válidos incluyen calidad y un comprobante firmado por el proceso local. El modo resumen anterior queda sin selección.
+En habitual y piloto, POST `/api/capturas/{id}/analizar` devuelve las ventanas ordenadas con inicio, fin, cuadro y variación angular. Los índices empiezan en cero en la API y en uno en pantalla. Los cuadros válidos incluyen calidad y un comprobante firmado por el proceso local para ese intento. El modo resumen anterior queda sin selección.
 
-POST `/api/capturas/{id}/confirmar` recibe únicamente el campo `comprobante`. El servidor verifica la autorización activa y la firma del índice, instante y ángulo para esa autorización. Devuelve cuadro, tiempo_ms, angulo, movimiento, lado y temporal. Un cambio de proceso invalida la firma y exige repetir el análisis. Usar un solo proceso local.
-
-El tramo y el estado de reproducción son controles de interfaz. La firma demuestra que la autorización produjo esa lectura. No acredita la pertinencia clínica del cuadro ni distingue la última toma de otra bajo la misma autorización. Para persistir en 6.6 se deberá identificar cada intento y evitar confirmaciones duplicadas.
+El tramo y el estado de reproducción son controles de interfaz. La firma verifica la procedencia de la lectura. La pertinencia del cuadro la determina el profesional. Consulta el [contrato de confirmación](measurements.md).

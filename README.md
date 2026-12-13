@@ -2,9 +2,9 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 6.5 · Selección de fotograma.** Desde una evaluación abierta, analiza la toma y delimita el tramo de la postura objetivo. Usa **Ir a la propuesta** o revisa cuadro por cuadro. Pausa para confirmar una lectura válida. En piloto anota antes la referencia externa. La confirmación es temporal. [Guía de selección](docs/computer-vision/frame-selection.md) y [pruebas de la fase 6.5](docs/sprints/sprint-06-5.md).
+**Fase 6.6 · Mediciones en la evaluación.** Selecciona movimiento, lado y repetición. Tras analizar la toma, pulsa **Seleccionar cuadro** y después **Confirmar y guardar**. En la evaluación abre **Mediciones** para revisar el resultado y los intentos. [Guía de registro](docs/computer-vision/measurements.md) y [pruebas de la fase 6.6](docs/sprints/sprint-06-6.md).
 
-En una evaluación de una sesión abierta, pulsa **Capturar video**. Confirma el consentimiento y la supervisión antes de usar la cámara o importar un archivo MP4 o WebM. Se ofrece un resumen temporal de calidad, sin almacenar el video. [Guía de uso](docs/sprints/sprint-06-3.md) y [límites de captura](docs/computer-vision/capture-input.md).
+En una evaluación de una sesión abierta, pulsa **Capturar video**. Confirma el consentimiento y la supervisión antes de usar la cámara o importar un archivo MP4 o WebM. Se registran los intentos e incidencias. El video se procesa en memoria. [Guía de uso](docs/sprints/sprint-06-3.md) y [límites de captura](docs/computer-vision/capture-input.md).
 
 En [Estado del sistema](http://127.0.0.1:8000/#estado) pulsa **Probar detección** para ver los resultados del clip de referencia. Consulta [la verificación](docs/sprints/sprint-06-2.md) y [la guía técnica](docs/computer-vision/pose-frames.md).
 
@@ -14,7 +14,7 @@ Abre [Sesiones](http://127.0.0.1:8000/#sesiones) para consultar el historial, re
 
 Desde [Agenda](http://127.0.0.1:8000/#agenda) puedes programar, reprogramar, cancelar y atender con o sin cita. Consulta la [guía del sprint 04](docs/sprints/sprint-04.md).
 
-Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios. El registro de mediciones en la historia queda para la fase 6.6.
+Desde [Pacientes](http://127.0.0.1:8000/#pacientes) se puede buscar, registrar y editar fichas, asignar responsable e inactivar o reactivar registros. Consultar la [guía del sprint 03](docs/sprints/sprint-03.md). Usar solo datos ficticios.
 
 ## Iniciar en Windows
 

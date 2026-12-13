@@ -33,3 +33,5 @@
 | D29 | Implementada | La autorización determina la modalidad. En piloto se requiere declaración por toma de la anotación manual en la ficha externa. Las autorizaciones previas solo permiten el resumen. |
 | D30 | Provisional | [Selección](computer-vision/frame-selection.md) en ventanas de al menos 500 ms. Usar amplitud angular y cuadro real más próximo a la mediana. Validar umbrales antes del piloto. |
 | D31 | Implementada | La confirmación en 6.5 verifica un comprobante por cuadro y autorización con clave efímera del proceso. Solo se conserva en pantalla. |
+| D32 | Implementada | Un intento por análisis habitual o piloto recibido. Se exige motivo para reintentar la misma repetición. Confirmación única y atómica con comprobante por intento. Sustituye la confirmación temporal de D31. |
+| D33 | Implementada | Metadatos e incidencias agregadas por causa en el intento. El video y la trayectoria permanecen en memoria. La referencia del goniómetro sigue en la ficha externa. |

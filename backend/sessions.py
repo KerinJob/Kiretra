@@ -93,7 +93,24 @@ def read(db, uid):
         JOIN fisioterapeuta b ON b.id=e.actualizado_por_id
         WHERE e.sesion_id=:id ORDER BY e.fecha DESC, e.id
     """), {"id": uid}).mappings().all()
-    return {**session, "evaluaciones": evaluations}
+    attempts = db.execute(text("""
+        SELECT m.evaluacion_id, m.id AS medicion_id, m.repeticion, m.lado, v.nombre,
+               v.codigo AS movimiento, v.articulacion, i.id, i.numero, i.creado_en,
+               i.estado, i.incidencias, i.motivo, i.angulo, i.cuadro, i.tiempo_ms,
+               i.confirmado_en, f.nombre AS confirmado_por, c.modalidad,
+               i.fotogramas, i.validos, i.algoritmo, i.modelo, i.protocolo,
+               i.giro, i.espejo, i.formato, i.duracion_ms, autor.nombre AS analizado_por
+        FROM evaluacion e JOIN medicion m ON m.evaluacion_id=e.id
+        JOIN movimiento v ON v.id=m.movimiento_id JOIN intento i ON i.medicion_id=m.id
+        JOIN autorizacion_captura c ON c.id=i.autorizacion_id
+        JOIN acceso a ON a.id=c.acceso_id JOIN fisioterapeuta autor ON autor.id=a.fisioterapeuta_id
+        LEFT JOIN fisioterapeuta f ON f.id=i.confirmado_por_id
+        WHERE e.sesion_id=:id ORDER BY v.nombre,m.lado,m.repeticion,i.numero
+    """), {"id": uid}).mappings()
+    by_eval = {e["id"]: [] for e in evaluations}
+    for attempt in attempts:
+        by_eval[attempt["evaluacion_id"]].append(attempt)
+    return {**session, "evaluaciones": [{**e, "intentos": by_eval[e["id"]]} for e in evaluations]}
 
 
 @router.get("/{uid}")

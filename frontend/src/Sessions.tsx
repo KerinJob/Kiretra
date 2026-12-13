@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, ChevronRight, ClipboardList, FileP
 import { apiRequest } from './patientApi'
 import { timestamp, type History, type Session, type Evaluation } from './sessionApi'
 import { Video } from 'lucide-react'
+import { Measurements } from './Measurements'
 import { Capture } from './Capture'
 import { GuideButton } from './MovementGuide'
 import { ClinicalForm } from './ClinicalForm'
@@ -131,12 +132,13 @@ function SessionDetail({id}:{id:string}){
           {e.diagnostico_profesional&&<div><dt>Diagnóstico del fisioterapeuta</dt><dd>{e.diagnostico_profesional}</dd></div>}
           {e.observaciones&&<div><dt>Observaciones de la evaluación</dt><dd>{e.observaciones}</dd></div>}
         </dl>
+        <Measurements attempts={e.intentos}/>
         <div className="evaluation-tools">
           {!session.fin&&<button disabled={busy} className="take-video" onClick={()=>setCapture(e)}><Video size={17}/>Capturar video</button>}
           <GuideButton/>
         </div>
       </section>)}
-      {capture&&!session.fin&&<Capture session={session} evaluation={capture} close={()=>setCapture(undefined)}/>}
+      {capture&&!session.fin&&<Capture session={session} evaluation={capture} close={()=>{setCapture(undefined);setRetry(v=>v+1)}}/>}
       {form&&<ClinicalForm {...form} session={session} onSaved={saved} onCancel={()=>setForm(undefined)}/>}
     </>}
   </div>

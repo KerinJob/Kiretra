@@ -2,10 +2,11 @@ import { useState, type RefObject } from 'react'
 import { apiRequest } from './patientApi'
 import { degrees, goToFrame, type Report } from './VideoOverlay'
 
-type Choice = {cuadro:number; tiempo_ms:number; angulo:number}
+type Choice = {cuadro:number; tiempo_ms:number; angulo:number; comprobante:string}
 const time=(ms:number)=>(ms/1000).toFixed(3).replace('.',',')+' s'
 
-export function FrameSelection({video,report,index,playing,authorization}:{
+export function FrameSelection({video,report,index,playing,authorization,busy,setBusy,onSaved}:{
+  busy:boolean; setBusy:(value:boolean)=>void; onSaved:()=>void
   video:RefObject<HTMLVideoElement|null>; report:Report; index:number; playing:boolean; authorization:string
 }){
   const frames=report.cuadros
@@ -13,7 +14,6 @@ export function FrameSelection({video,report,index,playing,authorization}:{
   const [start,setStart]=useState(0)
   const [end,setEnd]=useState(last)
   const [choice,setChoice]=useState<Choice>()
-  const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
   const proposal=report.ventanas.find(w=>w.inicio>=start&&w.fin<=end)
   const frame=frames[index]
@@ -21,23 +21,35 @@ export function FrameSelection({video,report,index,playing,authorization}:{
   const locked=busy||playing||!frame
   const disabled=locked||outside||frame?.angulo==null||!frame.comprobante
 
+  function select(){
+    if(disabled||!video.current?.paused||video.current.seeking||frame.angulo==null||!frame.comprobante)return
+    setChoice({cuadro:index, tiempo_ms:frame.tiempo_ms, angulo:frame.angulo, comprobante:frame.comprobante})
+  }
+
   async function confirm(){
-    if(disabled||!video.current?.paused||video.current.seeking)return
+    if(!choice||busy||playing||index!==choice.cuadro||!video.current?.paused||video.current.seeking)return
     setBusy(true)
     setError('')
     try{
-      setChoice(await apiRequest<Choice>('/capturas/'+authorization+'/confirmar',{comprobante:frame.comprobante}))
+      await apiRequest('/capturas/'+authorization+'/confirmar',{
+        intento_id:report.intento_id,comprobante:choice.comprobante,
+      })
+      onSaved()
     }catch(err){setError((err as Error).message)}
     finally{setBusy(false)}
   }
 
   if(choice)return <section className="selection confirmed">
-    <strong role="status">Confirmado · {degrees(choice.angulo)}</strong>
+    <strong role="status">Selección · {degrees(choice.angulo)}</strong>
     <span>Cuadro {choice.cuadro+1} · {time(choice.tiempo_ms)}</span>
-    <span>Selección temporal. Se pierde al cerrar o modificar la toma.</span>
+    <span>Al confirmar, el valor quedará fijo en esta repetición.</span>
+    {error&&<span role="alert">{error}</span>}
+    <button className="primary" disabled={locked||index!==choice.cuadro} onClick={confirm}>
+      {busy?'Guardando…':'Confirmar y guardar'}
+    </button>
     <div className="selection-actions">
       <button onClick={()=>goToFrame(video,report,choice.cuadro)}>Ver selección</button>
-      <button onClick={()=>setChoice(undefined)}>Cambiar</button>
+      <button disabled={busy} onClick={()=>{setChoice(undefined);setError('')}}>Cambiar</button>
     </div>
   </section>
 
@@ -56,8 +68,8 @@ export function FrameSelection({video,report,index,playing,authorization}:{
       </div>
     </details>
     {playing?<span>Pausa para confirmar.</span>:frame&&outside?<span>Fuera del tramo marcado.</span>:null}
-    <button className="primary" disabled={disabled} onClick={confirm}>
-      {busy?'Verificando…':'Confirmar cuadro'+(frame?' '+(index+1):'')}
+    <button className="primary" disabled={disabled} onClick={select}>
+      {'Seleccionar cuadro'+(frame?' '+(index+1):'')}
     </button>
     {error&&<span role="alert">{error}</span>}
   </section>

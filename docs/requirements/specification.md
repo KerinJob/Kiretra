@@ -22,7 +22,7 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 - RN01. Toda cita registra un paciente, un profesional, inicio y fin posterior. Propuesta D06: dos intervalos se cruzan si inicio A < fin B e inicio B < fin A. Se admiten turnos consecutivos. Las citas canceladas no bloquean la agenda.
 - RN02. Una cita programada puede reprogramarse, cancelarse, marcarse como inasistencia o dar lugar a una única sesión. La apertura desde cita vincula ambas en la misma transacción. Cerrar la sesión marca la atención completada. La atención directa deja cita vacía.
 - RN03. Sustituir no reasigna al paciente. Registrar quién atendió y motivo. La sesión y la cita deben pertenecer al mismo paciente. Los compañeros pueden consultar antecedentes.
-- RN04. Una evaluación admite varios movimientos y repeticiones. Una nueva toma de la misma repetición incrementa el intento. La confirmación conserva el valor calculado sin transcripción. Un fallo conserva la incidencia y el ángulo nulo.
+- RN04. Una evaluación admite varios movimientos y repeticiones. Una nueva toma de la misma repetición incrementa el intento. La confirmación conserva el valor calculado sin transcripción. Un fallo conserva la incidencia y el ángulo nulo. Cada reintento exige motivo y cada repetición admite una única confirmación de un cuadro del intento vigente.
 - RN05. Comparar solo resultados confirmados de sesiones distintas compatibles. Si hay varios, elegir explícitamente una repetición por sesión. Mostrar valor posterior menos anterior, sin interpretación clínica automática.
 - RN06. Un video requiere consentimiento documentado y supervisión. La referencia del piloto se anota antes de revelar el resultado. El procedimiento externo se describe en el plan de pruebas.
 

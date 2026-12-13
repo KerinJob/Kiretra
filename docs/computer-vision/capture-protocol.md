@@ -18,7 +18,7 @@ La segunda medida aproxima el brazo respecto del tronco. No aísla la articulaci
 
 ## Implementación por etapas
 
-La [geometría 2D y las guías sintéticas](angular-calculation.md) corresponden a la fase 6.1. La [selección temporal y confirmación](frame-selection.md) están disponibles desde la fase 6.5. El registro en la evaluación queda para 6.6.
+La [geometría 2D y las guías sintéticas](angular-calculation.md) corresponden a la fase 6.1. La [selección temporal y confirmación](frame-selection.md) están disponibles desde la fase 6.5. Desde 6.6 se [registran los intentos](measurements.md) y el resultado confirmado en la evaluación.
 
 - Decodificar la toma web con PyAV en memoria, corregir orientación y conservar tiempo de presentación en milisegundos. Ejecutar Pose Landmarker en modo VIDEO con tiempos crecientes. Usar solo coordenadas de imagen. Para puntos normalizados multiplicar x por ancho e y por alto antes del cálculo.
 - Verificar lado, presencia, visibilidad, coordenadas finitas y segmentos no degenerados. Ensayar umbral de visibilidad 0,7 por punto, estudiar pérdidas antes de fijarlo y registrar la versión. Una detección confiable no acredita una postura correcta.

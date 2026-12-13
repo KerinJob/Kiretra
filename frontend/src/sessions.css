@@ -48,3 +48,16 @@ body:has(.clinical-form[open]){overflow:hidden}
  .care-actions{gap:12px}
  .clinical-form .primary{padding:10px 12px}
 }
+
+.measurements{margin:20px 0}
+.measurements h3{font-size:16px;margin:0 0 10px}
+.measurements details{border:1px solid #dce8e2;margin:8px 0;padding:0;border-radius:12px;overflow:hidden}
+.measurements summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f3f9f6;cursor:pointer;padding:14px;color:#144c39}
+.measurements summary::before{content:'▸'}
+.measurements details[open] summary::before{content:'▾'}
+.measurements summary span{flex:1 1 190px}
+.measurements summary small{display:block;margin-top:4px;font-weight:400}
+.measurements summary strong{color:#03694c;font-size:22px}
+.measurements summary .unconfirmed{font-size:14px;color:#86450c}
+.attempt{display:grid;gap:4px;padding:14px;border-top:1px solid #dce8e2;font-size:14px;overflow-wrap:anywhere}
+.attempt span{color:#48645b}
