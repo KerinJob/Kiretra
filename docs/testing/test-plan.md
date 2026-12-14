@@ -22,6 +22,7 @@ F01 aprobado en desarrollo el 12 de diciembre de 2026 según [el sprint 02](../s
 | F03 | Probar turnos contiguos, solapados, reprogramados y cancelados | Aplicar RN01 y RN02 incluso con solicitudes concurrentes |
 | F04 | Atender sin cita y luego sustituir al profesional en otra cita | Sesiones válidas, identidades y responsable preservados. Notas y evaluaciones recuperables tras el cierre, sin posibilidad de modificación |
 | F05 | Grabar, denegar cámara e importar archivo válido o corrupto | Permitir alternativa y mostrar causa si falla |
+| F07 | Subir a la ficha, recargar, reproducir, analizar y retirar | Copia sin audio, protegida por sesión. No se puede consultar desde otro paciente. Se conserva la medición tras el retiro |
 | F06 | Solicitar video sin sesión y eliminarlo tras validación | Acceso denegado y archivo irrecuperable desde la app, medición conservada |
 | A-01 | Registrar evaluación, cargar, revisar y confirmar | El profesional recupera evaluación y valor en el historial |
 | A-02 | Buscar y comparar dos sesiones | El profesional identifica fechas, valores y variación |

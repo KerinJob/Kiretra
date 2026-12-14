@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.9.0 · 2026-12-13
+
+- Acceso a videos desde Inicio, menú, ficha del paciente y atención. Videoteca con consentimiento de conservación, reproducción sin audio y retiro.
+- Análisis del archivo guardado en una evaluación existente o nueva y acceso al resultado desde el video.
+- Migración 0010. Los respaldos clínicos excluyen los archivos de video. Las capturas temporales siguen disponibles.
+- Retiro de las comprobaciones técnicas del menú profesional.
+
 ## Fase 8 · 2026-12-13
 
 - Ensayo aislado de respaldo y recuperación con control de integridad, verificación de relaciones y revocación de accesos en la copia.

@@ -40,3 +40,5 @@
 | D36 | Implementada | La copia se recupera en una base nueva con los accesos revocados. La aplicación no cambia automáticamente de base. RNF07 utiliza dos bases efímeras y un conjunto ficticio. |
 | D37 | Implementada | Las fichas de campo externas se generan bajo el perfil local. El resumen conserva una fila por repetición prevista y el número de intentos. Solo calcula diferencia absoluta con ambas lecturas en la misma posición. |
 | D38 | Pendiente de campo | Distinguir evidencia técnica, aceptación por profesionales y piloto. La verificación local de F06 se completa en el centro con el control de archivos externos. |
+| D39 | Implementada | Videoteca optativa en la ficha con autorización específica, sin requerir atención para subir. El análisis temporal de la evaluación sigue separado. La gestión técnica queda fuera de la navegación profesional. |
+| D40 | Implementada | La copia sin pista de audio se almacena en PostgreSQL local. La retirada conserva el registro del acto y las mediciones. El respaldo de Kiretra excluye el contenido de archivo_video para evitar recuperar grabaciones retiradas. |

@@ -26,6 +26,11 @@ if __name__ == "__main__":
                     AND p.responsable_id=f.id AND f.id=:id AND left(f.usuario,4)='e2e_' AND p.apellidos=f.usuario
             """), {"id": UUID(sys.argv[1])})
             conn.execute(text("""
+                DELETE FROM video_paciente v USING paciente p, fisioterapeuta f
+                WHERE v.paciente_id=p.id AND p.responsable_id=f.id AND f.id=:id
+                  AND left(f.usuario,4)='e2e_' AND p.apellidos=f.usuario
+            """), {"id": UUID(sys.argv[1])})
+            conn.execute(text("""
                 DELETE FROM evaluacion e USING sesion s, paciente p, fisioterapeuta f
                 WHERE e.sesion_id=s.id AND s.paciente_id=p.id AND p.responsable_id=f.id
                   AND f.id=:id AND left(f.usuario,4)='e2e_' AND p.apellidos=f.usuario

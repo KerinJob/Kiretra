@@ -15,6 +15,7 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 | RF09 | Comparar sesiones | Mostrar fechas, valores y variación para igual paciente, movimiento y lado | I-03, A-02 |
 | RF10 | Reintentar una toma | Registrar el motivo y conservar el intento original sin inventar una lectura | I-02 |
 | RF11 | Proteger las grabaciones | Restringir acceso y eliminar archivos al terminar la validación | F06 |
+| RF13 | Guardar un video en la ficha | Seleccionar paciente, subir sin abrir una sesión, consultar, analizar y retirar la copia conservando la medición | F07 |
 | RF12 | Mostrar el movimiento antes de captar video | Ver una guía lateral o frontal, pausar y revisar el ángulo ilustrativo sin afectar el historial | G-01 |
 
 ## Reglas
@@ -38,6 +39,8 @@ Cada historia describe una necesidad del fisioterapeuta. La última columna vinc
 - RN13. Una autorización de captura identifica evaluación, versión de sesión, acceso profesional, referencia de consentimiento, movimiento y lado. Comprobar identidad, vigencia y sesión abierta al recibir y entregar resultados.
 
 - RN14. Asociar la modalidad a la autorización y en piloto exigir la confirmación de referencia externa en cada análisis. Mostrar únicamente el ángulo y los tres puntos requeridos del cuadro válido. Si falta la lectura, retirar el trazado y explicar la incidencia.
+
+- RN15. La conservación de video requiere autorización documentada específica y paciente activo. El análisis exige además evaluación abierta, consentimiento y supervisión. Verificar paciente, lado, movimiento y contenido al asociar un intento. Conservar las mediciones al retirar un video.
 
 ## Requisitos no funcionales verificables
 

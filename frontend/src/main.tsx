@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Activity, ArrowRight, CircleUserRound, Eye, EyeOff, House, KeyRound, LockKeyhole, LogOut, PanelLeft, RefreshCw, Server, UserRound, X } from 'lucide-react'
-import { VisionCheck } from './VisionCheck'
+import { ArrowRight, CircleUserRound, Eye, EyeOff, House, KeyRound, LockKeyhole, LogOut, PanelLeft, Video, Upload, UserRound, X } from 'lucide-react'
+import { Videos } from './Videos'
 import { GuideButton } from './MovementGuide'
 import { Sessions } from './Sessions'
 import { ClipboardList } from 'lucide-react'
@@ -14,9 +14,9 @@ import './style.css'
 
 type Profile = { usuario: string; nombre: string }
 type Movement = { codigo: string; nombre: string; plano: string }
-type Page = 'inicio' | 'sesiones' | 'agenda' | 'pacientes' | 'perfil' | 'estado'
-const pages = { inicio: 'Inicio', agenda:'Agenda', pacientes: 'Pacientes', sesiones:'Sesiones', perfil: 'Mi perfil', estado: 'Estado del sistema' }
-const icons = { inicio: House, agenda: CalendarDays, pacientes: UsersRound, sesiones:ClipboardList, perfil: CircleUserRound, estado: Server }
+type Page = 'inicio' | 'sesiones' | 'agenda' | 'pacientes' | 'perfil' | 'videos'
+const pages = { inicio: 'Inicio', agenda:'Agenda', pacientes: 'Pacientes', videos:'Videos', sesiones:'Sesiones', perfil: 'Mi perfil' }
+const icons = { inicio: House, agenda: CalendarDays, pacientes: UsersRound, sesiones:ClipboardList, perfil: CircleUserRound, videos: Video }
 
 function Brand() {
   return <div className="brand"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true">
@@ -78,24 +78,13 @@ function Workspace({user, exit}: {user: Profile; exit: (message: string)=>void})
   const readPage = (): Page => {
     const key = location.hash.slice(1).split('/')[0]
     if (key === 'pacientes' || key === 'agenda' || key === 'sesiones') return key
-    return key === 'perfil' || key === 'estado' ? key : 'inicio'
+    return key === 'perfil' || key === 'videos' ? key : 'inicio'
   }
   const [page, setPage] = useState<Page>(readPage)
   const [open, setOpen] = useState(false)
   const [items, setItems] = useState<Movement[]>([])
-  const [status, setStatus] = useState('Comprobando…')
   const [error, setError] = useState('')
   const initials = user.nombre.split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase()
-  async function refresh() {
-    setStatus('Comprobando…')
-    try {
-      const res = await api('movimientos')
-      if (res.status === 401) return exit('La sesión terminó. Vuelve a ingresar.')
-      if (!res.ok) throw Error()
-      setItems(await res.json())
-      setStatus('Sistema conectado')
-    } catch { setItems([]); setStatus('Sin conexión') }
-  }
   async function logout() {
     try {
       const res = await api('logout', {})
@@ -107,8 +96,10 @@ function Workspace({user, exit}: {user: Profile; exit: (message: string)=>void})
     const change = () => {setPage(readPage()); setOpen(false)}
     const check = () => { void api('me').then(async r=>{
       if (r.status===401 || (r.ok && (await r.json()).usuario!==user.usuario)) exit('La sesión cambió. Vuelve a ingresar.')
-    }).catch(()=>setStatus('Sin conexión')) }
-    void refresh()
+    }).catch(()=>{}) }
+    void api('movimientos').then(async res=>{
+      if(res.ok)setItems(await res.json())
+    }).catch(()=>{})
     const timer = window.setInterval(check,60000)
     window.addEventListener('hashchange',change)
     window.addEventListener('focus',check)
@@ -120,7 +111,7 @@ function Workspace({user, exit}: {user: Profile; exit: (message: string)=>void})
       <div className="flex items-center justify-between"><Brand/><button className="mobile" aria-label="Cerrar menú" onClick={()=>setOpen(false)}><X/></button></div>
       <nav>{(Object.keys(pages) as Page[]).map(key=>{
         const Icon=icons[key]
-        return <a key={key} href={'#'+key} aria-current={page===key?'page':undefined} onClick={()=>{setOpen(false); if(key==='estado') void refresh()}}><Icon size={19}/>{pages[key]}</a>
+        return <a key={key} href={'#'+key} aria-current={page===key?'page':undefined} onClick={()=>setOpen(false)}><Icon size={19}/>{pages[key]}</a>
       })}</nav>
       <button className="logout" onClick={logout}><LogOut size={19}/>Cerrar sesión</button>
     </aside>
@@ -131,20 +122,20 @@ function Workspace({user, exit}: {user: Profile; exit: (message: string)=>void})
       <div className="content">
         {error && <p role="alert">{error}</p>}
         {page==='inicio' && <>
-          <section className="welcome"><div><p className="eyebrow">Panel principal</p><h1>Hola, {user.nombre.split(' ')[0]}</h1>
-            <p>{new Intl.DateTimeFormat('es-BO',{dateStyle:'full',timeZone:'America/La_Paz'}).format(new Date())}</p></div><Motion/></section>
-          <a className="patient-shortcut" href="#pacientes"><UsersRound/>Buscar o registrar pacientes<ArrowRight size={19}/></a>
-          <Today/>
-          <h2>Movimientos registrados</h2>
-          {status!=='Sistema conectado' && <p role="status">{status}</p>}
+          <section className="welcome"><div><p className="eyebrow">Atención de hoy</p><h1>Hola, {user.nombre.split(' ')[0]}</h1>
+            <p>{new Intl.DateTimeFormat('es-BO',{dateStyle:'full',timeZone:'America/La_Paz'}).format(new Date())}</p>
+            <a className="upload-hero" href="#videos"><Upload size={19}/>Subir video</a>
+          </div><Motion/></section>
+          <div className="home-actions"><a className="patient-shortcut" href="#pacientes"><UsersRound/>Buscar o registrar pacientes<ArrowRight size={19}/></a>
+          <Today/></div>
+          {items.length>0&&<h2>Guías de movimiento</h2>}
           <div className="cards">{items.map(m=><div className="movement-card" key={m.codigo}><div><strong>{m.nombre}</strong><p>Plano {m.plano.toLowerCase()}</p></div><GuideButton code={m.codigo}/></div>)}</div>
         </>}
+        {page==='videos' && <Videos user={user.usuario}/>}
         {page==='sesiones' && <Sessions/>}
         {page==='agenda' && <Agenda user={user.usuario}/>}
         {page==='pacientes' && <Patients user={user.usuario}/>}
         {page==='perfil' && <><h1>Mi perfil</h1><section className="box"><b className="avatar">{initials}</b><h2>{user.nombre}</h2><p>Fisioterapeuta · Kinesport Tarija</p><hr/><p>Usuario</p><strong>{user.usuario}</strong></section></>}
-        {page==='estado' && <><h1>Estado del sistema</h1><section className="box"><Server/><h2 role="status">{status}</h2><p>Servidor local y base de datos de Kiretra</p>
-          <button className="primary" onClick={refresh} disabled={status==='Comprobando…'}><RefreshCw size={17}/>Volver a comprobar</button></section><VisionCheck expired={exit}/></>}
       </div>
     </main>
   </div>

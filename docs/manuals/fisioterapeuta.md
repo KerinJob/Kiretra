@@ -1,10 +1,20 @@
-# Manual del fisioterapeuta · Kiretra 0.8.0
+# Manual del fisioterapeuta · Kiretra 0.9.0
 
 ## Preparar la consulta
 
 1. Abre [Kiretra en este equipo](http://127.0.0.1:8000) e inicia sesión con tu cuenta. Si no aparece la pantalla de acceso, consulta el [manual de instalación](operacion.md).
-2. En **Estado del sistema** pulsa **Probar detección**. La prueba usa una referencia local. Si falla, avisa al responsable antes de grabar. Para conocer el movimiento utiliza **Ver guía** en Inicio o **Guía de movimiento** en la evaluación. La animación es ilustrativa.
+2. Para conocer el movimiento utiliza **Ver guía** en Inicio o **Guía de movimiento** en la evaluación. La animación es ilustrativa.
 3. En **Pacientes** busca por nombre, código o documento. Revisa el código antes de editar una ficha o crear otra con nombre similar. Los profesionales comparten el directorio. Inactivar una ficha conserva su historia.
+
+## Subir y consultar videos del paciente
+
+1. Pulsa **Subir video** en Inicio, **Videos** en el menú o **Subir y ver videos** en la ficha del paciente. Verifica nombre y código. Puedes guardar el archivo antes de abrir una atención.
+2. Arrastra el MP4 o WebM o pulsa **Seleccionar video**. Revisa la vista previa, elige movimiento y lado e indica la referencia de consentimiento. Guarda únicamente si el documento autoriza la conservación. La copia en el equipo no incluye la pista de audio.
+3. En **Videos guardados**, pulsa **Reproducir** para revisar la toma. Para obtener el ángulo pulsa **Analizar**. Selecciona la evaluación abierta o crea una nueva. Si no existe atención abierta puedes iniciarla con la cita de hoy o sin cita. Revisa la sustitución si corresponde.
+4. El movimiento y lado quedan asociados a la toma. Comprueba el consentimiento de análisis y supervisión, el modo habitual o piloto y la repetición. Continúa con el visor. Una vez confirmada la medición, el enlace del ángulo abre la sesión.
+5. Para retirar la copia de Kiretra usa la papelera y confirma el paciente. La medición permanece disponible y el original importado sigue en su ubicación. Cierra otras reproducciones abiertas y registra por separado el retiro de copias externas. Los videos no se recuperan al restaurar el respaldo clínico.
+
+Si solo dispones de permiso para analizar, utiliza **Capturar video** en la evaluación. Esta ruta temporal no añade archivos a la videoteca.
 
 ## De la agenda a la evaluación
 

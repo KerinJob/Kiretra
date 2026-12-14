@@ -57,7 +57,7 @@ def digest(path: Path):
 
 def dump(name: str, folder: Path):
     path = folder / (uuid4().hex + ".dump")
-    tool("pg_dump", name, "-Fc", "-f", str(path))
+    tool("pg_dump", name, "-Fc", "--exclude-table-data=public.archivo_video", "-f", str(path))
     path.with_suffix(".sha256").write_text(digest(path),encoding="ascii")
     return path
 
@@ -99,6 +99,10 @@ def populate(name: str):
             FROM evaluacion e CROSS JOIN acceso a CROSS JOIN movimiento m;
             INSERT INTO medicion(evaluacion_id,movimiento_id,lado,repeticion)
             SELECT evaluacion_id,movimiento_id,lado,1 FROM autorizacion_captura;
+            INSERT INTO video_paciente(paciente_id,autor_id,referencia,movimiento_id,lado,formato,duracion_ms)
+            SELECT p.id,p.responsable_id,'TEST-08',m.id,'I','video/mp4',200 FROM paciente p
+            CROSS JOIN movimiento m WHERE m.codigo='flexion_codo';
+            INSERT INTO archivo_video(video_id,contenido) SELECT id,'test'::bytea FROM video_paciente;
             INSERT INTO intento(medicion_id,autorizacion_id,numero,estado,modelo,algoritmo,
                 protocolo,formato,giro,espejo,incidencias)
             SELECT m.id,c.id,1,'fallido','test','test','test','video/mp4',0,false,'{"sin_persona": 2}'
@@ -149,6 +153,9 @@ def rehearse():
         else:
             raise RuntimeError("Se aceptó una copia alterada.")
         restore(path,target)
+        if before[0]["archivo_video"] != 1:
+            raise RuntimeError("Falta el archivo sintético de control.")
+        before[0]["archivo_video"] = 0  # Los respaldos clínicos excluyen el contenido de video.
         if before != snapshot(target) or len(before[1]) != 4:
             raise RuntimeError("No coinciden los datos recuperados.")
         with connect(target) as db:

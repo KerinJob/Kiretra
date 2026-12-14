@@ -2,7 +2,9 @@
 
 Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la atención de un paciente con mediciones 2D de flexión de codo y abducción de hombro para comparar sesiones.
 
-**Fase 8 · Validación y entrega técnica.** Versión 0.8.0. Consulta el [manual de uso](docs/manuals/fisioterapeuta.md), el [manual de instalación y recuperación](docs/manuals/operacion.md), las [fichas de campo](docs/testing/campo.md) y los [resultados de desarrollo](docs/sprints/sprint-08.md). La aceptación profesional y el piloto siguen pendientes.
+**Kiretra 0.9.0 · Videos por paciente.** Desde Inicio pulsa **Subir video** o entra en [Videos](http://127.0.0.1:8000/#videos). Elige al paciente, selecciona el archivo y confirma que existe autorización para conservarlo. La videoteca permite reproducir, analizar y retirar cada toma. [Guía de uso](docs/manuals/fisioterapeuta.md) · [Instalación](docs/manuals/operacion.md) · [Validación de campo](docs/testing/campo.md).
+
+Al actualizar desde 0.8.0, compila la interfaz con `npm.cmd --prefix frontend run build` y reinicia con `.\Start-Kiretra.ps1` para aplicar la migración 0010. La copia clínica de backend/backup.py excluye el contenido de los videos.
 
 **Historial y evolución.** En [Pacientes](http://127.0.0.1:8000/#pacientes) abre una ficha y busca **Evolución angular**. Selecciona el movimiento, el lado y las sesiones. Si se ofrecen varios resultados, elige la repetición de cada sesión y pulsa **Comparar sesiones**. [Guía y pruebas de la fase 7](docs/sprints/sprint-07.md).
 
@@ -10,7 +12,7 @@ Aplicación web local para los fisioterapeutas de Kinesport Tarija. Vincula la a
 
 En una evaluación de una sesión abierta, pulsa **Capturar video**. Confirma el consentimiento y la supervisión antes de usar la cámara o importar un archivo MP4 o WebM. Se registran los intentos e incidencias. El video se procesa en memoria. [Guía de uso](docs/sprints/sprint-06-3.md) y [límites de captura](docs/computer-vision/capture-input.md).
 
-En [Estado del sistema](http://127.0.0.1:8000/#estado) pulsa **Probar detección** para ver los resultados del clip de referencia. Consulta [la verificación](docs/sprints/sprint-06-2.md) y [la guía técnica](docs/computer-vision/pose-frames.md).
+El diagnóstico de visión para mantenimiento se ejecuta con `.\.venv\Scripts\python backend/vision_diagnostic.py`. La interfaz profesional muestra el flujo de trabajo del paciente.
 
 En [Inicio](http://127.0.0.1:8000) selecciona **Ver guía** o abre **Guía de movimiento** en una evaluación. Pausa el GIF para revisar los puntos y el ángulo del ejemplo. Estas guías usan coordenadas sintéticas. Consulta [la fase 6.1](docs/sprints/sprint-06-1.md) y el [algoritmo](docs/computer-vision/angular-calculation.md).
 

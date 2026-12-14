@@ -34,6 +34,7 @@ def setup():
             db.execute(text("""DELETE FROM autorizacion_captura c USING evaluacion e, sesion s
                                WHERE c.evaluacion_id=e.id AND e.sesion_id=s.id AND s.paciente_id IN (:p,:q)"""),
                        dict(p=p,q=q))
+            db.execute(text("DELETE FROM video_paciente WHERE paciente_id IN (:p,:q)"),dict(p=p,q=q))
             db.execute(text("""DELETE FROM evaluacion e USING sesion s
                                WHERE e.sesion_id=s.id AND s.paciente_id IN (:p,:q)"""), dict(p=p,q=q))
             for table in ("sesion", "cita"):

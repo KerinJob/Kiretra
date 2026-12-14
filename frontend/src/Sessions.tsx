@@ -100,7 +100,8 @@ function SessionDetail({id}:{id:string}){
       <section className="care-card">
         <div className="care-flex"><div><a className="care-name" href={'#pacientes/'+session.paciente_id}>{session.paciente}</a>
           <small>{session.codigo} · {session.cita_id?'Con cita':'Sin cita'}</small></div>
-          <SessionStatus closed={!!session.fin}/></div>
+          <div className="care-flex"><a className="care-link" href={'#videos/'+session.paciente_id}><Video size={17}/>Videos del paciente</a>
+            <SessionStatus closed={!!session.fin}/></div></div>
         <dl className="care-grid">
           <div><dt>Inicio</dt><dd>{timestamp(session.inicio)}</dd></div>
           <div><dt>Fin</dt><dd>{session.fin?timestamp(session.fin):'En curso'}</dd></div>

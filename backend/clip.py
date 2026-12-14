@@ -1,4 +1,5 @@
 """Decodificación acotada de un clip recibido en memoria, sin rutas del cliente."""
+from contextlib import nullcontext
 from collections import Counter
 from io import BytesIO
 from math import isfinite
@@ -55,7 +56,7 @@ def overlay_frame(sample: Observation, movement: Movement, side: Side):
 
 
 def analyze_clip(data: BytesIO, mime: str, movement: Movement, side: Side,
-                 rotation: int, mirrored: bool, cancel: Event, *, include_frames: bool = False):
+                 rotation: int, mirrored: bool, cancel: Event, *, include_frames: bool = False, inspect_only: bool = False):
     fmt, codecs = container_type(data, mime)
     began = monotonic()
     try:
@@ -76,7 +77,7 @@ def analyze_clip(data: BytesIO, mime: str, movement: Movement, side: Side,
             issues = Counter()
             shape = None
             duration = 0
-            with detector() as model:
+            with (nullcontext() if inspect_only else detector()) as model:
                 for index, frame in enumerate(source.decode(stream)):
                     if cancel.is_set() or monotonic() - began > 120:
                         raise InvalidClip("Se interrumpió el análisis. Prueba con una toma más corta.")
@@ -102,6 +103,11 @@ def analyze_clip(data: BytesIO, mime: str, movement: Movement, side: Side,
                     turn = (rotation - frame.rotation) % 360
                     if turn not in (0, 90, 180, 270):
                         raise InvalidClip("Orientación no compatible.")
+                    if inspect_only:
+                        if shape and shape != (frame.height,frame.width):
+                            raise InvalidClip("La resolución cambia durante la toma.")
+                        shape = (frame.height,frame.width)
+                        continue
                     image = orient(frame.to_ndarray(format="bgr24"), turn, mirrored)
                     if shape and image.shape != shape:
                         raise InvalidClip("La resolución cambia durante la toma.")

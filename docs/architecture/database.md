@@ -52,3 +52,7 @@ La tabla comparativa del piloto se mantiene fuera de la base hasta resolver D08.
 Alembic 0009 implementa medicion e intento. La combinación de evaluación, movimiento, lado y repetición es única. Un índice parcial impide dos confirmaciones por medición. La autorización enlaza el intento con el acceso, modalidad y consentimiento. La confirmación registra el profesional y la fecha del servidor. La identificación del modelo usa su SHA-256. Se guardan las versiones del algoritmo y protocolo, formato, orientación, tiempo y recuentos.
 
 El diagrama conceptual anterior prevé video e incidencia. En el esquema físico actual se usa un mapa JSONB de causas y recuentos por intento y se mantienen solo metadatos del video. No existe archivo de video para recuperar o eliminar en el servidor. [Flujo y estados](../computer-vision/measurements.md).
+
+## Videoteca · Migración 0010
+
+video_paciente enlaza paciente, profesional, referencia de consentimiento, movimiento y lado. archivo_video almacena una única copia por video en bytea. La API entrega las copias existentes a profesionales autenticados y las excluye del listado cuando se retiran. intento.video_id es opcional. Se conserva esa relación en los intentos de origen después del retiro. El respaldo clínico de backend/backup.py conserva metadatos e intentos y excluye el contenido de archivo_video.

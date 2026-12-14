@@ -1,0 +1,48 @@
+.upload-hero{display:inline-flex;gap:9px;align-items:center;color:#123e31;background:#c2f6ab;font-weight:650;border-radius:12px;padding:12px 20px;margin-top:20px}
+.upload-hero:hover{background:#e1ffd1}
+.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.home-actions a{min-width:0}
+.home-actions .patient-shortcut small{display:block;margin-top:3px}
+.home-actions svg{flex-shrink:0}
+.patients .secondary{display:inline-flex;align-items:center;gap:8px}
+.video-page .sheet{padding:clamp(18px,2vw,26px)}
+.video-page video{width:100%;max-height:320px;background:#10251f;border-radius:12px;margin:12px 0}
+.video-picker .field input{border:none;margin:0;padding:0}
+.video-picker .field input:focus{box-shadow:none;outline:none}
+.video-picker .field{margin-bottom:14px}
+.video-patient{display:flex;gap:14px;align-items:center;padding:14px 8px;font-weight:600;border-bottom:1px solid #e3eee9}
+.video-patient:hover{background:#f2faf5}
+.video-patient small,.saved-video small{display:block;font-weight:400;margin-top:4px}
+.video-patient svg{margin-left:auto}
+.video-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.video-upload .video-zone,.video-blank{width:100%;min-height:218px;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:6px;padding:20px;margin-top:18px}
+.video-zone{border:2px dashed #91c6ad;border-radius:16px;background:#f3fbf6;color:#15593f}
+.video-zone:hover{background:#e3f6ea}
+.video-zone svg,.video-blank svg{margin-bottom:10px;color:#177453}
+.video-zone strong,.saved-video strong{font-size:17px}
+.video-zone span,.video-page p{font-size:14px}
+.video-upload>p,.video-upload label,.video-start label{margin-top:16px}
+.video-upload fieldset{min-width:0}
+.video-upload .video-permission{display:flex;align-items:flex-start;gap:10px;font-weight:400}
+.video-upload .video-permission input{height:18px;width:18px;flex-shrink:0;accent-color:#106448;margin-top:2px}
+.video-upload .primary,.video-start .primary{margin-top:18px}
+.video-list [role=status]{margin:12px 0;background:#e6f7ec;color:#14583a;padding:10px 14px;border-radius:10px}
+.saved-video{border-top:1px solid #e1ece6;padding:18px 0}
+.saved-video:first-of-type{margin-top:18px}
+.saved-video:last-child{padding-bottom:0}
+.saved-video .care-link{margin-top:8px;display:inline-flex}
+.video-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.video-buttons button{background:#e5f5ea;color:#105c42;border-radius:10px;gap:6px;font-size:14px;font-weight:600;padding:10px 12px}
+.video-buttons button:hover{background:#cdefd7}
+.video-buttons button:last-child{color:#993d2c;background:white;margin-left:auto}
+.video-buttons button:last-child:hover{background:#fff1ee}
+@media(max-width:1050px){
+ .video-layout{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(max-width:720px){
+ .home-actions{grid-template-columns:1fr;gap:0}
+ .home-actions a+a{margin-top:10px}
+ .video-buttons button{font-size:13px;padding:9px 7px}
+ .video-page h1{font-size:29px}
+ .video-page .line{margin-bottom:8px}
+}

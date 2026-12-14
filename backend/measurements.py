@@ -32,10 +32,19 @@ def verify(uid: UUID, token: str):
         return guard(db, uid, token)
 
 
-def begin(uid: UUID, token: str, mime: str, turn: int, mirror: bool, reason: str | None):
+def begin(uid: UUID, token: str, mime: str, turn: int, mirror: bool, reason: str | None,
+          video_id: UUID | None = None, content: bytes | None = None):
     from pose import SHA
     with engine.begin() as db:
         guard(db, uid, token)
+        if video_id and not db.scalar(text("""
+            SELECT 1 FROM autorizacion_captura c JOIN evaluacion e ON e.id=c.evaluacion_id
+            JOIN sesion s ON s.id=e.sesion_id JOIN video_paciente v ON v.paciente_id=s.paciente_id
+            JOIN archivo_video b ON b.video_id=v.id WHERE c.id=:uid AND v.id=:vid
+            AND v.movimiento_id=c.movimiento_id AND v.lado=c.lado AND v.eliminado_en IS NULL
+            AND b.contenido=:content FOR SHARE OF v
+        """),dict(uid=uid,vid=video_id,content=content)):
+            raise HTTPException(409,"El video no corresponde al paciente, movimiento o lado.")
         # Serializa la numeración incluso para autorizaciones distintas.
         mid = db.scalar(text("""
             INSERT INTO medicion(evaluacion_id,movimiento_id,lado,repeticion)
@@ -59,12 +68,12 @@ def begin(uid: UUID, token: str, mime: str, turn: int, mirror: bool, reason: str
             """), {"id":previous["id"]})
         return db.execute(text("""
             INSERT INTO intento(medicion_id, autorizacion_id, numero, motivo, estado,
-                                modelo, algoritmo, protocolo, formato, giro, espejo)
-            VALUES (:mid,:uid,:number,:reason,'pendiente',:model,:algorithm,'6.6',:mime,:turn,:mirror)
+                                modelo, algoritmo, protocolo, formato, giro, espejo, video_id)
+            VALUES (:mid,:uid,:number,:reason,'pendiente',:model,:algorithm,'6.6',:mime,:turn,:mirror,:vid)
             RETURNING id,numero
         """), dict(mid=mid,uid=uid,number=previous["numero"]+1 if previous else 1,
                    reason=reason if previous else None, model=SHA, algorithm=ALGORITHM,
-                   mime=mime,turn=turn,mirror=mirror)).mappings().one()
+                   mime=mime,turn=turn,mirror=mirror,vid=video_id)).mappings().one()
 
 
 def fail(attempt: UUID, issue: str):

@@ -47,6 +47,6 @@ El resumen se escribe en una carpeta nueva. Contiene una fila por repetición pr
 
 ## Cierre y retiro
 
-- Para F06 verifica en el equipo utilizado que tras guardar o cerrar desaparece la revisión de video y que la medición confirmada sí se recupera con acceso autorizado. Cierra la sesión de usuario y comprueba que no se puede consultar la ficha. Registra fecha y resultado.
+- Para F06 distingue la revisión temporal de la copia guardada con consentimiento. Verifica que la papelera retire esta última de la ficha y que su dirección deje de entregar el contenido. Comprueba que al cerrar desaparece la revisión temporal y que la medición confirmada sí se recupera con acceso autorizado. Cierra la sesión de usuario y comprueba que no se puede consultar la ficha. Registra fecha y resultado.
 - Inventaría archivos importados, copias controladas y temporales externos del piloto. El responsable autorizado comprueba el alcance del consentimiento, retira el material al finalizar según el protocolo y registra medio, copias, fecha, responsable y verificación. Si un original pertenece a terceros, coordina con su custodio. No elimines fichas clínicas para simular el retiro de video.
 - Deja abierta cualquier incidencia sin resolver. Antes de cerrar la fase contrasta control.csv, aceptacion.csv, piloto.csv y retiro.csv con el [plan de pruebas](test-plan.md). Solo incorpora a la documentación de entrega los resultados autorizados y anonimizados.

@@ -31,7 +31,7 @@ export function Measurements({attempts}:{attempts:Attempt[]}){
           <span>{timestamp(item.creado_en)} · {item.analizado_por} · Uso {item.modalidad}</span>
           {item.motivo&&<span>Motivo del reintento · {retryReasons[item.motivo]}</span>}
           {item.cuadro!=null&&item.confirmado_en&&<span>Cuadro {item.cuadro+1} · {item.tiempo_ms} ms · Confirmó {item.confirmado_por} · {timestamp(item.confirmado_en)}</span>}
-          {item.fotogramas!=null&&<span>{item.validos} de {item.fotogramas} cuadros válidos · {item.algoritmo} · Protocolo {item.protocolo}</span>}
+          {item.fotogramas!=null&&<span>{item.validos} de {item.fotogramas} cuadros válidos</span>}
           {Object.entries(item.incidencias).map(([cause,count])=><span key={cause}>{reasons[cause]??cause} · {count}</span>)}
         </div>)}
       </details>

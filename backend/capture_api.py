@@ -60,7 +60,7 @@ def authorize(data: Consent, request: Request):
 
 @router.post("/{uid}/analizar")
 async def analyze(uid: UUID, request: Request, giro: Literal["0","90","180","270"]="0",
-                  espejo: bool=False,
+                  espejo: bool=False, video_id: UUID | None=None,
                   motivo: Literal["encuadre","orientacion","movimiento","seguimiento","tecnico","revision"] | None=None):
     token = digest(request.cookies[COOKIE])
     context = await run_in_threadpool(verify, uid, token)
@@ -91,7 +91,8 @@ async def analyze(uid: UUID, request: Request, giro: Literal["0","90","180","270
                 raise HTTPException(422, "Archivo vacío.")
             data.seek(0)
             if context["modalidad"] != "resumen":
-                attempt = await run_in_threadpool(begin, uid, token, mime, int(giro), espejo, motivo)
+                attempt = await run_in_threadpool(begin, uid, token, mime, int(giro), espejo, motivo,
+                                                  video_id, data.getvalue() if video_id else None)
             task = asyncio.create_task(run_in_threadpool(
                 analyze_clip, data, mime, context["codigo"], context["lado"], int(giro), espejo, cancel,
                 include_frames=context["modalidad"] != "resumen"))
@@ -106,7 +107,7 @@ async def analyze(uid: UUID, request: Request, giro: Literal["0","90","180","270
                 raise HTTPException(422, str(exc)) from None
             except (VisionError, RuntimeError, OSError):
                 issue = "error_modelo"
-                raise HTTPException(503, "Revisa el modelo local desde Estado del sistema.") from None
+                raise HTTPException(503, "No se pudo procesar la toma. Vuelve a intentarlo o solicita ayuda.") from None
             finally:
                 cancel.set()
             if attempt:

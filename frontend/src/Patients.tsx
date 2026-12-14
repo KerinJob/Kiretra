@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronRight, Pencil, Search, UserPlus, UsersRound } from 'lucide-react'
+import { Video } from 'lucide-react'
 import { Evolution } from './Evolution'
 import { SessionHistory } from './Sessions'
 import { PatientForm } from './PatientForm'
@@ -36,7 +37,10 @@ function Detail({p, onSave}:{p:Patient; onSave:(value:Patient)=>void}) {
   return <>
     <a className="back" href="#pacientes"><ArrowLeft size={17}/>Volver a pacientes</a>
     <div className="line"><h1>Ficha del paciente</h1>
-      <a className="primary" href={'#pacientes/'+p.id+'/editar'}><Pencil size={17}/>Editar ficha</a>
+      <div className="line">
+        <a className="secondary" href={'#pacientes/'+p.id+'/editar'}><Pencil size={17}/>Editar ficha</a>
+        <a className="primary" href={'#videos/'+p.id}><Video size={18}/>{p.activo?'Subir y ver videos':'Ver videos'}</a>
+      </div>
     </div>
     <section className="sheet">
       <div className="line"><Identity p={p}/><Status active={p.activo}/></div>
